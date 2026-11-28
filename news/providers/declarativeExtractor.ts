@@ -342,8 +342,11 @@ export function extractFromCheerioRoot(
     if (activeBody.extractListingsText) subSelectors.push("li");
     const combinedSubSelector = subSelectors.join(", ");
 
+    const seen = new Set<cheerio.Element>();
     contentScope.each((_idx, element) => {
         $(element).find(combinedSubSelector).each((_jdx, par: cheerio.Element) => {
+            if (seen.has(par)) return;
+            seen.add(par);
             const elem = $(par);
             if (elem.is(markSelector)) {
                 commit();
@@ -374,7 +377,9 @@ export function extractFromCheerioRoot(
 
     let finalSections = sections;
     if (activeBody.filterText && activeBody.filterText.length > 0) {
-        const lowerFilters = activeBody.filterText.map((f) => f.toLowerCase());
+        const lowerFilters = activeBody.filterText
+            .map((f) => f.trim().toLowerCase())
+            .filter((f) => f.length > 0);
         for (const filter of lowerFilters) {
             finalSections = finalSections.filter((s) => {
                 if (typeof s.text === "string") {
