@@ -44,6 +44,7 @@ export const BBC_SCHEMA: IDeclarativeExtractorSchema = {
         {
             name: "video-post",
             matchSelector: ".vxp",
+            exactMatchCount: 1,
             expectedEmpty: true,
             schema: {
                 pageContentSelector: ".vxp-media__summary",

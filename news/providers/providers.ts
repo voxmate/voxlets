@@ -304,7 +304,12 @@ export class Browser implements IService {
 }
 
 export abstract class ArticleExtractor {
-    abstract getArticle($: cheerio.Root, descriptor: INewsArticleDescriptor, browser: Browser): Promise<INewsArticle | null>
+    abstract getArticle(
+        $: cheerio.Root,
+        descriptor: INewsArticleDescriptor,
+        browser: Browser,
+        rawHtmlLength?: number,
+    ): Promise<INewsArticle | null>
 }
 
 export abstract class NewsProvider {
@@ -762,8 +767,15 @@ export class RssFeedNewsProvider extends RssFeedBasedNewsProvider<IRssExtractorF
 
     async getArticle(descriptor: INewsArticleDescriptor): Promise<INewsArticle> {
         const html = await this.browser.get(descriptor.url, this._headers);
-        const article = await this.config.extractor.getArticle(cheerio.load(html), descriptor, this.browser);
-        if (article && article.sections.length === 0 && html && html.length >= 400) {
+        const article = await this.config.extractor.getArticle(
+            cheerio.load(html),
+            descriptor,
+            this.browser,
+            html ? html.length : 0,
+        );
+        // DeclarativeExtractor already handles expectedEmpty branches and emits Class-C drift telemetry.
+        const isDeclarative = "schema" in this.config.extractor;
+        if (!isDeclarative && article && article.sections.length === 0 && html && html.length >= 400) {
             try {
                 voxmate?.system?.telemetry?.error?.(
                     `extraction-drift:${this.rootUrl}:zero-sections`,
@@ -772,7 +784,6 @@ export class RssFeedNewsProvider extends RssFeedBasedNewsProvider<IRssExtractorF
                         sourceUid: this.rootUrl,
                         url: descriptor.url,
                         htmlLength: html.length,
-                        htmlExcerpt: html.slice(0, 4096),
                     }),
                 );
             } catch {

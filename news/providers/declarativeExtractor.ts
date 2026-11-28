@@ -33,6 +33,7 @@ export type DeclarativeRule =
         selector: string;
         title?: string;
         titleFromText?: boolean;
+        singleMatchOnly?: boolean;
         subSelector?: string;
         authorSelector?: string;
         dateSelector?: string;
@@ -58,6 +59,7 @@ export type DeclarativeExtractorBody = {
 export type DeclarativeBranch = {
     name: string;
     matchSelector: string;
+    exactMatchCount?: number;
     expectedEmpty?: boolean;
     schema: DeclarativeExtractorBody;
 };
@@ -160,6 +162,7 @@ function applyDeclarativeRules(
             }
             case "extractText": {
                 const nodes = scope.find(rule.selector).get();
+                if (rule.singleMatchOnly && nodes.length !== 1) break;
                 for (const rawNode of nodes) {
                     const el = $(rawNode);
                     const bodyText = rule.subSelector
@@ -234,14 +237,26 @@ export function extractWithDeclarativeSchema(
     html: string,
     descriptor: INewsArticleDescriptor,
 ): IDeclarativeExtractionResult {
-    const $ = cheerio.load(html);
+    return extractFromCheerioRoot(schema, cheerio.load(html), html.length, descriptor);
+}
+
+export function extractFromCheerioRoot(
+    schema: IDeclarativeExtractorSchema,
+    $: cheerio.Root,
+    htmlLength: number,
+    descriptor: INewsArticleDescriptor,
+): IDeclarativeExtractionResult {
     let activeBody: DeclarativeExtractorBody = schema;
     let branchName = "default";
     let expectedEmpty = false;
 
     if (schema.branches) {
         for (const branch of schema.branches) {
-            if ($(branch.matchSelector).length > 0) {
+            const matchCount = $(branch.matchSelector).length;
+            const matched = branch.exactMatchCount !== undefined
+                ? matchCount === branch.exactMatchCount
+                : matchCount > 0;
+            if (matched) {
                 activeBody = branch.schema;
                 branchName = branch.name;
                 expectedEmpty = Boolean(branch.expectedEmpty);
@@ -285,15 +300,6 @@ export function extractWithDeclarativeSchema(
     applyDeclarativeRules($, $.root(), activeBody.pageRules, "page", markClass, featureRegistry, sections);
 
     const zeroMatchSelectors: string[] = [];
-    const contentScope =
-        activeBody.pageContentSelector === "*" ? $.root() : $(activeBody.pageContentSelector);
-    const pageContentMatches = contentScope.length;
-    if (activeBody.pageContentSelector !== "*" && pageContentMatches === 0) {
-        zeroMatchSelectors.push(activeBody.pageContentSelector);
-    }
-
-    applyDeclarativeRules($, contentScope, activeBody.articleRules, "article", markClass, featureRegistry, sections);
-
     if (activeBody.authorSelector) {
         const matched = $(activeBody.authorSelector);
         if (matched.length === 0) zeroMatchSelectors.push(activeBody.authorSelector);
@@ -312,11 +318,21 @@ export function extractWithDeclarativeSchema(
         if (titleText) header = titleText;
     }
 
+    // Apply filterSelectors BEFORE querying contentScope (matching SimpleExtractor ordering).
     if (activeBody.filterSelectors) {
         for (const selector of activeBody.filterSelectors) {
             $.root().find(selector).remove();
         }
     }
+
+    const contentScope =
+        activeBody.pageContentSelector === "*" ? $.root() : $(activeBody.pageContentSelector);
+    const pageContentMatches = contentScope.length;
+    if (activeBody.pageContentSelector !== "*" && pageContentMatches === 0) {
+        zeroMatchSelectors.push(activeBody.pageContentSelector);
+    }
+
+    applyDeclarativeRules($, contentScope, activeBody.articleRules, "article", markClass, featureRegistry, sections);
 
     commit();
 
@@ -325,8 +341,6 @@ export function extractWithDeclarativeSchema(
     if (activeBody.extractFigureCaptions) subSelectors.push("figcaption");
     if (activeBody.extractListingsText) subSelectors.push("li");
     const combinedSubSelector = subSelectors.join(", ");
-
-    let paragraphCount = 0;
 
     contentScope.each((_idx, element) => {
         $(element).find(combinedSubSelector).each((_jdx, par: cheerio.Element) => {
@@ -344,7 +358,6 @@ export function extractWithDeclarativeSchema(
             if (tag === "p" || tag === "li") {
                 if (tag === "li" && elem.find("p").get().length > 0) return;
                 paragraphs.push(text);
-                paragraphCount += 1;
             } else if (/h[123456]/i.test(tag)) {
                 commit();
                 header = text;
@@ -377,13 +390,21 @@ export function extractWithDeclarativeSchema(
         typeof s.text === "string" ? s.text.length > 0 : s.text.length > 0,
     );
 
+    // Count surviving body paragraphs AFTER filterText so filtered-out boilerplate never hides drift.
+    let paragraphCount = 0;
+    for (const s of finalSections) {
+        if (s.kind === "paragraphs") {
+            paragraphCount += Array.isArray(s.text) ? s.text.length : 1;
+        }
+    }
+
     const expectedMinParagraphs = expectedEmpty ? 0 : (activeBody.expectedMinParagraphs ?? 1);
-    const nonTrivialHtml = html.length >= MIN_NON_TRIVIAL_HTML_LEN;
+    const nonTrivialHtml = htmlLength >= MIN_NON_TRIVIAL_HTML_LEN;
+    const selectorMissed = activeBody.pageContentSelector !== "*" && pageContentMatches === 0;
     const driftDetected =
         !expectedEmpty &&
         nonTrivialHtml &&
-        paragraphCount < expectedMinParagraphs &&
-        finalSections.length === 0;
+        (paragraphCount < expectedMinParagraphs || selectorMissed);
 
     const telemetry: IExtractionYieldTelemetry = {
         sourceUid: schema.sourceUid,
@@ -394,7 +415,7 @@ export function extractWithDeclarativeSchema(
         paragraphCount,
         sectionCount: finalSections.length,
         expectedMinParagraphs,
-        htmlLength: html.length,
+        htmlLength,
         expectedEmpty,
         driftDetected,
         zeroMatchSelectors,
@@ -415,12 +436,11 @@ export function extractWithDeclarativeSchema(
     };
 }
 
-export function emitExtractionDriftTelemetry(
-    telemetry: IExtractionYieldTelemetry,
-    rawHtml?: string,
-) {
+export function emitExtractionDriftTelemetry(telemetry: IExtractionYieldTelemetry) {
     if (!telemetry.driftDetected) return;
     try {
+        // Emit structured telemetry without raw unredacted HTML blobs; raw snapshots are captured
+        // separately through platform's sanitized `/errors/report` intake door.
         const payload = JSON.stringify({
             kind: "extraction-drift",
             sourceUid: telemetry.sourceUid,
@@ -432,7 +452,6 @@ export function emitExtractionDriftTelemetry(
             expectedMinParagraphs: telemetry.expectedMinParagraphs,
             zeroMatchSelectors: telemetry.zeroMatchSelectors,
             htmlLength: telemetry.htmlLength,
-            htmlExcerpt: rawHtml ? rawHtml.slice(0, 4096) : undefined,
         });
         voxmate?.system?.telemetry?.error?.(
             `extraction-drift:${telemetry.sourceUid}:${telemetry.pageContentSelector}`,
@@ -452,11 +471,12 @@ export class DeclarativeExtractor extends ArticleExtractor {
         $: cheerio.Root,
         descriptor: INewsArticleDescriptor,
         _browser: Browser,
+        rawHtmlLength?: number,
     ): Promise<INewsArticle> {
-        const html = $.html();
-        const result = extractWithDeclarativeSchema(this.schema, html, descriptor);
+        const htmlLen = rawHtmlLength ?? $.root().text().length;
+        const result = extractFromCheerioRoot(this.schema, $, htmlLen, descriptor);
         if (result.telemetry.driftDetected) {
-            emitExtractionDriftTelemetry(result.telemetry, html);
+            emitExtractionDriftTelemetry(result.telemetry);
         }
         return result.article;
     }

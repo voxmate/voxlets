@@ -24,6 +24,7 @@ export const SKY_NEWS_SCHEMA: IDeclarativeExtractorSchema = {
             kind: "extractText",
             selector: "h2",
             titleFromText: true,
+            singleMatchOnly: true,
         },
     ],
     articleRules: [
@@ -36,7 +37,6 @@ export const SKY_NEWS_SCHEMA: IDeclarativeExtractorSchema = {
             kind: "extractText",
             selector: ".twitter-tweet",
             title: "Tweet",
-            subSelector: "p",
             removeIfEmpty: true,
         },
     ],
@@ -49,7 +49,8 @@ export class SkyNews extends RssFeedNewsProvider {
             rootUrl: SKY_NEWS_SCHEMA.sourceUid,
             descriptor: {
                 language: EN,
-                description: "An online edition of Sky News, a British free-to-air television news channel founded in 1821.",
+                description: "An online edition of Sky News, a British free-to-air television news channel founded in 1989. " +
+                    "Sky News reports on a wide range of stories in the UK and around the world, ranging from politics to business and arts.",
                 name: "Sky News"
             },
             categories: [

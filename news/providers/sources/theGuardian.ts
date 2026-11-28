@@ -9,6 +9,7 @@ const GUARDIAN_TWEET_RULE = {
     subSelector: ".tweet-body",
     authorSelector: ".tweet__user-name",
     dateSelector: ".tweet-date",
+    removeIfEmpty: true,
 };
 
 export const THE_GUARDIAN_SCHEMA: IDeclarativeExtractorSchema = {
