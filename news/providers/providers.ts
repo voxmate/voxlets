@@ -303,7 +303,7 @@ export class Browser implements IService {
     }
 }
 
-abstract class ArticleExtractor {
+export abstract class ArticleExtractor {
     abstract getArticle($: cheerio.Root, descriptor: INewsArticleDescriptor, browser: Browser): Promise<INewsArticle | null>
 }
 
@@ -618,8 +618,8 @@ export class SimpleExtractor extends ArticleExtractor {
         }
 
         sections = sections.filter(s => {
-            if (s.text === "string")
-                return true;
+            if (typeof s.text === "string")
+                return s.text.length > 0;
             return s.text.length > 0;
         });
 
@@ -762,7 +762,31 @@ export class RssFeedNewsProvider extends RssFeedBasedNewsProvider<IRssExtractorF
 
     async getArticle(descriptor: INewsArticleDescriptor): Promise<INewsArticle> {
         const html = await this.browser.get(descriptor.url, this._headers);
-        return await this.config.extractor.getArticle(cheerio.load(html), descriptor, this.browser);
+        const article = await this.config.extractor.getArticle(cheerio.load(html), descriptor, this.browser);
+        if (article && article.sections.length === 0 && html && html.length >= 400) {
+            try {
+                voxmate?.system?.telemetry?.error?.(
+                    `extraction-drift:${this.rootUrl}:zero-sections`,
+                    JSON.stringify({
+                        kind: "extraction-drift",
+                        sourceUid: this.rootUrl,
+                        url: descriptor.url,
+                        htmlLength: html.length,
+                        htmlExcerpt: html.slice(0, 4096),
+                    }),
+                );
+            } catch {
+                // Non-system contexts may not expose telemetry intrinsic.
+            }
+            return {
+                ...article,
+                sections: [{
+                    kind: "paragraphs",
+                    text: ["We could not load the full text of this article right now. The source page layout may have changed."],
+                }],
+            };
+        }
+        return article;
     }
 }
 

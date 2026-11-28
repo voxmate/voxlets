@@ -1,91 +1,63 @@
-import {Browser, CompositeExtractor, Feature, RssFeedNewsProvider, SimpleExtractor} from "../providers";
-
-import moment from "moment";
+import {Browser, RssFeedNewsProvider} from "../providers";
+import {DeclarativeExtractor, IDeclarativeExtractorSchema} from "../declarativeExtractor";
 import cheerio from "cheerio";
-import {StringFeature} from "./common/StringFeature";
 import {EN} from "@voxmate/voxmate";
-
-class RemoveRelatedArticles extends Feature {
-
-    private isLinkOnly($: cheerio.Cheerio): boolean {
-        const items = $.find("li").get();
-        for (let item of items) {
-            if (cheerio(item).find("a").length == 0)
-                return false;
-        }
-        return true;
-    }
-
-    async scan($: cheerio.Cheerio) {
-        const listings = $.find("ul").get();
-        for (let listing of listings.map(it => cheerio(it))) {
-            if (this.isLinkOnly(listing))
-                this.remove(listing);
-        }
-    }
-}
-
-class OneStory extends Feature {
-    async scan($: cheerio.Cheerio) {
-        this.remove($.find(".story-body").nextAll());
-    }
-}
-
-class SocialEmbed extends Feature {
-    async scan($: cheerio.Cheerio) {
-        const embeds = $.find(".social-embed").get().map(it => cheerio(it));
-        for (let embed of embeds) {
-            {
-                const text = embed.find(".twitter-tweet").text().trim();
-                if (text) {
-                    this.extract(embed, "Tweet", text);
-                } else {
-                    this.remove(embed);
-                }
-            }
-        }
-    }
-}
-
-class ImageAltTextExtractor extends Feature {
-    async scan($: cheerio.Cheerio, browser: Browser): Promise<any> {
-        const figures = $.find("figure").get().map(it => cheerio(it));
-        for (let figure of figures) {
-            const text = figure.find("img").attr("alt");
-            if (!figure.find("figcaption").get(0)) {
-                const altText = figure.find("img").attr("alt");
-                if (altText)
-                    this.extract(figure, "Image", altText);
-
-                const dli = figure.find(".js-delayed-image-load");
-                const delayedImageAltText = dli.attr("data-alt");
-                if (delayedImageAltText) {
-
-                    // image can be presentational, we'll skip those
-                    const width = parseInt(dli.attr("data-width") || "0");
-                    const height = parseInt(dli.attr("data-height") || "0");
-
-                    console.log(delayedImageAltText, width, height);
-
-                    if (Math.sqrt(width * height) < 300) this.remove(figure);
-                    else this.extract(figure, "Image", delayedImageAltText);
-                }
-            }
-        }
-        return undefined;
-    }
-
-}
 
 export function isVideoPost($: cheerio.Root): boolean {
     return $.root().find(".vxp").length == 1;
 }
 
+export const BBC_SCHEMA: IDeclarativeExtractorSchema = {
+    version: 1,
+    sourceUid: "http://feeds.bbci.co.uk/news/",
+    pageContentSelector: ".story-body__inner",
+    extractHeaderCaptions: true,
+    extractFigureCaptions: true,
+    extractListingsText: true,
+    authorSelector: ".byline__name",
+    date: [
+        {selector: ".timestamp time", attr: "data-timestamp", unixSeconds: true},
+        {selector: ".date.date--v2", attr: "data-seconds", unixSeconds: true},
+    ],
+    filterSelectors: [
+        "h1",
+        ".off-screen",
+        ".tags-container",
+        ".with-extracted-share-icons",
+        ".sp-media-asset__smp-message",
+        ".bbc-news-vj-embed-wrapper",
+    ],
+    pageRules: [{kind: "removeAfter", selector: ".story-body"}],
+    articleRules: [
+        {kind: "removeLinkOnlyLists", listSelector: "ul"},
+        {
+            kind: "extractText",
+            selector: ".social-embed",
+            title: "Tweet",
+            subSelector: ".twitter-tweet",
+            removeIfEmpty: true,
+        },
+        {kind: "extractFigureImageAlt", minAreaRoot: 300},
+    ],
+    expectedMinParagraphs: 1,
+    branches: [
+        {
+            name: "video-post",
+            matchSelector: ".vxp",
+            expectedEmpty: true,
+            schema: {
+                pageContentSelector: ".vxp-media__summary",
+                pageRules: [{kind: "staticBanner", title: "Video Post"}],
+                expectedMinParagraphs: 0,
+            },
+        },
+    ],
+};
+
 export class BBC extends RssFeedNewsProvider {
     constructor(browser: Browser) {
-
         super(browser, {
-            rootUrl: "http://feeds.bbci.co.uk/news/",
+            rootUrl: BBC_SCHEMA.sourceUid,
             descriptor: {
                 language: EN,
                 description: "British public service broadcaster. World's largest broadcast news gathering operation, " +
@@ -126,44 +98,7 @@ export class BBC extends RssFeedNewsProvider {
                 {feedUrl: "the_reporters/rss.xml", listable: true, name: "Long Reads"},
                 {feedUrl: "have_your_say/rss.xml", listable: true, name: "Have your say"},
             ],
-            extractor: new CompositeExtractor()
-                .if(isVideoPost, new SimpleExtractor({
-                    pageContentSelector: ".vxp-media__summary",
-                    pageFeatures: [new StringFeature("Video Post")]
-                }))
-                .else(new SimpleExtractor({
-                    pageContentSelector: ".story-body__inner",
-                    extractHeaderCaptions: true,
-                    extractFigureCaptions: true,
-                    extractListingsText: true,
-                    authorSelector: ".byline__name",
-                    dateFunction: ($) => {
-
-                        const alt = $.find(".timestamp time").get(0);
-                        if (alt) {
-                            const ts = cheerio(alt).attr("data-timestamp");
-                            if (!ts) return null;
-
-                            const secondsSinceEpoch = parseInt(ts);
-                            if (Number.isNaN(secondsSinceEpoch))
-                                return null;
-
-                            return moment(secondsSinceEpoch * 1000);
-                        }
-
-                        const ts = $.find(".date.date--v2").attr("data-seconds");
-                        if (!ts)
-                            return null;
-                        const secondsSinceEpoch = parseInt(ts);
-                        if (Number.isNaN(secondsSinceEpoch))
-                            return null;
-
-                        return moment(secondsSinceEpoch * 1000);
-                    },
-                    filterSelectors: ["h1", ".off-screen", ".tags-container", ".with-extracted-share-icons", ".sp-media-asset__smp-message", ".bbc-news-vj-embed-wrapper"],
-                    articleFeatures: [new RemoveRelatedArticles(), new SocialEmbed(), new ImageAltTextExtractor()],
-                    pageFeatures: [new OneStory()]
-                }))
+            extractor: new DeclarativeExtractor(BBC_SCHEMA)
         });
     }
 }

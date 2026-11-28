@@ -1,45 +1,49 @@
-import {
-    Browser,
-    CompositeExtractor,
-    Feature,
-    RssFeedNewsProvider,
-    SimpleExtractor
-} from "../providers";
-
-import cheerio from "cheerio";
+import {Browser, RssFeedNewsProvider} from "../providers";
+import {DeclarativeExtractor, IDeclarativeExtractorSchema} from "../declarativeExtractor";
 import {EN} from "@voxmate/voxmate";
 
-function isLiveBlog($: cheerio.Root): boolean {
-    return !!$.root().find(".content__main-column--liveblog").get(0);
-}
+const GUARDIAN_TWEET_RULE = {
+    kind: "extractText" as const,
+    selector: ".element-tweet",
+    title: "Tweet",
+    subSelector: ".tweet-body",
+    authorSelector: ".tweet__user-name",
+    dateSelector: ".tweet-date",
+};
 
-class TwitterFeature extends Feature {
-    async scan($: cheerio.Cheerio) {
-        const tweets = $.find(".element-tweet").get().map((t) => cheerio(t));
-        for (let tweet of tweets) {
-            const author = tweet.find(".tweet__user-name").text().trim();
-            const date = tweet.find(".tweet-date").text().trim();
-
-            let title = "Tweet";
-            if (author)
-                title += ` by ${author}`;
-
-            if (date)
-                title += ` on ${date}`;
-
-            const text = tweet.find(".tweet-body").text();
-            this.extract(tweet, title, text);
-        }
-    }
-}
+export const THE_GUARDIAN_SCHEMA: IDeclarativeExtractorSchema = {
+    version: 1,
+    sourceUid: "https://www.theguardian.com/",
+    articleTitleSelector: ".content__standfirst",
+    pageContentSelector: ".content__article-body",
+    extractFigureCaptions: true,
+    extractListingsText: true,
+    authorSelector: "span[itemprop=author]",
+    date: [{selector: "time[itemprop=datePublished]", format: "ddd DD MMM YYYY HH mm"}],
+    filterSelectors: [".submeta", "span.bullet"],
+    articleRules: [GUARDIAN_TWEET_RULE],
+    expectedMinParagraphs: 1,
+    branches: [
+        {
+            name: "liveblog",
+            matchSelector: ".content__main-column--liveblog",
+            schema: {
+                pageContentSelector: ".block--content",
+                extractHeaderCaptions: true,
+                extractFigureCaptions: true,
+                extractListingsText: true,
+                filterSelectors: [".block-time", ".liveblog-block-byline__name"],
+                articleRules: [GUARDIAN_TWEET_RULE],
+                expectedMinParagraphs: 1,
+            },
+        },
+    ],
+};
 
 export class TheGuardian extends RssFeedNewsProvider {
     constructor(browser: Browser) {
-
-        const twitter = new TwitterFeature();
-
         super(browser, {
-            rootUrl: "https://www.theguardian.com/",
+            rootUrl: THE_GUARDIAN_SCHEMA.sourceUid,
             descriptor: {
                 language: EN,
                 description: "An online edition of The Guardian, British daily tabloid founded in 1821. " +
@@ -106,26 +110,7 @@ export class TheGuardian extends RssFeedNewsProvider {
                     ]
                 },
             ],
-            extractor: new CompositeExtractor()
-                .if(isLiveBlog, new SimpleExtractor({
-                    pageContentSelector: ".block--content",
-                    extractHeaderCaptions: true,
-                    extractFigureCaptions: true,
-                    extractListingsText: true,
-                    filterSelectors: [".block-time", ".liveblog-block-byline__name"],
-                    articleFeatures: [twitter]
-                }))
-                .else(new SimpleExtractor({
-                    articleTitleSelector: ".content__standfirst",
-                    pageContentSelector: ".content__article-body",
-                    extractFigureCaptions: true,
-                    extractListingsText: true,
-                    authorSelector: "span[itemprop=author]",
-                    dateSelector: "time[itemprop=datePublished]",
-                    dateFormatString: "ddd DD MMM YYYY HH mm",
-                    filterSelectors: [".submeta", "span.bullet"],
-                    articleFeatures: [twitter]
-                }))
+            extractor: new DeclarativeExtractor(THE_GUARDIAN_SCHEMA)
         });
     }
 }
