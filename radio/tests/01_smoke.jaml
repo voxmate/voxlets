@@ -1,0 +1,4 @@
+name: announces radio station chooser on launch
+steps:
+  - await:
+      contains: "radio station"

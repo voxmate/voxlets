@@ -1,0 +1,7 @@
+name: boots to Sudoku main menu
+steps:
+  - await:
+      contains: "Solve a New Sudoku"
+  - gesture: Down
+  - await:
+      say: "*"

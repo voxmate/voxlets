@@ -1,0 +1,6 @@
+name: announces news publication chooser on launch
+steps:
+  - await:
+      contains: "publication"
+  - await:
+      say: "*"

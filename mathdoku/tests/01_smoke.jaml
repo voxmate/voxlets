@@ -1,0 +1,7 @@
+name: boots to MathDoku menu
+steps:
+  - await:
+      contains: "Solve a new Puzzle"
+  - gesture: Down
+  - await:
+      say: "*"

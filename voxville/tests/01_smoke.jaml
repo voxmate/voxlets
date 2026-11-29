@@ -1,0 +1,7 @@
+name: boots to VoxVille main menu
+steps:
+  - await:
+      contains: "Start a New Game"
+  - gesture: Down
+  - await:
+      say: "*"

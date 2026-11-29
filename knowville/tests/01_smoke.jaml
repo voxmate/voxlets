@@ -1,0 +1,12 @@
+name: lists mocked Knowledge Village topics on launch
+mocks:
+  http:
+    - urlContains: "henshaws.org.uk/knowledge-village"
+      status: 200
+      contentType: "text/html"
+      body: '<html><body><div class="single-product"><h3>Assistive Tech</h3><div class="description">Practical guides and tips.</div><a href="https://www.henshaws.org.uk/knowledge-village/tech/">Read</a></div></body></html>'
+steps:
+  - await:
+      contains: "Assistive Tech"
+  - await:
+      contains: "Practical guides"

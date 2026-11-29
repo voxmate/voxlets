@@ -1,0 +1,7 @@
+name: boots to Podcasts main menu
+steps:
+  - await:
+      contains: "My Favorites"
+  - gesture: Down
+  - await:
+      say: "*"

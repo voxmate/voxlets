@@ -1,0 +1,4 @@
+name: exits cleanly when launched without Game Club payload
+steps:
+  - await:
+      exit: 0

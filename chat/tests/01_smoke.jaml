@@ -1,0 +1,4 @@
+name: announces Voxmate Chat welcome on launch
+steps:
+  - await:
+      contains: "Voxmate Chat"

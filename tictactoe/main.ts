@@ -135,7 +135,9 @@ interface ITicTacToeResult {
     moves: number;
 }
 
-export async function main(launch: IGameCenterServiceLaunch<ITicTacToeResult>) {
+export async function main(launch?: IGameCenterServiceLaunch<ITicTacToeResult>) {
+    if (!launch)
+        return;
 
     const launcher = new class extends GameCenterServiceLauncher<ITicTacToeResult> {
 

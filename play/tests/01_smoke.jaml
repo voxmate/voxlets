@@ -1,0 +1,6 @@
+name: speaks Hello world and exits cleanly
+steps:
+  - await:
+      contains: "Hello world!"
+  - await:
+      exit: 0

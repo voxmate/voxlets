@@ -1,0 +1,28 @@
+name: boots Game Club menu with mocked profile backend
+mocks:
+  http:
+    - urlContains: "auth.voxmate.com/token"
+      status: 200
+      body: '{"jwt":"e30.eyJleHAiOjk5OTk5OTk5OTl9.sig"}'
+    - urlContains: "platform.voxmate.com/b/gamecenter@main"
+      bodyContains: '"action":"me"'
+      status: 200
+      body: '{"registered":true,"id":"engine","userId":"engine","nick":"TestPlayer"}'
+    - urlContains: "platform.voxmate.com/b/gamecenter@main"
+      bodyContains: '"action":"games"'
+      status: 200
+      body: '[]'
+    - urlContains: "platform.voxmate.com/b/gamecenter@main"
+      bodyContains: '"action":"current"'
+      status: 200
+      body: '{"queuing":null}'
+    - urlContains: "platform.voxmate.com/b/gamecenter@main"
+      bodyContains: '"action":"recentGames"'
+      status: 200
+      body: '[]'
+    - urlContains: "platform.voxmate.com/b/gamecenter@main"
+      status: 200
+      body: '{}'
+steps:
+  - await:
+      say: "*"

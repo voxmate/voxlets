@@ -1,0 +1,4 @@
+name: opens portal clips menu on launch
+steps:
+  - await:
+      contains: "Portal"

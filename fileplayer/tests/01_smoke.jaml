@@ -1,0 +1,4 @@
+name: handles storage permission gracefully on launch
+steps:
+  - await:
+      contains: "Fileplayer"

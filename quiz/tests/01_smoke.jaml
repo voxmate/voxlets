@@ -1,0 +1,7 @@
+name: boots to Quiz main menu
+steps:
+  - await:
+      contains: "New Game of Quiz"
+  - gesture: Down
+  - await:
+      say: "*"

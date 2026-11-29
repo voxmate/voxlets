@@ -1,0 +1,4 @@
+name: greets player as dealer on launch
+steps:
+  - await:
+      contains: "dealer"

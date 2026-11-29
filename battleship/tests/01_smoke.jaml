@@ -1,0 +1,7 @@
+name: boots to Battleship main menu
+steps:
+  - await:
+      contains: "Start a new Game"
+  - gesture: Down
+  - await:
+      say: "*"

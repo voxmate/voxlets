@@ -1,0 +1,7 @@
+name: boots to audiobook provider menu
+steps:
+  - await:
+      contains: "Librivox"
+  - gesture: Down
+  - await:
+      say: "*"
