@@ -373,7 +373,6 @@ export class GameCenterMainMenu extends GameCenterBaseActivity {
         const roomId = queuing.roomId ?? party?.roomId ?? queuing.partyId;
         const partyId = queuing.partyId ?? party?.partyId;
         const matchTicket = queuing.matchTicket ?? party?.matchTicket;
-        const resultToken = queuing.resultToken ?? party?.resultToken;
         const rawServer = queuing.server ?? party?.server ?? game.wsUrl;
         const server = resolveGameSocketUrl(rawServer, game.ident, roomId);
         const players = toLaunchPlayers(party?.players);
@@ -385,7 +384,6 @@ export class GameCenterMainMenu extends GameCenterBaseActivity {
             roomId,
             ...(partyId ? {partyId} : {}),
             ...(matchTicket ? {matchTicket} : {}),
-            ...(resultToken ? {resultToken} : {}),
             ...(players ? {players} : {}),
             ...(parameters && Object.keys(parameters).length > 0 ? {parameters} : {}),
         };
@@ -420,7 +418,6 @@ export class GameCenterMainMenu extends GameCenterBaseActivity {
                                 roomId: this.queuing.roomId ?? partyFromSocket.roomId,
                                 server: this.queuing.server ?? partyFromSocket.server,
                                 matchTicket: this.queuing.matchTicket ?? partyFromSocket.matchTicket,
-                                resultToken: this.queuing.resultToken ?? partyFromSocket.resultToken,
                             };
                         }
                         return this.openQueuing();

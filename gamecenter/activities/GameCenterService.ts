@@ -34,7 +34,6 @@ export interface IGameCenterParty {
     };
     server?: string;
     matchTicket?: string;
-    resultToken?: string;
     result?: unknown;
     createdAt?: number;
     updatedAt?: number;

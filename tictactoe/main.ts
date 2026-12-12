@@ -147,13 +147,8 @@ export async function main(launch?: IGameCenterServiceLaunch<ITicTacToeResult>) 
 
         async launchPlayActivity(server: string, service: string, roomId: string, playLaunch: IGameCenterPlayLaunch) {
             const socketUrl = resolveSocketUrl(server, roomId);
-            const headers: Record<string, string> = {};
-            if (playLaunch.resultToken) {
-                headers["X-Result-Token"] = playLaunch.resultToken;
-            }
             const socketOptions: RPCSocketOptions = {
                 ...(playLaunch.matchTicket ? {matchTicket: playLaunch.matchTicket} : {}),
-                ...(Object.keys(headers).length > 0 ? {headers} : {}),
             };
             return new TicTacToeGameRoom(socketUrl, service, roomId, socketOptions);
         }

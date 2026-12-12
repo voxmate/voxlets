@@ -96,7 +96,6 @@ interface IBareGameRoomConfig {
     roomId: string;
     partyId?: string;
     matchTicket?: string;
-    resultToken?: string;
     players?: Record<string, { nick: string }>;
     parameters?: any;
 }
@@ -771,7 +770,6 @@ export async function main(rawLaunch: IGameCenterServiceLaunch<IFourColorsResult
                 roomId: (rawLaunch as IBareGameRoomConfig).roomId,
                 ...((rawLaunch as IBareGameRoomConfig).partyId ? {partyId: (rawLaunch as IBareGameRoomConfig).partyId} : {}),
                 ...((rawLaunch as IBareGameRoomConfig).matchTicket ? {matchTicket: (rawLaunch as IBareGameRoomConfig).matchTicket} : {}),
-                ...((rawLaunch as IBareGameRoomConfig).resultToken ? {resultToken: (rawLaunch as IBareGameRoomConfig).resultToken} : {}),
                 ...((rawLaunch as IBareGameRoomConfig).players ? {players: (rawLaunch as IBareGameRoomConfig).players} : {}),
                 ...((rawLaunch as IBareGameRoomConfig).parameters ? {parameters: (rawLaunch as IBareGameRoomConfig).parameters} : {}),
             };
@@ -784,13 +782,8 @@ export async function main(rawLaunch: IGameCenterServiceLaunch<IFourColorsResult
 
         async launchPlayActivity(server: string, service: string, roomId: string, playLaunch: IGameCenterPlayLaunch) {
             const socketUrl = resolveSocketUrl(server, roomId);
-            const headers: Record<string, string> = {};
-            if (playLaunch.resultToken) {
-                headers["X-Result-Token"] = playLaunch.resultToken;
-            }
             const socketOptions: RPCSocketOptions = {
                 ...(playLaunch.matchTicket ? {matchTicket: playLaunch.matchTicket} : {}),
-                ...(Object.keys(headers).length > 0 ? {headers} : {}),
             };
             return new FourColorsGameRoom(socketUrl, service, roomId, socketOptions);
         }

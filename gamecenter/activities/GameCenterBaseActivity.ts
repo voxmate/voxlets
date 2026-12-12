@@ -31,7 +31,6 @@ export interface IGameCenterQueuing {
     roomId?: string;
     server?: string;
     matchTicket?: string;
-    resultToken?: string;
 }
 
 export interface IGameCenterQueuingResult {
