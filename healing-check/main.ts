@@ -1,4 +1,5 @@
 import {Activity, Orchestrator} from "@voxmate/orc/orc";
+import {nextPosition} from "@voxmate/orc/ListPosition";
 import {Gesture} from "@voxmate/voxmate";
 
 interface Tip {
@@ -23,7 +24,7 @@ class TipsActivity extends Activity<void> {
                 return this.end();
             }
             if (input.gesture === Gesture.Right) {
-                this.index += 1;
+                this.index = nextPosition(this.index, tips.length);
             }
         }
     }
