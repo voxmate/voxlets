@@ -1,7 +1,27 @@
 import {IStationDescriptor} from "../common/common.radio";
-import cheerio from "cheerio";
 import {RichActivity} from "@voxmate/orc/RichActivity";
 import {RadioBrowseStationsActivity} from "./RadioBrowseStationsActivity";
+
+const LOCAL_STATIONS_URL = "https://opml.radiotime.com/Browse.ashx?c=local&render=json";
+
+interface IOutline {
+    item?: string;
+    guide_id?: string;
+    text?: string;
+    subtext?: string;
+    children?: IOutline[];
+}
+
+function stationsIn(outlines: IOutline[]): IStationDescriptor[] {
+    const stations: IStationDescriptor[] = [];
+    for (const outline of outlines) {
+        if (outline.item === "station" && outline.guide_id && outline.text)
+            stations.push({id: outline.guide_id, name: outline.text, description: outline.subtext || ""});
+        if (outline.children)
+            stations.push(...stationsIn(outline.children));
+    }
+    return stations;
+}
 
 export class RadioBrowseLocalStationsActivity extends RichActivity {
 
@@ -14,40 +34,25 @@ export class RadioBrowseLocalStationsActivity extends RichActivity {
     protected async init(): Promise<void> {
         await super.init();
 
-        const localRadio = await this.httpGet("https://tunein.com/radio/local/");
-        if (localRadio.code != 200) {
-            throw Error("Unable to communicate with TuneIn");
-        }
-
-        const doc = cheerio.load(localRadio.content);
-        let initialStateData = doc("#initialStateEl").html() as string;
-
-        initialStateData = initialStateData.trim();
-
-        const prefix = "window.INITIAL_STATE=";
-        if (!initialStateData.startsWith(prefix))
-            throw Error("Invalid State Data");
-
-        const json = initialStateData.substr(prefix.length, initialStateData.length - prefix.length - 1);
-        const jdata = JSON.parse(json);
-
-        const localStations = jdata["categories"]["local"]["containerItems"][0]["children"];
-
-        for (let child of localStations) {
-            this.stations.push({
-                "id": child.guideId,
-                "name": child.title,
-                "description": child.description || child.subtitle || ""
-            });
+        try {
+            const response = await this.httpGet(LOCAL_STATIONS_URL);
+            if (response.code != 200)
+                throw Error(`TuneIn answered ${response.code}`);
+            this.stations = stationsIn(JSON.parse(response.content).body);
+        } catch (e) {
+            if (this.isFlowControl(e))
+                throw e;
+            console.error("Local stations failed", e);
         }
     }
 
-    protected async run(): Promise<any> {
+    protected async run(): Promise<void> {
 
-        if (this.stations.length == 0)
-            return await this.sayDynamicInfo("Unable to find local stations");
+        if (this.stations.length == 0) {
+            await this.sayDynamicInfo("Unable to find local stations");
+            return;
+        }
 
         await this.exec(new RadioBrowseStationsActivity(this.stations));
     }
 }
-

@@ -1,0 +1,17 @@
+name: says so when TuneIn has no usable answer, and stays open
+mocks:
+  http:
+    - urlContains: "opml.radiotime.com"
+      status: 200
+      body: '<html>Down for maintenance</html>'
+    - urlContains: "tunein.com"
+      status: 200
+      body: '<html>Down for maintenance</html>'
+steps:
+  - await:
+      contains: "Browse Local Stations"
+  - gesture: right
+  - await:
+      contains: "Unable to find local stations"
+  - await:
+      contains: "Browse Local Stations"

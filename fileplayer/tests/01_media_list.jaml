@@ -1,0 +1,4 @@
+name: reaches the media list
+steps:
+  - await:
+      contains: "No media files"

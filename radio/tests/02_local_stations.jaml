@@ -1,0 +1,18 @@
+name: lists local stations from TuneIn
+mocks:
+  http:
+    - urlContains: "opml.radiotime.com/Browse.ashx?c=local"
+      status: 200
+      body: '{"head": {"title": "Local Radio", "status": "200"}, "body": [{"element": "outline", "text": "Stations", "key": "stations", "children": [{"element": "outline", "type": "audio", "item": "station", "text": "Harbour Radio", "subtext": "News and music", "guide_id": "s1001"}, {"element": "outline", "type": "audio", "item": "station", "text": "Hilltop Radio", "guide_id": "s1002"}]}]}'
+    - urlContains: "tunein.com/radio/local"
+      status: 200
+      body: '<html><script id="initialStateEl">window.INITIAL_STATE={"categories":{"local":{"hasOmittedContainers":true}}};</script></html>'
+steps:
+  - await:
+      contains: "Browse Local Stations"
+  - gesture: right
+  - await:
+      contains: "Harbour Radio"
+  - gesture: down
+  - await:
+      contains: "Hilltop Radio"
