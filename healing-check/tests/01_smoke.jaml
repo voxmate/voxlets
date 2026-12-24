@@ -1,0 +1,9 @@
+name: reads the first tip and exits on swipe left
+steps:
+  - await:
+      contains: "Watering"
+  - gesture: right
+  - await:
+      contains: "Soil"
+  - gesture: left
+  - await: exit
