@@ -1,0 +1,23 @@
+name: explains that a video can't be played and returns to the list
+mocks:
+  http:
+    - urlContains: "henshaws.org.uk/topic"
+      status: 200
+      body: '<html><body><div class="single-resource video"><a href="https://www.henshaws.org.uk/video/"></a><h3>How to cook</h3><div class="description">A cooking video.</div></div></body></html>'
+    - urlContains: "henshaws.org.uk/video"
+      status: 200
+      body: '<html><body><div class="content"><div class="buttons"><a href="https://www.youtube.com/watch?v=VSqdBotRGG8">Watch</a></div></div></body></html>'
+    - urlContains: "henshaws.org.uk/knowledge-village"
+      status: 200
+      body: '<html><body><div class="single-product"><a href="https://www.henshaws.org.uk/topic/"></a><h3>Kitchen</h3><div class="description">Cooking tips.</div></div></body></html>'
+steps:
+  - await:
+      contains: "Kitchen"
+  - gesture: right
+  - await:
+      contains: "How to cook"
+  - gesture: right
+  - await:
+      contains: "can't play YouTube videos right now"
+  - await:
+      contains: "How to cook"
