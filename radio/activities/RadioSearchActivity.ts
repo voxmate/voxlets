@@ -19,7 +19,7 @@ export class RadioSearchActivity extends RichActivity {
 
         const stations: IStationDescriptor[] = [];
 
-        const backend = useBackend<typeof RadioSearchBackendContract>();
+        const backend = useBackend<typeof RadioSearchBackendContract>({reads: ["search"]});
         const result = await this.wrapAny(backend.search({query: normalized}));
         const items = Array.isArray(result?.Items) ? result.Items : [];
         for (let item of items) {
