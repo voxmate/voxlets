@@ -87,7 +87,7 @@ export class RadioService implements IService {
 
     private async getStationFromDescriptor(context: RichActivity, descriptor: IStationDescriptor): Promise<IStation | null> {
 
-        const backend = useBackend<typeof RadioBackendContract>();
+        const backend = useBackend<typeof RadioBackendContract>({reads: ["resolveStreams"]});
         const station = await context.wrapAny(backend.resolveStreams({guideId: descriptor.id}));
         await context.haltIfEnded();
 

@@ -1,5 +1,5 @@
 import {RichActivity} from "@voxmate/orc/RichActivity";
-import {useBackend} from "@voxmate/orc/backend";
+import {isUnanswered, useBackend} from "@voxmate/orc/backend";
 import {IGameCenterServiceResult} from "@voxmate/orc/gamecenter";
 import {Sound} from "@voxmate/voxmate";
 import {IDict} from "@voxmate/voxmate/utility/types";
@@ -113,12 +113,24 @@ export abstract class GameCenterBaseActivity<T = any> extends RichActivity<T> {
 
     protected get backend() {
         if (!this._backend)
-            this._backend = useBackend<typeof GameCenterContract>();
+            this._backend = useBackend<typeof GameCenterContract>({reads: ["me", "games", "current", "recentGames"]});
         return this._backend;
     }
 
     get gcs(): GameCenterService {
         return this[GameCenterServiceToken];
+    }
+
+    protected async sendOrWarn<R>(send: () => Promise<R>, warning: string): Promise<R | null> {
+        try {
+            return await send();
+        } catch (e) {
+            if (!isUnanswered(e))
+                throw e;
+            this.sound(Sound.Bad);
+            await this.sayInfo(`The connection was lost. ${warning}`);
+            return null;
+        }
     }
 
     async getMyGameCenterProfile(refresh: boolean = false): Promise<IGameCenterProfile | null> {
@@ -173,14 +185,17 @@ export abstract class GameCenterBaseActivity<T = any> extends RichActivity<T> {
         if (ok) {
             this.sound(Sound.Good);
             const payload = queuing.partyId ? {partyId: queuing.partyId} : {};
-            await this.freeze(this.backend.leave(payload));
-            this.gcs.party = null;
-            await this.sayInfo("Left the game");
+            const left = await this.sendOrWarn(
+                () => this.freeze(this.backend.leave(payload)), "You may still be in the game.");
+            if (left) {
+                this.gcs.party = null;
+                await this.sayInfo("Left the game");
+            }
         }
     }
 
-    async registerGameCenterProfile(nick: string): Promise<IGameCenterRegistration> {
-        return await this.backend.register({nick});
+    async registerGameCenterProfile(nick: string): Promise<IGameCenterRegistration | null> {
+        return await this.sendOrWarn(() => this.backend.register({nick}), "Your nickname may not have been saved.");
     }
 
     async queueForGame(game: {
@@ -189,7 +204,7 @@ export abstract class GameCenterBaseActivity<T = any> extends RichActivity<T> {
         installedGame?: IInstalledGameInput;
     }): Promise<IGameCenterQueuing | null> {
         const parameters = game.params ?? {};
-        const result = await this.backend.join({
+        const result = await this.sendOrWarn(() => this.backend.join({
             gameIdent: game.ident,
             parameters,
             ...(game.installedGame ? {installedGame: game.installedGame} : {}),
@@ -197,7 +212,7 @@ export abstract class GameCenterBaseActivity<T = any> extends RichActivity<T> {
                 ident: game.ident,
                 ...(Object.keys(parameters).length > 0 ? {params: parameters} : {}),
             },
-        });
+        }), "You may not have joined the game.");
 
         this.gcs.party = result?.party ?? null;
 
@@ -208,7 +223,8 @@ export abstract class GameCenterBaseActivity<T = any> extends RichActivity<T> {
     }
 
     async gatherForParty(partyId?: string): Promise<IGameCenterParty | null> {
-        const party = await this.backend.gather(partyId ? {partyId} : {});
+        const party = await this.sendOrWarn(
+            () => this.freeze(this.backend.gather(partyId ? {partyId} : {})), "Your confirmation may not have been sent.");
         if (party)
             this.gcs.party = party;
         return party ?? null;

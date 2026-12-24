@@ -61,13 +61,13 @@ class GatherForPartyActivity extends GameCenterBaseActivity<GatherForPartyResult
             ui = ui ?? await this.getWithTimeout(5000);
             if (ui && ui.kind == "gesture" && ui.gesture == Gesture.DoubleTap) {
                 try {
-                    await this.freeze(this.gatherForParty(this.partyId));
+                    if (await this.gatherForParty(this.partyId))
+                        return true;
                 } catch (e) {
                     if (e instanceof BackendCallError && (e.status === 409 || e.status === 403 || e.status === 404))
                         return "aborted";
                     throw e;
                 }
-                return true;
             }
         }
         return false;

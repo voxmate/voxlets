@@ -24,6 +24,9 @@ export class GameCenterNicknameEditor extends GameCenterBaseActivity {
             if (nick && nick !== original) {
 
                 const result = await this.registerGameCenterProfile(nick);
+                if (!result)
+                    continue;
+
                 if (result.problem) {
                     await this.sayInfo(result.problem);
                     continue;
