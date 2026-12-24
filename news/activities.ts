@@ -9,7 +9,7 @@ import {
     NewsProvider,
     NewsSectionKind
 } from "./providers/providers";
-import {Actor, ClipboardDataKind, Sound} from "@voxmate/voxmate";
+import {Actor, ClipboardDataKind, IClipboard, Sound} from "@voxmate/voxmate";
 import moment from "moment";
 import {clean, splitSentence} from "./utility";
 import {SmartListActivity, SmartListChanged} from "@voxmate/orc/SmartListActivity";
@@ -292,13 +292,23 @@ export class NewsOptions extends NewsBaseActivity {
         ];
     }
 
+    private async readClipboard(): Promise<IClipboard | null> {
+        let clip: IClipboard | null = null;
+        await this.attemptGatedAction(async () => {
+            clip = await this.wrap(voxmate.system.loadFromClipboard());
+        }, "clipboard");
+        return clip;
+    }
+
     protected async run() {
         const dex = this.roll();
         dex.add(async () => {
             await this.sayDynamicInfo("Add RSS Feed by Link");
         }, async () => {
 
-            const clip = await this.wrap(voxmate.system.loadFromClipboard());
+            const clip = await this.readClipboard();
+            if (!clip) return;
+
             if (clip.kind === ClipboardDataKind.Text && isUri(clip.data)) {
 
                 const feedUrl = clip.data;
