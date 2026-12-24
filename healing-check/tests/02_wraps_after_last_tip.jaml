@@ -1,0 +1,15 @@
+name: wraps back to the first tip after swiping right past the last tip
+steps:
+  - await:
+      contains: "Watering"
+  - gesture: right
+  - await:
+      contains: "Soil"
+  - gesture: right
+  - await:
+      contains: "Light"
+  - gesture: right
+  - await:
+      contains: "Watering"
+  - gesture: left
+  - await: exit
