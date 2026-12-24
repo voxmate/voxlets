@@ -23,7 +23,7 @@ class TipsActivity extends Activity<void> {
                 return this.end();
             }
             if (input.gesture === Gesture.Right) {
-                this.index += 1;
+                this.index = (this.index + 1) % tips.length;
             }
         }
     }
