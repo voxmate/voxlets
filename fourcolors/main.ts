@@ -296,6 +296,7 @@ class FourColorsPlayActivity extends RichActivity {
 
     private leftBump = false;
     private position = 0;
+    private lastReadCardId: number | null = null;
 
     private fixedSelections: ISelection[] = [
         {kind: SelectionKind.DrawButton},
@@ -397,6 +398,7 @@ class FourColorsPlayActivity extends RichActivity {
         const selection = this.currentSelection;
 
         if (selection.kind === SelectionKind.Card && selection.card) {
+            this.lastReadCardId = selection.card.id;
             await this.sayDynamicContent(getCardName(selection.card));
         }
 
@@ -446,6 +448,8 @@ class FourColorsPlayActivity extends RichActivity {
         if (selection.kind === SelectionKind.Card && selection.card) {
 
             if (!this.isMyMove) return await this.notifyNotYourTurn();
+
+            if (selection.card.id !== this.lastReadCardId) return await this.visitCurrentSelection();
 
             if (!this.state.playable.includes(selection.card.id)) {
                 this.sound(Sound.Bad);
