@@ -2,7 +2,8 @@ import {BasePlayer, PlayerOptions} from "@voxmate/orc/player";
 
 import voxmate, {ICastStreamInspectionResult} from "@voxmate/voxmate";
 import {Activity} from "@voxmate/orc/orc";
-import {isPlaylistUrl, RadioService, resolvePlaylistUrl} from "../service";
+import {RadioService} from "../service";
+import {isPlaylistUrl, resolvePlaylistUrl} from "../common/playlists";
 import {IStation, RestartRadio} from "../common/common.radio";
 
 export class RadioStreamActivity extends BasePlayer {

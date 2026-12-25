@@ -1,5 +1,4 @@
 import {Activity, IService} from "@voxmate/orc/orc";
-import {useBackend} from "@voxmate/orc/backend";
 import {
     IFavoriteStations,
     IRadioSettings,
@@ -8,74 +7,12 @@ import {
     IStationGroup,
     RestartRadio
 } from "./common/common.radio";
+import {findStream, goesStale, StreamAnswer, TUNEIN_IS_SILENT} from "./common/tunein";
 import {RadioStreamActivity} from "./activities/RadioStreamActivity";
 import {RichActivity} from "@voxmate/orc/RichActivity";
-import voxmate, {Sound} from "@voxmate/voxmate";
+import {Sound} from "@voxmate/voxmate";
 import {Rolodex} from "@voxmate/orc/rolodex";
 import {RadioMainActivity} from "./activities/RadioMainActivity";
-
-interface ResolvedStreamResponse {
-    compatible: boolean;
-    url?: string;
-    reliability?: number;
-    bitrate?: number;
-    media?: string;
-    isPlaylist?: boolean;
-}
-
-abstract class RadioBackendContract {
-    abstract resolveStreams(input: { guideId: string }): Promise<ResolvedStreamResponse>;
-}
-
-const MAX_PLAYLIST_BYTES = 65536;
-const MAX_PLAYLIST_LINES = 200;
-const HTTP_URL_REGEX = /^https?:\/\/\S+$/i;
-
-export function isPlaylistUrl(url: string): boolean {
-    if (!url || url.endsWith("+++hls"))
-        return false;
-    return /\.(pls|m3u)([?#].*)?$/i.test(url);
-}
-
-export function extractStreamFromPlaylist(content: string): string | null {
-    const bounded = content.slice(0, MAX_PLAYLIST_BYTES);
-    const lines = bounded
-        .split(/\r?\n/, MAX_PLAYLIST_LINES)
-        .map(line => line.trim())
-        .filter(line => line.length > 0);
-    // PLS format: File1=https://...
-    for (const line of lines) {
-        const match = /^file\d+\s*=\s*(\S+)/i.exec(line);
-        if (match && HTTP_URL_REGEX.test(match[1]))
-            return match[1];
-    }
-    // M3U format: first non-comment HTTP(S) URL line
-    for (const line of lines) {
-        if (line.startsWith("#"))
-            continue;
-        if (HTTP_URL_REGEX.test(line))
-            return line;
-    }
-    return null;
-}
-
-export async function resolvePlaylistUrl(context: Activity, url: string): Promise<string> {
-    try {
-        const response = await context.wrap(
-            voxmate.http.request(url, "GET", "", {"Range": "bytes=0-65535"})
-        );
-        if (response.ok && response.content) {
-            const extracted = extractStreamFromPlaylist(response.content);
-            if (extracted && /^https?:\/\//i.test(extracted))
-                return extracted;
-        }
-    } catch (e) {
-        if (context.isFlowControl(e))
-            throw e;
-        console.log("Failed to resolve playlist URL, falling back to original URL", e);
-    }
-    return url;
-}
 
 export class RadioService implements IService {
 
@@ -85,24 +22,32 @@ export class RadioService implements IService {
 
     }
 
-    private async getStationFromDescriptor(context: RichActivity, descriptor: IStationDescriptor): Promise<IStation | null> {
+    private async getStationFromDescriptor(context: Activity, descriptor: IStationDescriptor): Promise<IStation | null> {
 
-        const backend = useBackend<typeof RadioBackendContract>({reads: ["resolveStreams"]});
-        const station = await context.wrapAny(backend.resolveStreams({guideId: descriptor.id}));
+        let stream: StreamAnswer | null;
+        try {
+            stream = await context.freeze(() => findStream(context, descriptor.id), "Connecting...");
+        } catch (e) {
+            if (context.isFlowControl(e))
+                throw e;
+            console.error("Finding the stream failed", e);
+            await context.haltIfEnded();
+            await context.sayDynamicInfo(TUNEIN_IS_SILENT);
+            return null;
+        }
         await context.haltIfEnded();
 
-        if (!station || !station.compatible || !station.url) {
-            await context.sayDynamicInfo(`Sorry, I am unable to get a compatible stream for ${descriptor.name}`);
+        if (stream === "not in this country") {
+            await context.sayDynamicInfo(`Sorry, ${descriptor.name} is not available in your country`);
             return null;
         }
 
-        const shouldResolve = !station.url.endsWith("+++hls") && (station.isPlaylist === true || isPlaylistUrl(station.url));
-        const streamUrl = shouldResolve
-            ? await resolvePlaylistUrl(context, station.url)
-            : station.url;
-        const stillPlaylist = Boolean(station.isPlaylist && streamUrl === station.url);
+        if (stream === null || stream === "not playable") {
+            await context.sayDynamicInfo(`Sorry, ${descriptor.name} cannot be played`);
+            return null;
+        }
 
-        return {...descriptor, url: streamUrl, group: "", isPlaylist: stillPlaylist};
+        return {group: "", ...descriptor, ...stream};
     }
 
     async getFavoriteStations(): Promise<IFavoriteStations> {
@@ -143,20 +88,16 @@ export class RadioService implements IService {
         return {freeStations: stations, stationGroups: stationGroups};
     }
 
-    async stream(context: RichActivity, descriptor: IStationDescriptor) {
-        try {
-            const station = await this.getStationFromDescriptor(context, descriptor);
-            if (station != null)
-                await context.exec(new RadioStreamActivity(station, station.url));
+    async stream(context: Activity, descriptor: IStationDescriptor) {
+        const station = await this.getStationFromDescriptor(context, descriptor);
+        if (station != null)
+            await context.exec(new RadioStreamActivity(station, station.url));
+    }
 
-        } catch (e) {
-            if (context.isFlowControl(e))
-                throw e;
-            if (e === RestartRadio)
-                throw e;
-            await context.haltIfEnded();
-            await context.sayInfo("Unable to reach Voxmate Server");
-        }
+    async play(context: Activity, station: IStation) {
+        if (goesStale(station.url))
+            await this.stream(context, station);
+        else await context.exec(new RadioStreamActivity(station));
     }
 
     addStationOptions(context: Activity, options: Rolodex, station: IStation) {
@@ -164,7 +105,7 @@ export class RadioService implements IService {
         options.add(async () => {
             await context.sayDynamicInfo(`Listen to ${station.name}`);
         }, async () => {
-            await context.exec(new RadioStreamActivity(station));
+            await this.play(context, station);
             options.unwind();
         });
 
@@ -219,22 +160,9 @@ export class RadioService implements IService {
 
         const options = context.roll();
 
-        let descriptor: IStation | null;
-        if (!("url" in station)) {
-            try {
-                descriptor = await this.getStationFromDescriptor(context, station);
-            } catch (e) {
-                if (context.isFlowControl(e))
-                    throw e;
-                if (e === RestartRadio)
-                    throw e;
-                await context.haltIfEnded();
-                await context.sayInfo("Unable to reach Voxmate Server");
-                return;
-            }
-        } else {
-            descriptor = { ...station, group: station.group ?? "" };
-        }
+        const descriptor = "url" in station
+            ? {...station, group: station.group ?? ""}
+            : await this.getStationFromDescriptor(context, station);
 
         if (descriptor == null) {
             context.sound(Sound.EndContent);

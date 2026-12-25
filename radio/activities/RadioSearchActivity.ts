@@ -1,54 +1,12 @@
 import {RichActivity} from "@voxmate/orc/RichActivity";
-import {useBackend} from "@voxmate/orc/backend";
 import {IStationDescriptor} from "../common/common.radio";
+import {searchStations, TUNEIN_IS_SILENT} from "../common/tunein";
 import {RadioBrowseStationsActivity} from "./RadioBrowseStationsActivity";
 import {Sound} from "@voxmate/voxmate";
 
 const MAX_SEARCH_QUERY_LENGTH = 500;
 
-abstract class RadioSearchBackendContract {
-    abstract search(input: { query: string }): Promise<{ Items?: any[] }>;
-}
-
 export class RadioSearchActivity extends RichActivity {
-
-    async search(query: string): Promise<IStationDescriptor[]> {
-        const normalized = query.trim().slice(0, MAX_SEARCH_QUERY_LENGTH);
-        if (!normalized)
-            return [];
-
-        const stations: IStationDescriptor[] = [];
-
-        const backend = useBackend<typeof RadioSearchBackendContract>({reads: ["search"]});
-        const result = await this.wrapAny(backend.search({query: normalized}));
-        const items = Array.isArray(result?.Items) ? result.Items : [];
-        for (let item of items) {
-            if (!item)
-                continue;
-
-            if (item.ContainerType == "Stations" && Array.isArray(item.Children)) {
-                for (let child of item.Children) {
-                    if (!child)
-                        continue;
-                    stations.push({
-                        id: child.GuideId,
-                        name: child.Title,
-                        description: child.Description,
-                    });
-                }
-            }
-
-            if (item.Type == "Station") {
-                stations.push({
-                    id: item.GuideId,
-                    name: item.Title,
-                    description: item.Description,
-                });
-            }
-        }
-
-        return stations;
-    }
 
     protected async run() {
         const rawQuery = await this.getSearchQuery();
@@ -64,12 +22,12 @@ export class RadioSearchActivity extends RichActivity {
 
         let stations: IStationDescriptor[] | null;
         try {
-            stations = await this.freeze(() => this.search(query), "Searching...");
+            stations = await this.freeze(() => searchStations(this, query), "Searching...");
         } catch (e) {
             if (this.isFlowControl(e))
                 throw e;
             console.error("Radio search failed", e);
-            await this.sayDynamicInfo("Unable to reach Voxmate Server");
+            await this.sayDynamicInfo(TUNEIN_IS_SILENT);
             this.sound(Sound.EndContent);
             return;
         }

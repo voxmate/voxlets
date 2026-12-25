@@ -1,27 +1,7 @@
 import {IStationDescriptor} from "../common/common.radio";
+import {localStations} from "../common/tunein";
 import {RichActivity} from "@voxmate/orc/RichActivity";
 import {RadioBrowseStationsActivity} from "./RadioBrowseStationsActivity";
-
-const LOCAL_STATIONS_URL = "https://opml.radiotime.com/Browse.ashx?c=local&render=json";
-
-interface IOutline {
-    item?: string;
-    guide_id?: string;
-    text?: string;
-    subtext?: string;
-    children?: IOutline[];
-}
-
-function stationsIn(outlines: IOutline[]): IStationDescriptor[] {
-    const stations: IStationDescriptor[] = [];
-    for (const outline of outlines) {
-        if (outline.item === "station" && outline.guide_id && outline.text)
-            stations.push({id: outline.guide_id, name: outline.text, description: outline.subtext || ""});
-        if (outline.children)
-            stations.push(...stationsIn(outline.children));
-    }
-    return stations;
-}
 
 export class RadioBrowseLocalStationsActivity extends RichActivity {
 
@@ -35,10 +15,7 @@ export class RadioBrowseLocalStationsActivity extends RichActivity {
         await super.init();
 
         try {
-            const response = await this.httpGet(LOCAL_STATIONS_URL);
-            if (response.code != 200)
-                throw Error(`TuneIn answered ${response.code}`);
-            this.stations = stationsIn(JSON.parse(response.content).body);
+            this.stations = await localStations(this);
         } catch (e) {
             if (this.isFlowControl(e))
                 throw e;
