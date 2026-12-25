@@ -148,8 +148,7 @@ export class VoxLiveChat extends RPCSocketActivity {
 
             if (text) {
                 this.postMessage(text);
-                if (this.isConnectionLost)
-                    await this.sayDynamicInfo("Your message will be sent when you are connected again.");
+                this.tellWhileLost("Your message will be sent when you are connected again.");
             }
         });
     }
