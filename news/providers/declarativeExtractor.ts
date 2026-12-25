@@ -11,7 +11,7 @@ import {
     INewsArticleSection,
 } from "./providers";
 
-// Pure-data declarative extractor schema (docs/epic/self-healing-voxlets/feats/04-declarative-extractor-model.md).
+// Pure-data declarative extractor schema.
 // Everything site-specific is JSON-serializable data so the `self-healer` agent can mutate a broken
 // schema and validate it directly against a captured HTML fixture without touching imperative code.
 
