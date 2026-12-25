@@ -86,7 +86,7 @@ class TicTacToeBoardActivity extends NavigatorActivity {
 
         if (!this.game.canPick) {
             this.sound(Sound.Bad);
-            await this.sayInfo("It's not your turn");
+            this.setInterrupt(await this.sayInfo("It's not your turn"));
             return false;
         }
 
