@@ -1,7 +1,7 @@
-name: boots to audiobook provider menu
+name: opens the library of LibriVox
 steps:
   - await:
       contains: "Librivox"
-  - gesture: Down
+  - gesture: right
   - await:
-      say: "*"
+      contains: "My Bookshelf"
