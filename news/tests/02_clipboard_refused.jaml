@@ -1,0 +1,15 @@
+name: a refused clipboard is explained, with how to be asked again
+steps:
+  - await:
+      contains: "publication"
+  - gesture: up
+  - await:
+      text: "Settings"
+  - gesture: right
+  - await:
+      text: "Add RSS Feed by Link"
+  - gesture: right
+  - await:
+      text: "News can't use the clipboard because you didn't allow it. Open News again to be asked again."
+  - await:
+      text: "Add RSS Feed by Link"
