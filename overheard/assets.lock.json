@@ -1,0 +1,1286 @@
+{
+  "schemaVersion": 1,
+  "assets": [
+    {
+      "name": "boot/bump.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/bump.ogg",
+      "sha256": "cd828d36393e3598b5d97346570f111ed591f07012096a6d7798292ee3515216",
+      "sizeBytes": 4796,
+      "durationMs": 600
+    },
+    {
+      "name": "boot/clue.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/clue.ogg",
+      "sha256": "836b17c0f5f505b8b5952250f1a89f936e4a65cfeb345e1dad4df08fceb1e1b4",
+      "sizeBytes": 9580,
+      "durationMs": 1800
+    },
+    {
+      "name": "boot/shimmer.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/shimmer.ogg",
+      "sha256": "45a194f788c847d92652f3792d57caaeb8311bdadff30fe079593a0c86231f57",
+      "sizeBytes": 12432,
+      "durationMs": 2400
+    },
+    {
+      "name": "boot/steps_cobbles.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/steps_cobbles.ogg",
+      "sha256": "78e22c45f4f90aa97234dec572850127ec5d7fc14c7cb21b5f77de5c1f271f39",
+      "sizeBytes": 9411,
+      "durationMs": 3000
+    },
+    {
+      "name": "boot/steps_dirt.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/steps_dirt.ogg",
+      "sha256": "38bbd506b35b95c7d17d501fa8fd8e10a11b649e41ca16c3f41da9008803e271",
+      "sizeBytes": 10936,
+      "durationMs": 3000
+    },
+    {
+      "name": "boot/steps_grass.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/steps_grass.ogg",
+      "sha256": "06888b0e91862d6cda669d87e7613928581f7a2afd5deca28fe01fa2f5646ae3",
+      "sizeBytes": 21066,
+      "durationMs": 3000
+    },
+    {
+      "name": "boot/steps_gravel.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/steps_gravel.ogg",
+      "sha256": "7a4ad0e0d043c363ce49593c9939c30cf11e0d8228b160395d1413a089a30c42",
+      "sizeBytes": 23049,
+      "durationMs": 3000
+    },
+    {
+      "name": "boot/steps_leaves.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/steps_leaves.ogg",
+      "sha256": "c05a1770922c4a22f44b9832075aa4a6f7da51bdd1a4645ba7108b7b77d312d9",
+      "sizeBytes": 23256,
+      "durationMs": 3000
+    },
+    {
+      "name": "boot/steps_planks.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/steps_planks.ogg",
+      "sha256": "02872a565e3b57295360b15fea95282824be66aff5b93c2c899214f766b7b5a4",
+      "sizeBytes": 10131,
+      "durationMs": 3000
+    },
+    {
+      "name": "boot/steps_stone.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/steps_stone.ogg",
+      "sha256": "5c8f286054ead8e1bb3eab0724ee2e8191c8b96d000995be0f607ad5d62c2237",
+      "sizeBytes": 12725,
+      "durationMs": 3000
+    },
+    {
+      "name": "boot/steps_water.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/steps_water.ogg",
+      "sha256": "cb4e4d49ddd07df41d3f9d280024df0d5d77ab2a7f89ee81a4330cfb10eda737",
+      "sizeBytes": 22408,
+      "durationMs": 3000
+    },
+    {
+      "name": "core/bell.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/bell.ogg",
+      "sha256": "e81f8bfee68d93221a2f8213f847ac477469392c8df4ac659d51d7685406392a",
+      "sizeBytes": 31631,
+      "durationMs": 15000
+    },
+    {
+      "name": "core/chimes.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/chimes.ogg",
+      "sha256": "bca42f6a8cc663549028c369fe305b547b4c238731790b10690976ec6976acbb",
+      "sizeBytes": 43178,
+      "durationMs": 16000
+    },
+    {
+      "name": "core/door_close.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/door_close.ogg",
+      "sha256": "cfc2f14530059076460c968a0a24d8459e471c0c5ae9e8c9831b4c44cf755b4b",
+      "sizeBytes": 5447,
+      "durationMs": 900
+    },
+    {
+      "name": "core/door_open.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/door_open.ogg",
+      "sha256": "0e1096341a1c448d3bd402661991ce863bd44b1134d8bd6ce026e2efdb6d920d",
+      "sizeBytes": 12362,
+      "durationMs": 1400
+    },
+    {
+      "name": "core/forge.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/forge.ogg",
+      "sha256": "416e63180a7eebf9d437d6d28c2af3889772b61595cccac0173c1c58ebb36c78",
+      "sizeBytes": 60835,
+      "durationMs": 10000
+    },
+    {
+      "name": "core/fountain.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/fountain.ogg",
+      "sha256": "887e197e4ef7a576e9809598c4769f38098fa1d085565f27dd00dd2897647d63",
+      "sizeBytes": 81063,
+      "durationMs": 12000
+    },
+    {
+      "name": "core/hammer.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/hammer.ogg",
+      "sha256": "cda7278b37f43eeb25b35567040185e6f9dc7f5c13b6c6d4571ac9bb94d98513",
+      "sizeBytes": 26048,
+      "durationMs": 8000
+    },
+    {
+      "name": "core/hearth.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/hearth.ogg",
+      "sha256": "eb7a15625294c80061c07d305bd2cd1bbcda1ba0bfac5d2d2266219f8e67c91f",
+      "sizeBytes": 60877,
+      "durationMs": 12000
+    },
+    {
+      "name": "core/hum.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/hum.ogg",
+      "sha256": "e5c566310e7d2157dc2524574f880eb2fa71d7aa75b08b4515acbbd75de558f5",
+      "sizeBytes": 17148,
+      "durationMs": 8000
+    },
+    {
+      "name": "core/woods.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/woods.ogg",
+      "sha256": "83b412b6737c2b5a44eb39a08e159287b1ab8110bd544969a2441784489c4404",
+      "sizeBytes": 106118,
+      "durationMs": 16000
+    },
+    {
+      "name": "voices/act1/ambrose_bell_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/ambrose_bell_1.ogg",
+      "sha256": "37de4e3217735abb8e30bc88a4578f748a497f5f916e0442a235bd9b98c9c036",
+      "sizeBytes": 54624,
+      "durationMs": 8046
+    },
+    {
+      "name": "voices/act1/ambrose_greeting_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/ambrose_greeting_1.ogg",
+      "sha256": "ee178f8b12b357a9b06b367e575bf7376d9e7ac028cb85f39b412c4e8fed8514",
+      "sizeBytes": 35038,
+      "durationMs": 4989
+    },
+    {
+      "name": "voices/act1/ambrose_midnight_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/ambrose_midnight_1.ogg",
+      "sha256": "c96ffadc08abb62e60370e0ec222907647b6473572da9c0a7b4a4e16da7800ad",
+      "sizeBytes": 28942,
+      "durationMs": 4049
+    },
+    {
+      "name": "voices/act1/ambrose_tobias_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/ambrose_tobias_1.ogg",
+      "sha256": "ecaa81cb6d43e7807cc4714b257e00db73b1b83aaa8c6e507b3c1b01449809b5",
+      "sizeBytes": 44311,
+      "durationMs": 6348
+    },
+    {
+      "name": "voices/act1/burned_page_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/burned_page_1.ogg",
+      "sha256": "19370510293d02b7f193a99fd5977e03109b985c82eefc9944b91287e4af4368",
+      "sizeBytes": 45696,
+      "durationMs": 6844
+    },
+    {
+      "name": "voices/act1/burned_page_2.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/burned_page_2.ogg",
+      "sha256": "9fe1c7b7e0cd35d795dff995e030d3c6041b0d6db582f564feda6d3f56316d5d",
+      "sizeBytes": 20309,
+      "durationMs": 2691
+    },
+    {
+      "name": "voices/act1/burned_page_3.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/burned_page_3.ogg",
+      "sha256": "2ab0769774cd76947e415ab7310840661d2553ce12ca3d0aed40a2660d6ba688",
+      "sizeBytes": 31627,
+      "durationMs": 4676
+    },
+    {
+      "name": "voices/act1/burned_page_4.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/burned_page_4.ogg",
+      "sha256": "389d7960ab4f2529481bc6a0eaca22d6ecfbad8b49d4332734e54bf40a083ca0",
+      "sizeBytes": 42051,
+      "durationMs": 6113
+    },
+    {
+      "name": "voices/act1/burned_page_5.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/burned_page_5.ogg",
+      "sha256": "933fa876877bd06fbf4c694ee231f366eb565776445eea5997e63f5e727999ba",
+      "sizeBytes": 38655,
+      "durationMs": 5721
+    },
+    {
+      "name": "voices/act1/burned_page_6.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/burned_page_6.ogg",
+      "sha256": "346c27bd57f05d3e956a68a232008c1a6de65d3df0f979364159ff71c4600cfa",
+      "sizeBytes": 14214,
+      "durationMs": 1802
+    },
+    {
+      "name": "voices/act1/burned_page_7.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/burned_page_7.ogg",
+      "sha256": "532ea95792c86e01fc6f8a1d9bd9fe00fcfaa927213c89ffbf7ed004f9a4a901",
+      "sizeBytes": 29331,
+      "durationMs": 4362
+    },
+    {
+      "name": "voices/act1/burned_page_cover_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/burned_page_cover_1.ogg",
+      "sha256": "124322b8f222f24c0517152f4ce1d7a9bcfca54b0ff6b54e1a32a7082230800f",
+      "sizeBytes": 20573,
+      "durationMs": 2769
+    },
+    {
+      "name": "voices/act1/burned_page_cover_2.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/burned_page_cover_2.ogg",
+      "sha256": "1a421ddbf1fe107df0c3b19685817b944558e4fa6e9c14e99891925ca2c7d513",
+      "sizeBytes": 25943,
+      "durationMs": 3709
+    },
+    {
+      "name": "voices/act1/burned_page_cover_3.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/burned_page_cover_3.ogg",
+      "sha256": "997124412f64f11848b229175ba04621ec5500d4c7b8d3ff7f6f589081418dfb",
+      "sizeBytes": 31153,
+      "durationMs": 4441
+    },
+    {
+      "name": "voices/act1/empty_shelf_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/empty_shelf_1.ogg",
+      "sha256": "87b3f59dc607d22ae228c2fe6a06d27553d643e270d62e492f73ac4e8a32ab04",
+      "sizeBytes": 29247,
+      "durationMs": 4127
+    },
+    {
+      "name": "voices/act1/empty_shelf_2.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/empty_shelf_2.ogg",
+      "sha256": "f445575236a4ecb5ac23af0f2ddb8c29ecdf537f1b78b48b2f9e38cde95ecd50",
+      "sizeBytes": 29772,
+      "durationMs": 4362
+    },
+    {
+      "name": "voices/act1/empty_shelf_3.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/empty_shelf_3.ogg",
+      "sha256": "1e314677e79be8157339f8d8fdb959532007d7593c7bce8f98404aa82cb0870c",
+      "sizeBytes": 23466,
+      "durationMs": 3239
+    },
+    {
+      "name": "voices/act1/empty_shelf_4.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/empty_shelf_4.ogg",
+      "sha256": "32b3168da7da28a6cf7df8d80e66d518faa47b19aa466962545e74ab8f70d2e0",
+      "sizeBytes": 41373,
+      "durationMs": 6191
+    },
+    {
+      "name": "voices/act1/empty_shelf_5.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/empty_shelf_5.ogg",
+      "sha256": "2a6a16e62e2dd16bd97ecb66570efc69b5c6e28a426583d5fc6803b994fa466e",
+      "sizeBytes": 27609,
+      "durationMs": 3866
+    },
+    {
+      "name": "voices/act1/empty_shelf_6.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/empty_shelf_6.ogg",
+      "sha256": "84e411b45a9ca32a029069e5eb31968126801a547cd5c6d37d78ccd93205d404",
+      "sizeBytes": 47187,
+      "durationMs": 7158
+    },
+    {
+      "name": "voices/act1/empty_shelf_7.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/empty_shelf_7.ogg",
+      "sha256": "45720fe37f8a2e21fdf3d1b3579ad0cd4aadd82f5cba66766cc7f662eba8c1ba",
+      "sizeBytes": 14143,
+      "durationMs": 1802
+    },
+    {
+      "name": "voices/act1/empty_shelf_8.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/empty_shelf_8.ogg",
+      "sha256": "7cf807b43ab0f452ad3d6a346be55f40467790ebcd49b39e461e853b0fc8bf10",
+      "sizeBytes": 37176,
+      "durationMs": 5407
+    },
+    {
+      "name": "voices/act1/empty_shelf_cover_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/empty_shelf_cover_1.ogg",
+      "sha256": "7b9e36296f9b8eabbd93bcdc22bdaba7178ca6573b43e62082cb4250b0e517a6",
+      "sizeBytes": 20021,
+      "durationMs": 2847
+    },
+    {
+      "name": "voices/act1/empty_shelf_cover_2.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/empty_shelf_cover_2.ogg",
+      "sha256": "e9e784c61a60aee4986ef20153ad45e92bd5ccc7a4dbb3d9c7f25e29688dd384",
+      "sizeBytes": 13885,
+      "durationMs": 1724
+    },
+    {
+      "name": "voices/act1/empty_shelf_cover_3.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/empty_shelf_cover_3.ogg",
+      "sha256": "fb0c4f65025d0f4989054eb22af828194eeb9d836449a50873d88073a8125f04",
+      "sizeBytes": 27869,
+      "durationMs": 4127
+    },
+    {
+      "name": "voices/act1/first_change_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/first_change_1.ogg",
+      "sha256": "e7b4b0768e2b9dbcafe9c465394a66e6a2d43b2572e9cb5e05b303771d41b3e7",
+      "sizeBytes": 42835,
+      "durationMs": 6269
+    },
+    {
+      "name": "voices/act1/first_change_2.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/first_change_2.ogg",
+      "sha256": "9e5a817f9751eddf4b2c1014c4d8e7449d40966ae765af830f9eb4514e3e770d",
+      "sizeBytes": 39190,
+      "durationMs": 5564
+    },
+    {
+      "name": "voices/act1/garrick_greeting_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/garrick_greeting_1.ogg",
+      "sha256": "7b1145975c0b4b07bb7a556746a74dcb8726a0be77582302a13f7f994e90cec5",
+      "sizeBytes": 32410,
+      "durationMs": 4754
+    },
+    {
+      "name": "voices/act1/garrick_home_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/garrick_home_1.ogg",
+      "sha256": "eac0c7dd4a06219caf823bac5572ff9d668beaac95fba1336feea3bf59366712",
+      "sizeBytes": 33835,
+      "durationMs": 4833
+    },
+    {
+      "name": "voices/act1/garrick_midnight_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/garrick_midnight_1.ogg",
+      "sha256": "0c92f882bdae369bdb1bd339077888d9ecc3dcc43dd703cbdc67e3ab234fe0cd",
+      "sizeBytes": 30396,
+      "durationMs": 3866
+    },
+    {
+      "name": "voices/act1/garrick_ringer_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/garrick_ringer_1.ogg",
+      "sha256": "3d75b184c943bc470b38212f2967ce137d12144c1deefc802cf6e76a7a171957",
+      "sizeBytes": 30359,
+      "durationMs": 3788
+    },
+    {
+      "name": "voices/act1/garrick_stroke_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/garrick_stroke_1.ogg",
+      "sha256": "131abbe0c1a39c76c226282cce57229f8cce27eed057c144a36da666ef1b1e45",
+      "sizeBytes": 51760,
+      "durationMs": 7811
+    },
+    {
+      "name": "voices/act1/garrick_tobias_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/garrick_tobias_1.ogg",
+      "sha256": "8bb4baefa0ac630131d9af13f3ce962bc31ef74578df5db51c7aa2966931ba2b",
+      "sizeBytes": 27722,
+      "durationMs": 4206
+    },
+    {
+      "name": "voices/act1/introduction_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/introduction_1.ogg",
+      "sha256": "1d7cb4958511f7a493c47c31bb70fffe1a900827a4d1a8cabf6fa8d078f350eb",
+      "sizeBytes": 48053,
+      "durationMs": 6922
+    },
+    {
+      "name": "voices/act1/introduction_2.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/introduction_2.ogg",
+      "sha256": "f69c175f602a8295da249a2c9e3140d25c3196776f84a2d0220e8d3e03b6c753",
+      "sizeBytes": 54145,
+      "durationMs": 7889
+    },
+    {
+      "name": "voices/act1/introduction_3.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/introduction_3.ogg",
+      "sha256": "a1aae2189ebdf9901ff7879195720960170cce041d223107afba44ba8ba35afb",
+      "sizeBytes": 43574,
+      "durationMs": 6766
+    },
+    {
+      "name": "voices/act1/introduction_4.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/introduction_4.ogg",
+      "sha256": "e1c8f53917e8cd4bf66e3f1e224f1ceb23c13a23651ca89fc908698708b94359",
+      "sizeBytes": 48841,
+      "durationMs": 7236
+    },
+    {
+      "name": "voices/act1/isolde_greeting_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/isolde_greeting_1.ogg",
+      "sha256": "7f2d4afaa09c89742ab9da736d838574f91db3535f8d20dcffdb317775a97380",
+      "sizeBytes": 17938,
+      "durationMs": 2351
+    },
+    {
+      "name": "voices/act1/isolde_midnight_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/isolde_midnight_1.ogg",
+      "sha256": "08af3c099305eae3161e4621bc4f2997ae70408ddeaf8e68dc0a9c5469167e9f",
+      "sizeBytes": 28188,
+      "durationMs": 3971
+    },
+    {
+      "name": "voices/act1/isolde_name_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/isolde_name_1.ogg",
+      "sha256": "27449218f9574e3143be332de8bfed2c387000076e8bc459874907a59f024755",
+      "sizeBytes": 27932,
+      "durationMs": 3971
+    },
+    {
+      "name": "voices/act1/isolde_name_2.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/isolde_name_2.ogg",
+      "sha256": "7a2d459171b3318fd82b337da563366c63f20d38143212bc7f2ceba53ef99b3c",
+      "sizeBytes": 36964,
+      "durationMs": 5251
+    },
+    {
+      "name": "voices/act1/isolde_sleep_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/isolde_sleep_1.ogg",
+      "sha256": "45846a704f388ad6751a0b489438bf62f1709b54c62d2fe02e5cceedb11e6703",
+      "sizeBytes": 28596,
+      "durationMs": 4049
+    },
+    {
+      "name": "voices/act1/isolde_tobias_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/isolde_tobias_1.ogg",
+      "sha256": "9d40e2b9bf7468c4fe42539ce20bebb0756475655092b8be39a1e4cb1cdbd099",
+      "sizeBytes": 28595,
+      "durationMs": 4127
+    },
+    {
+      "name": "voices/act1/late_stroke_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/late_stroke_1.ogg",
+      "sha256": "6fbbbbd418b68c6542800e197cc6a5d48f687c3f8e6a0aca6a36b7538c392592",
+      "sizeBytes": 29293,
+      "durationMs": 4206
+    },
+    {
+      "name": "voices/act1/late_stroke_2.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/late_stroke_2.ogg",
+      "sha256": "8fdd9d557ef6bcc6986b1f2d5323651056e0978db0fba938d780766372964368",
+      "sizeBytes": 19261,
+      "durationMs": 2586
+    },
+    {
+      "name": "voices/act1/late_stroke_3.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/late_stroke_3.ogg",
+      "sha256": "1919d6ba50c786d2656d708fcf6282ff1bec9f0b584a0ba36b4f28b934a27fda",
+      "sizeBytes": 26235,
+      "durationMs": 3788
+    },
+    {
+      "name": "voices/act1/late_stroke_4.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/late_stroke_4.ogg",
+      "sha256": "7c6ad455282f5eca0a73294e0c9a09d683052456cc71a8371885f8ead25dc6c7",
+      "sizeBytes": 45078,
+      "durationMs": 6844
+    },
+    {
+      "name": "voices/act1/late_stroke_5.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/late_stroke_5.ogg",
+      "sha256": "8377c497a14612e2b79a9841ca05fcb039ed2a691e4eb43a0e27cddb0f32c939",
+      "sizeBytes": 21751,
+      "durationMs": 3082
+    },
+    {
+      "name": "voices/act1/late_stroke_6.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/late_stroke_6.ogg",
+      "sha256": "e5169be2760fb28b9731750abafc5778236f8048f0899100dbae827285a21618",
+      "sizeBytes": 49733,
+      "durationMs": 6922
+    },
+    {
+      "name": "voices/act1/late_stroke_7.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/late_stroke_7.ogg",
+      "sha256": "0c11962e2d6fa4ee2f2e6198646a3fbc6dd9c97bb68a9e605c023bb9dba9753f",
+      "sizeBytes": 16388,
+      "durationMs": 2038
+    },
+    {
+      "name": "voices/act1/late_stroke_8.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/late_stroke_8.ogg",
+      "sha256": "214848104bb7da97dc4dd34222584a646e9bd45585ae59ae027792e4019e8fe8",
+      "sizeBytes": 23024,
+      "durationMs": 3004
+    },
+    {
+      "name": "voices/act1/late_stroke_cover_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/late_stroke_cover_1.ogg",
+      "sha256": "9224a703b69b03c72a3dfe8d9d35632150dd667b752f12f520e33d0f060df5be",
+      "sizeBytes": 17069,
+      "durationMs": 2194
+    },
+    {
+      "name": "voices/act1/late_stroke_cover_2.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/late_stroke_cover_2.ogg",
+      "sha256": "88e77c7e7356d6dd3ed861757cc49d45948755fefda8ab64eeace5629617792d",
+      "sizeBytes": 20795,
+      "durationMs": 2926
+    },
+    {
+      "name": "voices/act1/late_stroke_cover_3.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/late_stroke_cover_3.ogg",
+      "sha256": "aeb7ad82f4429e4b05bf3435160612cf9a3bca899770125476a4b9be4d526b7c",
+      "sizeBytes": 10895,
+      "durationMs": 1306
+    },
+    {
+      "name": "voices/act1/look_labels_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/look_labels_1.ogg",
+      "sha256": "1fa4b8f9b514b195c743bce766356e7ae30f362fd7b3214dcccf2d09311dcfd9",
+      "sizeBytes": 44295,
+      "durationMs": 6426
+    },
+    {
+      "name": "voices/act1/look_shelf_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/look_shelf_1.ogg",
+      "sha256": "474bebc8465b5f7d7784002f26755af4ee35fef4e4c87489e9b623ae307fd27c",
+      "sizeBytes": 38442,
+      "durationMs": 5642
+    },
+    {
+      "name": "voices/act1/look_slate_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/look_slate_1.ogg",
+      "sha256": "64c6caa3accfae9698573b09dabc719289a50684e6ef796a0748527ebd20f8cd",
+      "sizeBytes": 50353,
+      "durationMs": 8046
+    },
+    {
+      "name": "voices/act1/look_water_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/look_water_1.ogg",
+      "sha256": "52da857a8210d1d3b648ad9f88163b8b6587db08b39c184d16f838293db592ce",
+      "sizeBytes": 35571,
+      "durationMs": 5329
+    },
+    {
+      "name": "voices/act1/marta_crowns_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/marta_crowns_1.ogg",
+      "sha256": "a72eb80c6513b3c3691c1b79fe3cef845c82dcca043cf2981f91a8d64e22d670",
+      "sizeBytes": 45226,
+      "durationMs": 6766
+    },
+    {
+      "name": "voices/act1/marta_greeting_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/marta_greeting_1.ogg",
+      "sha256": "ae5a94845f945c8400481ce3fdcb39777fe40a1bfe8852412b0b69bee2134eef",
+      "sizeBytes": 34305,
+      "durationMs": 4989
+    },
+    {
+      "name": "voices/act1/marta_midnight_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/marta_midnight_1.ogg",
+      "sha256": "c453a5d1da1973560f00eba8e77ecc8abca94037c972828950a5cb2e90584e81",
+      "sizeBytes": 47024,
+      "durationMs": 7001
+    },
+    {
+      "name": "voices/act1/marta_stand_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/marta_stand_1.ogg",
+      "sha256": "136c4845665f7b2ee0cc62362cc2d3ae9d55a3cc415e6bae39c106e8b1018986",
+      "sizeBytes": 41178,
+      "durationMs": 5956
+    },
+    {
+      "name": "voices/act1/marta_stand_2.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/marta_stand_2.ogg",
+      "sha256": "7249b112ba682e5e5a86709ff438fb61e721adb2fc8bd32b4b722d4785927fc4",
+      "sizeBytes": 37365,
+      "durationMs": 5642
+    },
+    {
+      "name": "voices/act1/marta_tobias_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/marta_tobias_1.ogg",
+      "sha256": "ac0ed9cd3b8b17dc090392d15bb93b5df0a4bb8251b7a8f011ed3a8af98bc332",
+      "sizeBytes": 57712,
+      "durationMs": 8673
+    },
+    {
+      "name": "voices/act1/one_cup_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/one_cup_1.ogg",
+      "sha256": "44eabb09f9acde30cf04cef9f3d02b047d033d72164d0a2c0793e022f967fe3c",
+      "sizeBytes": 25791,
+      "durationMs": 3474
+    },
+    {
+      "name": "voices/act1/one_cup_2.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/one_cup_2.ogg",
+      "sha256": "1a2bc99943f6763e90765c7d54e79b0cd87720d378e318af205c7a1f4e723732",
+      "sizeBytes": 16017,
+      "durationMs": 2116
+    },
+    {
+      "name": "voices/act1/one_cup_3.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/one_cup_3.ogg",
+      "sha256": "28e71bfcdd24b470bf44fa1450a5f6b0112489830465e592894ac86232ab2139",
+      "sizeBytes": 35537,
+      "durationMs": 4598
+    },
+    {
+      "name": "voices/act1/one_cup_4.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/one_cup_4.ogg",
+      "sha256": "debca5284f711cbba02afe03faffd5face6ad5d280e8a1a8c0640f2c9822e650",
+      "sizeBytes": 67604,
+      "durationMs": 10527
+    },
+    {
+      "name": "voices/act1/one_cup_5.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/one_cup_5.ogg",
+      "sha256": "801587b2f30fa50302d05b06c49b97da3b269cb52639f6fe6e13aca15a71075b",
+      "sizeBytes": 16367,
+      "durationMs": 2038
+    },
+    {
+      "name": "voices/act1/one_cup_6.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/one_cup_6.ogg",
+      "sha256": "4579a6c13cae4560b6feba3e1f0d2673aa890fb25d72c916be02841608830d0b",
+      "sizeBytes": 41884,
+      "durationMs": 6348
+    },
+    {
+      "name": "voices/act1/one_cup_7.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/one_cup_7.ogg",
+      "sha256": "37afb30b446947144e6c9ee1483feed6548c74c8784040a9ec00da01d9d1c4ef",
+      "sizeBytes": 63378,
+      "durationMs": 8281
+    },
+    {
+      "name": "voices/act1/one_cup_cover_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/one_cup_cover_1.ogg",
+      "sha256": "4e0e1bd466092bc5757ef8974a592574978cb1e50cfac3bb3b80684d82b64a99",
+      "sizeBytes": 23453,
+      "durationMs": 3396
+    },
+    {
+      "name": "voices/act1/one_cup_cover_2.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/one_cup_cover_2.ogg",
+      "sha256": "b04a4f3c71a69775b0873013f34b3e90afd9ec0e87b2722779aa6e227ff5b371",
+      "sizeBytes": 22338,
+      "durationMs": 2847
+    },
+    {
+      "name": "voices/act1/one_cup_cover_3.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/one_cup_cover_3.ogg",
+      "sha256": "c33b3d687e87f1e2e5eb458da2cab5b3df453289f9a570313d8b47dac719a6ee",
+      "sizeBytes": 18699,
+      "durationMs": 2508
+    },
+    {
+      "name": "voices/act1/sorrel_buyer_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/sorrel_buyer_1.ogg",
+      "sha256": "c53643d59fdf8b7fbdc7b90cab7ac91de44ad70c8a4e94f66dcfedce742b09ef",
+      "sizeBytes": 46438,
+      "durationMs": 7079
+    },
+    {
+      "name": "voices/act1/sorrel_draught_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/sorrel_draught_1.ogg",
+      "sha256": "2a7fd5f724a25166f54b95810eb92a2105d918c8c094914084d8fe38c1547ea9",
+      "sizeBytes": 38637,
+      "durationMs": 5642
+    },
+    {
+      "name": "voices/act1/sorrel_drink_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/sorrel_drink_1.ogg",
+      "sha256": "f16c85d5f728d54a923404af645a9addd52fd9bc37795519199da54f6c37d47c",
+      "sizeBytes": 31826,
+      "durationMs": 4598
+    },
+    {
+      "name": "voices/act1/sorrel_greeting_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/sorrel_greeting_1.ogg",
+      "sha256": "c9fcea06dcdb38d334751a3d7aa8fb5272e5565d9ce0e3795cfc0b833ada9f77",
+      "sizeBytes": 40912,
+      "durationMs": 5956
+    },
+    {
+      "name": "voices/act1/sorrel_poison_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/sorrel_poison_1.ogg",
+      "sha256": "723b16c3ce55eb7858fcb709246cdc8225b9d0410ecf957e48dd0da722cceef6",
+      "sizeBytes": 41601,
+      "durationMs": 6348
+    },
+    {
+      "name": "voices/act1/sorrel_tobias_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/sorrel_tobias_1.ogg",
+      "sha256": "67408ba7eb060129d7fde801051f4fba1ce6aaca38f36aa77575fe6e8ccd0024",
+      "sizeBytes": 43100,
+      "durationMs": 6191
+    },
+    {
+      "name": "voices/act2/accusation_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/accusation_1.ogg",
+      "sha256": "8fb6770aac2d89bfb684164732c290713459c1fa3ee357ee541745c8b80b9f2a",
+      "sizeBytes": 42433,
+      "durationMs": 6348
+    },
+    {
+      "name": "voices/act2/ambrose_gate_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/ambrose_gate_1.ogg",
+      "sha256": "c2b69e9fa2c0184e3568bbd42f1fca7ac6d3a7eef58a01d9d9cf28ede16da139",
+      "sizeBytes": 39813,
+      "durationMs": 5721
+    },
+    {
+      "name": "voices/act2/ambrose_mare_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/ambrose_mare_1.ogg",
+      "sha256": "c6aaaff35ff518642e8250a63106a15eeb7cb1ad345bc351ac50ad6fa27b07a5",
+      "sizeBytes": 49091,
+      "durationMs": 7158
+    },
+    {
+      "name": "voices/act2/ambrose_son_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/ambrose_son_1.ogg",
+      "sha256": "02fa0e3e0936ad0c1a56f05aa66f99eacbb78ca16376c088970171bfd793b3ea",
+      "sizeBytes": 47181,
+      "durationMs": 6766
+    },
+    {
+      "name": "voices/act2/ambrose_son_2.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/ambrose_son_2.ogg",
+      "sha256": "22964ffb60600786509ac14dfe2a431eb6415c45b497589a54539bc284609eaf",
+      "sizeBytes": 31466,
+      "durationMs": 4362
+    },
+    {
+      "name": "voices/act2/ending_again_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/ending_again_1.ogg",
+      "sha256": "358d81658234b1fc21a9f346b582454732cc774e3a8bd8a6c3b5a29ec3b2cc8a",
+      "sizeBytes": 42623,
+      "durationMs": 6113
+    },
+    {
+      "name": "voices/act2/garden_gate_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/garden_gate_1.ogg",
+      "sha256": "21a3048a36ce8e99d65b5faaae644f41160516649ae764a337c06bed7fdbfb5b",
+      "sizeBytes": 18146,
+      "durationMs": 2273
+    },
+    {
+      "name": "voices/act2/garden_gate_2.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/garden_gate_2.ogg",
+      "sha256": "5681207a2d607c660a365a67dcc10116ef15be4794b7cdfaf093a8d8edbb06fe",
+      "sizeBytes": 27278,
+      "durationMs": 3866
+    },
+    {
+      "name": "voices/act2/garden_gate_3.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/garden_gate_3.ogg",
+      "sha256": "8d3d51d701af6dc58c01e48d7efe987a43514400d5afcb563b39abac4d2beb21",
+      "sizeBytes": 19103,
+      "durationMs": 2351
+    },
+    {
+      "name": "voices/act2/garden_gate_4.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/garden_gate_4.ogg",
+      "sha256": "1c91b5b0fed4154c3914cfc73f8e7e857d2834c03f6a53991159190d9d0b92df",
+      "sizeBytes": 38014,
+      "durationMs": 5564
+    },
+    {
+      "name": "voices/act2/garden_gate_5.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/garden_gate_5.ogg",
+      "sha256": "963d5f921d2002edd7d2e263299045f415bfb71001ab205cbd3e339e84a7b827",
+      "sizeBytes": 37817,
+      "durationMs": 5329
+    },
+    {
+      "name": "voices/act2/garden_gate_6.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/garden_gate_6.ogg",
+      "sha256": "4a1f5671e812b8bba6a34aa0720690b5bb38b514c1869945e7ece5eab0185a6c",
+      "sizeBytes": 48017,
+      "durationMs": 6844
+    },
+    {
+      "name": "voices/act2/garden_gate_7.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/garden_gate_7.ogg",
+      "sha256": "caaa607bd1557936dab48e5dfea1b3d42469011f0aa70c6729156d56b789c158",
+      "sizeBytes": 18545,
+      "durationMs": 2351
+    },
+    {
+      "name": "voices/act2/garden_gate_8.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/garden_gate_8.ogg",
+      "sha256": "ad9d09eb74268983e8e68d9d537228b64e6a3e37d89e44e815997cc40e73c614",
+      "sizeBytes": 26108,
+      "durationMs": 3631
+    },
+    {
+      "name": "voices/act2/garden_gate_cover_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/garden_gate_cover_1.ogg",
+      "sha256": "8dad0ec4a990db1e5082aac890bc7928a5ae56836840ce30da6de78f5dbfabc2",
+      "sizeBytes": 25862,
+      "durationMs": 3318
+    },
+    {
+      "name": "voices/act2/garden_gate_cover_2.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/garden_gate_cover_2.ogg",
+      "sha256": "280536bb20b2755f66c48350cbbea99e1a8cde60d0ef70266119eee8db365097",
+      "sizeBytes": 14224,
+      "durationMs": 1802
+    },
+    {
+      "name": "voices/act2/garden_gate_cover_3.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/garden_gate_cover_3.ogg",
+      "sha256": "50985a827216b204c792f1f3eb3e78976e72811c73e036c170597e42ee80cfe3",
+      "sizeBytes": 18294,
+      "durationMs": 2351
+    },
+    {
+      "name": "voices/act2/garrick_quarrel_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/garrick_quarrel_1.ogg",
+      "sha256": "1eb411ee5a1559142616bdc7d83d1d2f2f9b48d8ddfcf1870274809f48a949da",
+      "sizeBytes": 26308,
+      "durationMs": 3631
+    },
+    {
+      "name": "voices/act2/garrick_quarrel_2.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/garrick_quarrel_2.ogg",
+      "sha256": "4475682ba1fdb9d5361713458cb747dfd36f6b6a0ecf73bb860cc9a372cbe818",
+      "sizeBytes": 31910,
+      "durationMs": 4441
+    },
+    {
+      "name": "voices/act2/grey_mare_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/grey_mare_1.ogg",
+      "sha256": "6ac58d51d790f69ec34d135aa6db0f8a0a9cd05234894d386b86bcb449b91792",
+      "sizeBytes": 29566,
+      "durationMs": 4284
+    },
+    {
+      "name": "voices/act2/grey_mare_2.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/grey_mare_2.ogg",
+      "sha256": "ced548dc8f40ec3389ad411ad8140d7fe98b67b69d6a0971b280bce350e8bde7",
+      "sizeBytes": 19595,
+      "durationMs": 2691
+    },
+    {
+      "name": "voices/act2/grey_mare_3.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/grey_mare_3.ogg",
+      "sha256": "17feaa26b08cc2f788fb32d8c9372da70bb35b0dd9f4fcd27bb0a147bdc8542c",
+      "sizeBytes": 47708,
+      "durationMs": 7158
+    },
+    {
+      "name": "voices/act2/grey_mare_4.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/grey_mare_4.ogg",
+      "sha256": "d39296f5695cdc84c92805a402d30da48ae7e482015391af5a56f38e80ff8243",
+      "sizeBytes": 12562,
+      "durationMs": 1489
+    },
+    {
+      "name": "voices/act2/grey_mare_5.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/grey_mare_5.ogg",
+      "sha256": "90c92be4e999504a7c4e7161a7cb31b8c50f328b20f89f2a88cd42989272cfd8",
+      "sizeBytes": 32385,
+      "durationMs": 4833
+    },
+    {
+      "name": "voices/act2/grey_mare_6.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/grey_mare_6.ogg",
+      "sha256": "bdb4fb00dff429e5ccd6d162e4f010f71c6af9511310a85b59293504606e1ab2",
+      "sizeBytes": 20718,
+      "durationMs": 2847
+    },
+    {
+      "name": "voices/act2/grey_mare_7.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/grey_mare_7.ogg",
+      "sha256": "9c796401580b99915f9541b941625ee6f28eb1ed5dac5013655b4f58cb40d902",
+      "sizeBytes": 31720,
+      "durationMs": 4519
+    },
+    {
+      "name": "voices/act2/grey_mare_8.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/grey_mare_8.ogg",
+      "sha256": "18505e62cac0caf4ef76b1d86b791f3a305062a36c8291516fb73c42037a1378",
+      "sizeBytes": 27579,
+      "durationMs": 3709
+    },
+    {
+      "name": "voices/act2/grey_mare_cover_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/grey_mare_cover_1.ogg",
+      "sha256": "295518eecb479e6c8fc35b9be27e73bf2c2033b2e7eaa50ad8f59f0ca018a0b9",
+      "sizeBytes": 30548,
+      "durationMs": 4441
+    },
+    {
+      "name": "voices/act2/grey_mare_cover_2.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/grey_mare_cover_2.ogg",
+      "sha256": "57c6c0afb457ec2b8765a51d6656ddb3dbb3f6a4461623da5d0b0537c43b0005",
+      "sizeBytes": 13957,
+      "durationMs": 1724
+    },
+    {
+      "name": "voices/act2/grey_mare_cover_3.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/grey_mare_cover_3.ogg",
+      "sha256": "b878f770eef03c1ebf6f301314a91f02666cbb73ac1cfd045a995a8d6cbc36bf",
+      "sizeBytes": 14784,
+      "durationMs": 1959
+    },
+    {
+      "name": "voices/act2/hammer_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/hammer_1.ogg",
+      "sha256": "e5f9038272718fc190e85f5ed0052207d6f23894f2c13bd7a378dfbc434d9b86",
+      "sizeBytes": 32259,
+      "durationMs": 4754
+    },
+    {
+      "name": "voices/act2/hammer_2.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/hammer_2.ogg",
+      "sha256": "2dec035b9212076eb49a1a71fab8987b46adbbf102c41c5d57e8e925f43633db",
+      "sizeBytes": 22210,
+      "durationMs": 3161
+    },
+    {
+      "name": "voices/act2/hammer_3.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/hammer_3.ogg",
+      "sha256": "4aed7d985c000dcb173aa7a1eef653723b3add9daf594cd7b2907cde92d91c3a",
+      "sizeBytes": 48702,
+      "durationMs": 7393
+    },
+    {
+      "name": "voices/act2/hammer_4.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/hammer_4.ogg",
+      "sha256": "455a4f20a95575eb30b902d200785dc8d0f9a3e7c4a1b050b79e8cf5025fe23f",
+      "sizeBytes": 45580,
+      "durationMs": 6348
+    },
+    {
+      "name": "voices/act2/hammer_5.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/hammer_5.ogg",
+      "sha256": "6b42c5b10651f0362f6662d0d8161fa1e4b86bd6f8c0edda6913b68fb2e0b659",
+      "sizeBytes": 9978,
+      "durationMs": 1149
+    },
+    {
+      "name": "voices/act2/hammer_6.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/hammer_6.ogg",
+      "sha256": "eddeb88b66cc46a917a0608db354c649eb1c799e01bd03823fab33a10b08fb7d",
+      "sizeBytes": 39387,
+      "durationMs": 5642
+    },
+    {
+      "name": "voices/act2/hammer_7.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/hammer_7.ogg",
+      "sha256": "588756c70288575545760d8e6c95baf92fabbb4610f341fb4e4316139719ef9f",
+      "sizeBytes": 19776,
+      "durationMs": 2586
+    },
+    {
+      "name": "voices/act2/hammer_cover_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/hammer_cover_1.ogg",
+      "sha256": "a255e9f4cbb0d99cafbd9ea97d3b19ced3d27de5e77da56a372e09e0ba2dbaa9",
+      "sizeBytes": 9294,
+      "durationMs": 993
+    },
+    {
+      "name": "voices/act2/hammer_cover_2.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/hammer_cover_2.ogg",
+      "sha256": "6c4c3d183d515f88583b706fa9492a1104948b418fdc650b81a274f283c09df1",
+      "sizeBytes": 10092,
+      "durationMs": 1071
+    },
+    {
+      "name": "voices/act2/hammer_cover_3.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/hammer_cover_3.ogg",
+      "sha256": "b148808f6f14aaf5d771ed2415f7e4304f39cfd0d228ed3084309d6fe4c268fe",
+      "sizeBytes": 21140,
+      "durationMs": 2926
+    },
+    {
+      "name": "voices/act2/isolde_gate_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/isolde_gate_1.ogg",
+      "sha256": "4de165290d0de537a5abf4d2879c7d83606ad8c37b613b509d3e8c25c634312d",
+      "sizeBytes": 55987,
+      "durationMs": 8516
+    },
+    {
+      "name": "voices/act2/lords_son_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/lords_son_1.ogg",
+      "sha256": "b0cc06dcf13d00d163c333e30f5cd927b97a62bb76c68a0403ee8eed0f3bf0fa",
+      "sizeBytes": 24543,
+      "durationMs": 3239
+    },
+    {
+      "name": "voices/act2/lords_son_2.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/lords_son_2.ogg",
+      "sha256": "d536e31bdd52059dae8acc1240eddfc20bf8222c7ebfb8b5c64e3acc3012d650",
+      "sizeBytes": 60879,
+      "durationMs": 8751
+    },
+    {
+      "name": "voices/act2/lords_son_3.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/lords_son_3.ogg",
+      "sha256": "1ebe4e3b48f7037a4457f4180fb6fb0411d0db7978ff06f0e23a510189791006",
+      "sizeBytes": 42648,
+      "durationMs": 5956
+    },
+    {
+      "name": "voices/act2/lords_son_4.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/lords_son_4.ogg",
+      "sha256": "633382f26d29b89b18520670f076aec87993331c066022277208bf2fbb4f2296",
+      "sizeBytes": 40672,
+      "durationMs": 5956
+    },
+    {
+      "name": "voices/act2/lords_son_5.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/lords_son_5.ogg",
+      "sha256": "5f88df167d06e44657944961f6232d9650d6bc2fd90ea38f5b731f7a023a65e0",
+      "sizeBytes": 20990,
+      "durationMs": 2691
+    },
+    {
+      "name": "voices/act2/lords_son_6.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/lords_son_6.ogg",
+      "sha256": "4a260ea72f9b844abeae0be9166dcbe1099efe09ed18828ac354a8d2fa150bea",
+      "sizeBytes": 31793,
+      "durationMs": 4284
+    },
+    {
+      "name": "voices/act2/lords_son_cover_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/lords_son_cover_1.ogg",
+      "sha256": "c389c6420c13215fb9b177d460872ef242fb3477a8f18caf783b0834fac161f0",
+      "sizeBytes": 21139,
+      "durationMs": 2926
+    },
+    {
+      "name": "voices/act2/lords_son_cover_2.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/lords_son_cover_2.ogg",
+      "sha256": "7c8731b9ff4ae0febbbeb64d9b0a3af50f1f7fd8f7a8435b237631e75fb72b1f",
+      "sizeBytes": 26881,
+      "durationMs": 3709
+    },
+    {
+      "name": "voices/act2/lords_son_cover_3.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/lords_son_cover_3.ogg",
+      "sha256": "5d3a017788e070a0abe4db736ca3d18eefa7dded846134ec159e972ec287cb15",
+      "sizeBytes": 16623,
+      "durationMs": 2038
+    },
+    {
+      "name": "voices/act2/marta_hammer_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/marta_hammer_1.ogg",
+      "sha256": "48b9549b334b4d7ba64d8690ca24618806f3a9368228758508b45a3b8d4afd83",
+      "sizeBytes": 34743,
+      "durationMs": 5146
+    },
+    {
+      "name": "voices/act2/marta_mare_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/marta_mare_1.ogg",
+      "sha256": "3407332688dd760d98a8527ee8aec73ed6e56842afae2d330cd970b69a4a0b40",
+      "sizeBytes": 50914,
+      "durationMs": 7967
+    },
+    {
+      "name": "voices/act2/not_proven_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/not_proven_1.ogg",
+      "sha256": "c146e8b445701a32e85136facbcdeef9b3192af641448becc75d3baa121e72c3",
+      "sizeBytes": 24256,
+      "durationMs": 3631
+    },
+    {
+      "name": "voices/act2/not_proven_2.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/not_proven_2.ogg",
+      "sha256": "4dec7a15d497ee6e6679f57df4dddbaa96f745351892e101cc42d9499f00605c",
+      "sizeBytes": 43534,
+      "durationMs": 6348
+    },
+    {
+      "name": "voices/act2/not_proven_3.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/not_proven_3.ogg",
+      "sha256": "fd57e1259a2e9a622dd5345da18622ee8440cf0ed991e0faee5a43cbe983a8d1",
+      "sizeBytes": 35666,
+      "durationMs": 4833
+    },
+    {
+      "name": "voices/act2/not_proven_4.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/not_proven_4.ogg",
+      "sha256": "b513b2b11092090c68f6f2269ef3c85b41a2d8bdeb415c6dc26959ba96cd0624",
+      "sizeBytes": 16356,
+      "durationMs": 2116
+    },
+    {
+      "name": "voices/act2/not_proven_5.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/not_proven_5.ogg",
+      "sha256": "cadc6d5a9bcad7cd0458bb0889d9450213255765d9c753916f1f3c1d647f44c6",
+      "sizeBytes": 46141,
+      "durationMs": 6687
+    },
+    {
+      "name": "voices/act2/solved_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/solved_1.ogg",
+      "sha256": "9a003982206e0fda4d11fa1ff6a7daeaa35bd93f25adefaa921e316f671e775e",
+      "sizeBytes": 44526,
+      "durationMs": 6269
+    },
+    {
+      "name": "voices/act2/solved_2.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/solved_2.ogg",
+      "sha256": "6ad6850a0577a5d3ed1e4595ecaf6cb025badf975fba515bad5f7e6f2dfe99ca",
+      "sizeBytes": 23875,
+      "durationMs": 3161
+    },
+    {
+      "name": "voices/act2/solved_3.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/solved_3.ogg",
+      "sha256": "ab16a196bc00a64b7aedada9545f2758762b7e5135e4ba00882cc928ab62ba2e",
+      "sizeBytes": 18158,
+      "durationMs": 2273
+    },
+    {
+      "name": "voices/act2/solved_4.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/solved_4.ogg",
+      "sha256": "fb2b2abb4f22d29dda41073b08517c301e5c8a9acd4de939abd39300f2204bc9",
+      "sizeBytes": 25717,
+      "durationMs": 3474
+    },
+    {
+      "name": "voices/act2/solved_5.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/solved_5.ogg",
+      "sha256": "127556e305347f934dac38f8b26f2c0e0acc7ef91b1822485ba625b386889d36",
+      "sizeBytes": 59361,
+      "durationMs": 8751
+    },
+    {
+      "name": "voices/act2/solved_6.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/solved_6.ogg",
+      "sha256": "d0d4c7c08c68acc0ced8e97631945c76583a959aba2d498c78a9e0a8b8265083",
+      "sizeBytes": 50683,
+      "durationMs": 7393
+    },
+    {
+      "name": "voices/act2/solved_7.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/solved_7.ogg",
+      "sha256": "50e397354f18eedee9bf50975302eee135e74c7689da4965a12f8a7d62e08356",
+      "sizeBytes": 27992,
+      "durationMs": 3788
+    },
+    {
+      "name": "voices/act2/solved_8.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/solved_8.ogg",
+      "sha256": "6d2cfe00f48bec51cb63d61e46781a9dd05438404478e1d9ced19fd160d58a32",
+      "sizeBytes": 44407,
+      "durationMs": 6531
+    },
+    {
+      "name": "voices/act2/solved_9.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/solved_9.ogg",
+      "sha256": "a39ae2f04cef3d6a4029c4778945db14e107e665d35e947665600bfb83209012",
+      "sizeBytes": 45292,
+      "durationMs": 6609
+    },
+    {
+      "name": "voices/act2/sorrel_order_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/sorrel_order_1.ogg",
+      "sha256": "b592c67a388fc0a40fb268ff2b104137299fcec42cd33834717f363651a4f605",
+      "sizeBytes": 51238,
+      "durationMs": 7889
+    },
+    {
+      "name": "voices/act2/wrong_garrick_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/wrong_garrick_1.ogg",
+      "sha256": "cc21b189945ff35ee73c2d6d711d0634f100e472e9c6061bac8b094d9c77d1c1",
+      "sizeBytes": 26710,
+      "durationMs": 3474
+    },
+    {
+      "name": "voices/act2/wrong_garrick_2.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/wrong_garrick_2.ogg",
+      "sha256": "c1956e8d6e38119f359374c48307e2c416cee66e34269fdeec8242b874e6493c",
+      "sizeBytes": 25040,
+      "durationMs": 3631
+    },
+    {
+      "name": "voices/act2/wrong_garrick_3.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/wrong_garrick_3.ogg",
+      "sha256": "b37e30ce1685f1db1879c9899b3de82962869ca34e7831f85cb39f3ad278b058",
+      "sizeBytes": 45830,
+      "durationMs": 7079
+    },
+    {
+      "name": "voices/act2/wrong_garrick_4.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/wrong_garrick_4.ogg",
+      "sha256": "75fffae2f42b5f927d143f59efb81374dd46ec27f26841b298f7a0b3260654b9",
+      "sizeBytes": 16928,
+      "durationMs": 2116
+    },
+    {
+      "name": "voices/act2/wrong_isolde_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/wrong_isolde_1.ogg",
+      "sha256": "6b9f59aa896d2a6bbda49a3f546b1f12a226d08965bc12795a12c4c0dadd5c88",
+      "sizeBytes": 33815,
+      "durationMs": 4441
+    },
+    {
+      "name": "voices/act2/wrong_isolde_2.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/wrong_isolde_2.ogg",
+      "sha256": "f17c532824220d770fb374b1b4707aba1389cbbcdb4e2a359235721d736d28f2",
+      "sizeBytes": 39067,
+      "durationMs": 5642
+    },
+    {
+      "name": "voices/act2/wrong_isolde_3.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/wrong_isolde_3.ogg",
+      "sha256": "fd6bd9a2fe191db1c9a2159caad3d84279f5cc57041d00aa060d656dfe29278f",
+      "sizeBytes": 29121,
+      "durationMs": 4049
+    },
+    {
+      "name": "voices/act2/wrong_isolde_4.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/wrong_isolde_4.ogg",
+      "sha256": "61c6202e011b6c598c1447160552edd3d5a5e0252bb7a9bb7fa5a9e302d5f790",
+      "sizeBytes": 36107,
+      "durationMs": 4911
+    },
+    {
+      "name": "voices/act2/wrong_marta_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/wrong_marta_1.ogg",
+      "sha256": "90b413dd3377638bf82b19997a249ba1523585952c49ad0bd028c962b525e977",
+      "sizeBytes": 28396,
+      "durationMs": 3866
+    },
+    {
+      "name": "voices/act2/wrong_marta_2.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/wrong_marta_2.ogg",
+      "sha256": "73e7f839f342bfb600828128ee09989786ca8391a5273c95d960c64f073010d9",
+      "sizeBytes": 37759,
+      "durationMs": 5642
+    },
+    {
+      "name": "voices/act2/wrong_marta_3.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/wrong_marta_3.ogg",
+      "sha256": "97b1565665b1714957a4e9516081528030fee7b80e9bf09f4f210bbaaf744edf",
+      "sizeBytes": 38263,
+      "durationMs": 5251
+    },
+    {
+      "name": "voices/act2/wrong_sorrel_1.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/wrong_sorrel_1.ogg",
+      "sha256": "fc1cdab1f041adef1a0f3eace6e2e39ae8ececa5475adf697eb86a48fe84e195",
+      "sizeBytes": 36263,
+      "durationMs": 4676
+    },
+    {
+      "name": "voices/act2/wrong_sorrel_2.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/wrong_sorrel_2.ogg",
+      "sha256": "b0adee9a577e0c5e997cab7af695d10e796760d29c857610c7a6044e91d08011",
+      "sizeBytes": 41818,
+      "durationMs": 6348
+    },
+    {
+      "name": "voices/act2/wrong_sorrel_3.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/wrong_sorrel_3.ogg",
+      "sha256": "d801177cbac4b7a2d6e2dee7af278b50433bce414ba127c6ec29e3c6be2333c4",
+      "sizeBytes": 30993,
+      "durationMs": 4441
+    },
+    {
+      "name": "voices/act2/wrong_sorrel_4.ogg",
+      "releaseUrl": "https://github.com/voxmate/voxlets/releases/download/overheard-v1.0.0/wrong_sorrel_4.ogg",
+      "sha256": "06a471f76016e98bf2e78b2505df969e7e6302272d66f74a4147191bc878632b",
+      "sizeBytes": 31353,
+      "durationMs": 4206
+    }
+  ]
+}

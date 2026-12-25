@@ -1,0 +1,26 @@
+name: a Wisp behind the Tavern hears about the hammer through the window
+storage:
+  preferences: '{"knowsControls": true, "driver": "swipe", "voices": "recorded"}'
+  game: |
+    {
+      "introduced": true, "hasBeenWisp": true, "solved": false,
+      "phase": 3, "day": 1, "wisp": true, "player": {"x": -18, "y": 18.5, "facing": 180},
+      "clues": [], "met": [], "asked": [],
+      "openDoors": ["garden_doors", "garden_gate", "cottage_door"]
+    }
+steps:
+  - await:
+      text: "It is Night. You are a Wisp in the village."
+  - await:
+      text: "New in your journal: The hammer."
+  - assert: ${test => JSON.parse(test.storage.game).clues.join() === "hammer"}
+
+  - gesture: DoubleDown
+  - await:
+      text: "Journal"
+  - gesture: Right
+  - await:
+      text: "You have found 1 of 8 clues, and 0 of 4 key clues. You need 3 key clues to accuse somebody."
+  - gesture: Down
+  - await:
+      contains: "The hammer. Night. Tavern, by the back window."

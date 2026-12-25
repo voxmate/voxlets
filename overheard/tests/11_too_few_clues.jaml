@@ -1,0 +1,25 @@
+name: with two key clues nobody can be accused at the Manor
+storage:
+  preferences: '{"knowsControls": true, "driver": "swipe", "voices": "recorded"}'
+  game: |
+    {
+      "introduced": true, "hasBeenWisp": true, "solved": false,
+      "phase": 2, "day": 1, "wisp": false, "player": {"x": 21, "y": 17.5, "facing": 0},
+      "clues": ["one_cup", "late_stroke", "empty_shelf"], "met": [], "asked": [],
+      "openDoors": ["garden_doors", "garden_gate", "cottage_door"]
+    }
+steps:
+  - await:
+      text: "It is Dusk. You are Human in the Manor hall."
+  - advance: 1000
+  - gesture: DoubleTap
+  - await:
+      text: "Lady Isolde, of the Manor."
+  - await:
+      text: "What did you think of Tobias?"
+  - gesture: Up
+  - await:
+      text: "Why do you need a sleeping draught?"
+  - gesture: Up
+  - await:
+      text: "Where were you at midnight?"

@@ -3,7 +3,7 @@
 	"name": "Four Colors",
 	"description": "A Fun Shredding Card Game",
 	"category": "game",
-	"requiredEngineVersion": 1,
+	"requiredEngineVersion": 2,
 	"development": false,
 	"hidden": true,
 	"gamecenter": {

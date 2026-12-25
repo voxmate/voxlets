@@ -1,0 +1,12 @@
+{
+	"extends": "./tsconfig.json",
+	"compilerOptions": {
+		"target": "es2022",
+		"lib": ["es2023"],
+		"types": ["node"],
+		"allowImportingTsExtensions": true
+	},
+	"files": ["globals.d.ts"],
+	"include": ["scripts/*.ts", "*.test.ts", "vitest.config.ts"],
+	"exclude": []
+}

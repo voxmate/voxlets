@@ -296,6 +296,7 @@ class FourColorsPlayActivity extends RichActivity {
 
     private leftBump = false;
     private position = 0;
+    private lastReadCardId: number | null = null;
 
     private fixedSelections: ISelection[] = [
         {kind: SelectionKind.DrawButton},
@@ -397,6 +398,7 @@ class FourColorsPlayActivity extends RichActivity {
         const selection = this.currentSelection;
 
         if (selection.kind === SelectionKind.Card && selection.card) {
+            this.lastReadCardId = selection.card.id;
             await this.sayDynamicContent(getCardName(selection.card));
         }
 
@@ -446,6 +448,8 @@ class FourColorsPlayActivity extends RichActivity {
         if (selection.kind === SelectionKind.Card && selection.card) {
 
             if (!this.isMyMove) return await this.notifyNotYourTurn();
+
+            if (selection.card.id !== this.lastReadCardId) return await this.visitCurrentSelection();
 
             if (!this.state.playable.includes(selection.card.id)) {
                 this.sound(Sound.Bad);
@@ -498,24 +502,24 @@ class FourColorsPlayActivity extends RichActivity {
 
     private async handle(ui: UserInput) {
 
-        if (ui.kind === "gesture") {
-            if (ui.gesture === Gesture.DoubleTap) {
-                await this.activateCurrentSelection();
-            } else if (ui.gesture === Gesture.Left) {
-                this.moveLeft();
-            } else if (ui.gesture === Gesture.Right) {
-                this.moveRight();
-            } else if (ui.gesture === Gesture.DoubleLeft) {
-                while (this.moveLeft(true)) {
-                }
-            } else if (ui.gesture === Gesture.DoubleRight) {
-                while (this.moveRight(true)) {
+        const interrupt = await this.asSayGroup(async () => {
 
+            if (ui.kind === "gesture") {
+                if (ui.gesture === Gesture.DoubleTap) {
+                    await this.activateCurrentSelection();
+                } else if (ui.gesture === Gesture.Left) {
+                    this.moveLeft();
+                } else if (ui.gesture === Gesture.Right) {
+                    this.moveRight();
+                } else if (ui.gesture === Gesture.DoubleLeft) {
+                    while (this.moveLeft(true)) {
+                    }
+                } else if (ui.gesture === Gesture.DoubleRight) {
+                    while (this.moveRight(true)) {
+
+                    }
                 }
             }
-        }
-
-        const interrupt = await this.asSayGroup(async () => {
 
             let switchedBack = false;
             if (ui.kind === "gesture") {
@@ -584,8 +588,10 @@ class FourColorsPlayActivity extends RichActivity {
 
         await this.execOutsideNavigationalScope(async () => {
 
-            await this.visitGameState();
-            await this.visitCurrentSelection();
+            this.setInterrupt(await this.asSayGroup(async () => {
+                await this.visitGameState();
+                await this.visitCurrentSelection();
+            }));
 
             while (this.isActive) {
 
@@ -702,13 +708,13 @@ export class FourColorsGameRoom extends GameRoomActivity {
 
         if (turn.meNext) {
             if (turn.me)
-                await this.sayDynamicInfo("It's your turn again.");
+                await this.sayDynamicInfo("It's your turn again.", {forwardInterrupt: true});
             else {
-                await this.sayDynamicInfo("It's now your turn.");
+                await this.sayDynamicInfo("It's now your turn.", {forwardInterrupt: true});
             }
         } else {
-            if (turn.me) await this.sayDynamicInfo(`It's ${turn.nextNick}'s turn`);
-            else await this.sayDynamicInfo(`It's ${turn.nextNick}'s turn again`);
+            if (turn.me) await this.sayDynamicInfo(`It's ${turn.nextNick}'s turn`, {forwardInterrupt: true});
+            else await this.sayDynamicInfo(`It's ${turn.nextNick}'s turn again`, {forwardInterrupt: true});
         }
 
     }

@@ -1,0 +1,10 @@
+{
+	"name": "Overheard",
+	"description": "Walk through a village by ear, listen at its windows, and find out who killed the bell-ringer.",
+	"category": "game",
+	"requiredEngineVersion": 2,
+	"permissions": {
+		"onDemand": ["voice-actor"]
+	},
+	"bootAssets": ["boot/*"]
+}

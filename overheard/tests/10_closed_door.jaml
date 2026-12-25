@@ -1,0 +1,22 @@
+name: a Wisp cannot open the Tavern door, and a Human can
+storage:
+  preferences: '{"knowsControls": true, "driver": "swipe", "voices": "recorded"}'
+  game: |
+    {
+      "introduced": true, "hasBeenWisp": true, "solved": false,
+      "phase": 0, "day": 1, "wisp": true, "player": {"x": -11, "y": 12, "facing": 270},
+      "clues": [], "met": [], "asked": [],
+      "openDoors": ["garden_doors", "garden_gate", "cottage_door"]
+    }
+steps:
+  - await:
+      text: "It is Morning. You are a Wisp in the village."
+  - advance: 1000
+  - gesture: DoubleTap
+  - await:
+      text: "A Wisp cannot open or close a door. You can become Human in the Whispering Woods."
+  - gesture: Up
+  - advance: 3000
+  - gesture: DoubleUp
+  - await:
+      contains: "The Tavern door beside you is closed."

@@ -3,7 +3,7 @@
 	"name": "Tic Tac Toe",
 	"description": "An audio version of a simple pen-and-paper game",
 	"category": "game",
-	"requiredEngineVersion": 1,
+	"requiredEngineVersion": 2,
 	"development": false,
 	"hidden": true,
 	"gamecenter": {

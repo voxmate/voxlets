@@ -1,0 +1,21 @@
+{
+  "name": "overheard",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "A murder mystery for headphones: walk through a village by ear, listen at its windows, and find out who did it.",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.node.json",
+    "placeholders": "node scripts/make-placeholders.ts",
+    "render": "node scripts/render-overheard-voices.ts",
+    "lock": "node scripts/update-lock-file.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "typescript": "^5.9.0",
+    "vite": "^8.1.0",
+    "vitest": "^4.1.0"
+  }
+}
