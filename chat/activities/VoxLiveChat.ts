@@ -6,6 +6,8 @@ import {getChatSocketUrl, getMessageText, getUserName, HistoryChange, IChatMessa
 import {VoxLiveChatService} from "../chat/VoxLiveChatService";
 import {VoxLiveChatHistoryView} from "./VoxLiveChatHistoryView";
 
+const SENDING_PATIENCE_MS = 1_000;
+
 enum ClientStatus {
     Joined,
     Left
@@ -148,7 +150,7 @@ export class VoxLiveChat extends RPCSocketActivity {
 
             if (text) {
                 this.postMessage(text);
-                this.tellWhileLost("Your message will be sent when you are connected again.");
+                this.tellWhileLost("Your message will be sent when you are connected again, if you stay in the chat.");
             }
         });
     }
@@ -177,16 +179,28 @@ export class VoxLiveChat extends RPCSocketActivity {
     async runConnected(): Promise<any> {
         await this.say("Vox Chat is Connected", {forwardInterrupt: true});
 
-        while (this.isActive) {
-            const ui = await this.get();
-            if (ui.kind == "keyPress") {
-                await this.enterMessageInputMode(ui);
-            }
+        await this.execOutsideNavigationalScope(async () => {
+            while (this.isActive) {
+                const ui = await this.get();
+                if (ui.kind == "keyPress") {
+                    await this.enterMessageInputMode(ui);
+                }
 
-            if (ui.kind == "gesture" && ui.gesture == Gesture.Up) {
-                await this.browseHistory();
+                if (ui.kind == "gesture" && ui.gesture == Gesture.Up) {
+                    await this.browseHistory();
+                }
+
+                if (ui.kind == "gesture" && (ui.gesture == Gesture.Left || ui.gesture == Gesture.DoubleLeft) && await this.mayLeave())
+                    return;
             }
-        }
+        });
+    }
+
+    private async mayLeave(): Promise<boolean> {
+        if (this.unansweredMessages > 0 && !this.isConnectionLost)
+            await this.withTimeout(undefined, SENDING_PATIENCE_MS, this.lastPost);
+        return this.unansweredMessages === 0
+            || await this.confirm("Your message is not sent yet. Leave the chat without sending it?", true);
     }
 
     constructor(readonly chatSettings: IChatSettings) {
