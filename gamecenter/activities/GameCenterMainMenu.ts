@@ -32,6 +32,7 @@ const BACKGROUND_CHANNEL = "periodic";
 
 const OPEN_MATCH_KEY = "openMatch";
 const LEAVE_PATIENCE_MS = 8_000;
+const TRY_AGAIN_ONLINE = "Try again when you are back online.";
 
 const GAMECENTER_IDENT = "github.com/voxmate/voxlets/gamecenter";
 
@@ -233,7 +234,7 @@ export class GameCenterPurgatoryActivity extends RPCSocketActivity<IPurgatoryAct
     private async makeStatusAnnouncement() {
 
         const party = this.party;
-        if (!party) {
+        if (!party || this.isConnectionLost) {
             return;
         }
 
@@ -272,7 +273,7 @@ export class GameCenterPurgatoryActivity extends RPCSocketActivity<IPurgatoryAct
 
     private setupPeriodicBumping() {
         const bumper = async () => {
-            if (this.party && isWaitingStatus(this.party.status)) {
+            if (this.party && isWaitingStatus(this.party.status) && !this.isConnectionLost) {
                 try {
                     await this.backend.bump({partyId: this.getRoomId()});
                 } catch (e) {
@@ -416,7 +417,7 @@ export class GameCenterMainMenu extends GameCenterBaseActivity {
         const refreshed = await this.sendOrWarn(async () => {
             await this.freeze(this.updateCurrentQueuing());
             return true;
-        }, "Try again when you are back online.");
+        }, TRY_AGAIN_ONLINE);
         return refreshed === true;
     }
 
@@ -441,18 +442,18 @@ export class GameCenterMainMenu extends GameCenterBaseActivity {
             await this.openQueuing();
     }
 
-    private async tellHowTheOpenMatchEnded(): Promise<void> {
+    private async tellHowTheOpenMatchEnded(): Promise<boolean> {
         const partyId = localStorage.getItem(OPEN_MATCH_KEY);
         if (!partyId || this.queuing?.partyId === partyId)
-            return;
+            return false;
 
-        const games = await this.sendOrWarn(() => this.freeze(this.myRecentGames()), "Try again when you are back online.");
+        const games = await this.sendOrWarn(() => this.freeze(this.myRecentGames()), TRY_AGAIN_ONLINE);
         if (!games)
-            return;
+            return true;
         localStorage.removeItem(OPEN_MATCH_KEY);
         const match = games.find((game) => game.partyId === partyId);
         if (!match)
-            return;
+            return false;
 
         const opponents = arrayToText(Object.values(match.players));
         const ending = endingOf(match);
@@ -460,6 +461,7 @@ export class GameCenterMainMenu extends GameCenterBaseActivity {
         await this.sayDynamicInfo(describeEnding(match.winner, ending, opponents));
         if (ending === "never-began" && !this.queuing)
             await this.offerNewGame(match.ident, match.params);
+        return true;
     }
 
     private async playMatch(queuing: IGameCenterQueuing): Promise<void> {
@@ -471,8 +473,8 @@ export class GameCenterMainMenu extends GameCenterBaseActivity {
         const hasHeardTheEnd = result !== undefined && result !== "lost";
         if (hasHeardTheEnd)
             localStorage.removeItem(OPEN_MATCH_KEY);
-        if (result === "abandon")
-            await this.leaveParty(queuing.partyId);
+        if (result === "lost" || result === "abandon" && !await this.leaveParty(queuing.partyId))
+            return;
         if (!await this.refreshQueuing())
             return;
         if (!hasHeardTheEnd)
@@ -573,7 +575,7 @@ export class GameCenterMainMenu extends GameCenterBaseActivity {
 
             GameCenterPurgatoryActivity.SUPPRESS_NOTIFICATIONS = true;
             try {
-                if (!await this.refreshQueuing())
+                if (!await this.refreshQueuing() || await this.tellHowTheOpenMatchEnded())
                     return;
                 if (!this.queuing) {
 
@@ -630,13 +632,15 @@ export class GameCenterMainMenu extends GameCenterBaseActivity {
         }, async () => {
             if (!await this.refreshQueuing())
                 return;
-            await this.leaveCurrentGame(this.queuing, () => this.tellRoomThatILeave());
-            await this.refreshQueuing();
+            if (await this.leaveCurrentGame(this.queuing, () => this.tellRoomThatILeave()))
+                await this.refreshQueuing();
             start.goto();
         }).showWhen(async () => !!this.queuing);
 
         dex.add("My recent games", async () => {
-            const games = (await this.freeze(this.myRecentGames())) ?? [];
+            const games = await this.sendOrWarn(() => this.freeze(this.myRecentGames()), TRY_AGAIN_ONLINE);
+            if (!games)
+                return;
 
             const recent = this.roll();
             for (let i = 0; i < games.length; i++) {
@@ -656,7 +660,7 @@ export class GameCenterMainMenu extends GameCenterBaseActivity {
                         created: game.created,
                         winner: game.winner,
                         players: game.players,
-                        result: game.result,
+                        result: {moves: 0, ...game.result, ending: endingOf(game)},
                         status: game.status === "abandoned" ? "abandoned" : "finished",
                     };
                     await this.attemptGatedAction(() => this.goto(info.ident, {

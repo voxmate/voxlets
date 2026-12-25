@@ -164,11 +164,11 @@ export abstract class GameCenterBaseActivity<T = any> extends RichActivity<T> {
         return null;
     }
 
-    async leaveCurrentGame(queuing: IGameCenterQueuing | null, tellOthers: () => Promise<void>) {
+    async leaveCurrentGame(queuing: IGameCenterQueuing | null, tellOthers: () => Promise<void>): Promise<boolean> {
 
         if (queuing == null) {
             await this.sayInfo("Already left");
-            return;
+            return false;
         }
 
         const isPlaying = queuing.partyStatus === "playing";
@@ -176,21 +176,22 @@ export abstract class GameCenterBaseActivity<T = any> extends RichActivity<T> {
             ? "Are you sure you want to abandon the game?"
             : "Are you sure you want to stop queuing?";
         if (isTerminalStatus(queuing.partyStatus) || !await this.confirm(question, true))
-            return;
+            return false;
 
         this.sound(Sound.Good);
         if (isPlaying)
             await tellOthers();
-        await this.leaveParty(queuing.partyId);
+        return await this.leaveParty(queuing.partyId);
     }
 
-    protected async leaveParty(partyId: string): Promise<void> {
+    protected async leaveParty(partyId: string): Promise<boolean> {
         const answer = await this.sendOrWarn(
             () => this.freeze(this.backend.leave({partyId})), "You may still be in the game.");
         if (answer) {
             this.gcs.party = null;
             await this.sayInfo("Left the game");
         }
+        return answer !== null;
     }
 
     async registerGameCenterProfile(nick: string): Promise<IGameCenterRegistration | null> {
