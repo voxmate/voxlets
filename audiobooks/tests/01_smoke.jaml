@@ -1,7 +1,7 @@
-name: opens the library of LibriVox
+name: opens on the bookshelf of LibriVox
 steps:
   - await:
-      contains: "Librivox"
-  - gesture: right
-  - await:
       contains: "My Bookshelf"
+  - gesture: down
+  - await:
+      contains: "Browse Books by Genre"
