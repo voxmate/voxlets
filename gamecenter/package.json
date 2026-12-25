@@ -8,7 +8,7 @@
 	"private": true,
 	"dependencies": {
 		"@voxmate/orc": "https://codeload.github.com/voxmate/orc/tar.gz/58a57088989b1426b3478edc6538a04e02c6b1b6",
-		"@voxmate/voxmate": "https://codeload.github.com/voxmate/common/tar.gz/43c887f7287cc952bb4c8b9679fdd81b5a4477c0",
+		"@voxmate/voxmate": "https://codeload.github.com/voxmate/common/tar.gz/f309398a37d367b4aef3bdfa22118b81a3ed9355",
 		"dayjs": "1.11.13"
 	}
 }
