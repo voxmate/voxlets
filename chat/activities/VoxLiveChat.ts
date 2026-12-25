@@ -1,4 +1,4 @@
-import {RPCSocketActivity, subscribe} from "@voxmate/orc/RPCSocketActivity";
+import {RPCConnectionLost, RPCSocketActivity, subscribe} from "@voxmate/orc/RPCSocketActivity";
 import {RpcFault} from "@voxmate/orc/RpcConnection";
 import {Activity} from "@voxmate/orc/orc";
 import voxmate, {Gesture, IKeyPress, Sound} from "@voxmate/voxmate";
@@ -29,6 +29,7 @@ export class VoxLiveChat extends RPCSocketActivity {
 
     private readonly chat!: VoxLiveChatService;
     private unansweredMessages = 0;
+    private lastPost: Promise<void> = Promise.resolve();
 
     private async updateHistory(): Promise<void> {
         this.chat.history = await this.rpc.call("history") as IChatMessage[];
@@ -38,10 +39,17 @@ export class VoxLiveChat extends RPCSocketActivity {
         return await this.rpc.call("joinChannel", {channel: "voxteam"}) as boolean;
     }
 
-    private async postMessage(text: string) {
+    private postMessage(text: string) {
         this.unansweredMessages++;
-        await this.rpc.call("post", {text: text});
-        this.unansweredMessages--;
+        this.lastPost = this.lastPost.then(() => this.rpc.call("post", {text: text})).then(
+            () => void this.unansweredMessages--,
+            (error) => {
+                if (error instanceof RPCConnectionLost)
+                    return;
+                this.unansweredMessages--;
+                this.rpc.afterEvents(() => this.tellAside("Your message was not sent."));
+            }
+        );
     }
 
     protected override sentenceForFault(fault: RpcFault): string | undefined {
@@ -139,7 +147,9 @@ export class VoxLiveChat extends RPCSocketActivity {
             });
 
             if (text) {
-                await this.postMessage(text);
+                this.postMessage(text);
+                if (this.isConnectionLost)
+                    await this.sayDynamicInfo("Your message will be sent when you are connected again.");
             }
         });
     }
