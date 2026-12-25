@@ -13,7 +13,7 @@ import {HapticSignal} from "@voxmate/voxmate";
 import {ControllablePromise} from "@voxmate/voxmate/utility/common";
 import {AccusationActivity} from "./AccusationActivity";
 import {withVoices} from "./conversation";
-import {fetchQuietly} from "./fetchQuietly";
+import {fetchQuietly, prefetch} from "./fetchQuietly";
 import {journalPages} from "./journal";
 import {IInterlude, LinesActivity} from "./LinesActivity";
 import {Loop} from "./Loop";
@@ -77,18 +77,20 @@ export class VillageActivity extends SpatialWorldActivity<IEnding | undefined> {
 
     private async startWorld(): Promise<void> {
         const {game: {phase, day}} = this.saved;
-        const files = fetchQuietly(prefetchOrder(phase), this.neededFirst(phase));
-        await this.race(files.catch(() => this.told), this.told);
+        prefetch(prefetchOrder(phase));
+        await this.race(this.fetchWhatComesFirst(phase).catch(() => this.told), this.told);
 
         const started = this.world.start(phase, day, {bell: !this.bellHasRung});
         this.peopled.resolve();
         await started;
     }
 
-    private neededFirst(phase: number): string[] {
-        const introduction = this.saved.game.introduced ? [] : STORY.introduction;
-        const recordingsOf = (lines: ILineSpec[]) => lines.map(({recording}) => recording);
-        return [...recordingsOf(introduction), ...VILLAGE_SOUNDS, ...recordingsOf(phaseLines(STORY, phase))];
+    private async fetchWhatComesFirst(phase: number): Promise<void> {
+        const {game: {introduced}, preferences: {voices}} = this.saved;
+        const recordingsOf = (lines: ILineSpec[]) => voices === "recorded" ? lines.map(({recording}) => recording) : [];
+        if (!introduced)
+            await fetchQuietly(recordingsOf(STORY.introduction));
+        await fetchQuietly([...VILLAGE_SOUNDS, ...recordingsOf(phaseLines(STORY, phase))]);
     }
 
     private async welcome(): Promise<void> {
