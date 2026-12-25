@@ -1,0 +1,201 @@
+name: a new player hears the four key clues, talks to Ambrose and solves the mystery
+steps:
+  - await:
+      contains: "Headphones are best"
+  - gesture: DoubleTap
+  - await:
+      contains: "Swipe left or right to turn"
+  - await:
+      contains: "It is Morning. You are Human in the Whispering Woods. To become a Wisp, swipe down with two fingers"
+
+  - gesture: DoubleDown
+  - await:
+      text: "Journal"
+  - gesture: Down
+  - await:
+      text: "Wait for the next bell"
+  - gesture: Down
+  - await:
+      text: "Change form to Wisp"
+  - gesture: Right
+  - await:
+      text: "You are a Wisp."
+
+  - gesture: Up
+  - advance: 4700
+  - gesture: Down
+  - gesture: Right
+  - await:
+      text: "south"
+  - gesture: Up
+  - await:
+      text: "New in your journal: One cup."
+
+  - gesture: DoubleDown
+  - await:
+      text: "Journal"
+  - gesture: Down
+  - await:
+      text: "Wait for the next bell"
+  - gesture: Right
+  - advance: 100
+  - gesture: Left
+  - gesture: Left
+  - await:
+      text: "east"
+  - gesture: Up
+  - advance: 2650
+  - gesture: Down
+  - gesture: Right
+  - gesture: Right
+  - gesture: Up
+  - advance: 11900
+  - gesture: Down
+  - await:
+      text: "Noon."
+  - await:
+      text: "New in your journal: The late stroke."
+
+  - gesture: DoubleDown
+  - await:
+      text: "Journal"
+  - gesture: Down
+  - await:
+      text: "Wait for the next bell"
+  - gesture: Right
+  - advance: 100
+  - gesture: Left
+  - gesture: Left
+  - gesture: Up
+  - advance: 1830
+  - gesture: Down
+  - gesture: Left
+  - gesture: Up
+  - advance: 5650
+  - gesture: Down
+  - await:
+      text: "Village Square."
+  - await:
+      text: "New in your journal: The grey mare."
+
+  - gesture: DoubleDown
+  - await:
+      text: "Journal"
+  - gesture: Down
+  - await:
+      text: "Wait for the next bell"
+  - gesture: Right
+  - advance: 100
+  - gesture: Up
+  - advance: 2360
+  - gesture: Down
+  - gesture: Left
+  - gesture: Up
+  - advance: 12170
+  - gesture: Down
+  - gesture: Right
+  - gesture: Right
+  - gesture: Up
+  - advance: 4080
+  - gesture: Down
+  - gesture: Right
+  - gesture: Right
+  - gesture: Up
+  - advance: 1670
+  - gesture: Down
+  - await:
+      text: "Manor garden."
+  - await:
+      text: "New in your journal: A lord's son."
+
+  - gesture: Right
+  - gesture: Right
+  - gesture: Right
+  - gesture: Right
+  - gesture: Up
+  - advance: 1670
+  - gesture: Down
+  - gesture: Left
+  - gesture: Left
+  - gesture: Up
+  - advance: 17580
+  - gesture: Down
+  - gesture: DoubleDown
+  - await:
+      text: "Journal"
+  - gesture: Down
+  - await:
+      text: "Wait for the next bell"
+  - gesture: Down
+  - await:
+      text: "Change form to Human"
+  - gesture: Right
+  - await:
+      text: "You are Human."
+
+  - gesture: DoubleDown
+  - await:
+      text: "Journal"
+  - gesture: Down
+  - await:
+      text: "Wait for the next bell"
+  - gesture: Right
+  - advance: 100
+  - gesture: Right
+  - gesture: Right
+  - gesture: Right
+  - gesture: Right
+  - gesture: Up
+  - advance: 17580
+  - gesture: Down
+  - gesture: Right
+  - gesture: Right
+  - gesture: Up
+  - advance: 1670
+  - gesture: Down
+  - gesture: Right
+  - gesture: Right
+  - gesture: Up
+  - advance: 1750
+  - gesture: Down
+  - gesture: DoubleTap
+  - await:
+      text: "Ambrose, the groundskeeper."
+  - await:
+      text: "Did you know Tobias?"
+  - gesture: Up
+  - await:
+      text: "Accuse somebody"
+  - gesture: Up
+  - await:
+      text: "You are the old lord's son."
+  - gesture: Right
+  - await:
+      text: "You are the old lord's son. Asked."
+  - gesture: Down
+  - await:
+      text: "Accuse somebody"
+  - gesture: Right
+  - await:
+      text: "Marta, the innkeeper"
+  - gesture: Up
+  - await:
+      text: "Ambrose, the groundskeeper"
+  - gesture: Right
+  - await:
+      text: "No"
+  - gesture: Down
+  - await:
+      text: "Yes"
+  - gesture: Right
+
+  - advance: 25000
+  - await:
+      text: "You have solved the mystery."
+  - await:
+      text: "Begin a new game"
+  - gesture: Down
+  - await:
+      text: "Leave"
+  - gesture: Right
+  - await: exit

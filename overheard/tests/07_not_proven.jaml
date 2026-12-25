@@ -1,0 +1,57 @@
+name: accusing Ambrose without the late stroke proves nothing, and the day begins again
+storage:
+  preferences: '{"knowsControls": true, "driver": "swipe", "voices": "recorded"}'
+  game: |
+    {
+      "introduced": true, "hasBeenWisp": true, "solved": false,
+      "phase": 0, "day": 1, "wisp": false, "player": {"x": 19.5, "y": 30, "facing": 270},
+      "clues": ["one_cup", "grey_mare", "lords_son"], "met": [], "asked": [],
+      "openDoors": ["garden_doors", "garden_gate", "cottage_door"]
+    }
+steps:
+  - await:
+      text: "It is Morning. You are Human in the Manor garden."
+  - advance: 30000
+  - gesture: DoubleTap
+  - await:
+      text: "Ambrose, the groundskeeper."
+  - await:
+      text: "Did you know Tobias?"
+  - gesture: Up
+  - await:
+      text: "Accuse somebody"
+  - gesture: Right
+  - await:
+      text: "Marta, the innkeeper"
+  - gesture: Down
+  - await:
+      text: "Garrick, the blacksmith"
+  - gesture: Down
+  - await:
+      text: "Lady Isolde, of the Manor"
+  - gesture: Down
+  - await:
+      text: "Sorrel, the herbalist"
+  - gesture: Down
+  - await:
+      text: "Ambrose, the groundskeeper"
+  - gesture: Right
+  - await:
+      text: "Do you accuse Ambrose?"
+  - await:
+      text: "No"
+  - gesture: Down
+  - await:
+      text: "Yes"
+  - gesture: Right
+
+  - advance: 45000
+  - await:
+      text: "It is Morning. You are Human in the Whispering Woods."
+  - assert: ${test => { const game = JSON.parse(test.storage.game); return game.day === 2 && game.phase === 0 && !game.solved; }}
+  - gesture: DoubleDown
+  - await:
+      text: "Journal"
+  - gesture: Right
+  - await:
+      contains: "You have found 3 of 8 clues, and 3 of 4 key clues. You can accuse somebody."

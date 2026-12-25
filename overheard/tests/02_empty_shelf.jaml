@@ -1,0 +1,26 @@
+name: a Wisp in the Herbalist Cottage hears about the empty shelf
+storage:
+  preferences: '{"knowsControls": true, "driver": "swipe", "voices": "recorded"}'
+  game: |
+    {
+      "introduced": true, "hasBeenWisp": true, "solved": false,
+      "phase": 0, "day": 1, "wisp": true, "player": {"x": 18.5, "y": -14, "facing": 90},
+      "clues": [], "met": [], "asked": [],
+      "openDoors": ["garden_doors", "garden_gate", "cottage_door"]
+    }
+steps:
+  - await:
+      text: "It is Morning. You are a Wisp in the Herbalist Cottage."
+  - await:
+      text: "New in your journal: The empty shelf."
+  - assert: ${test => JSON.parse(test.storage.game).clues.join() === "empty_shelf"}
+
+  - gesture: DoubleDown
+  - await:
+      text: "Journal"
+  - gesture: Right
+  - await:
+      text: "You have found 1 of 8 clues, and 0 of 4 key clues. You need 3 key clues to accuse somebody."
+  - gesture: Down
+  - await:
+      contains: "The empty shelf. Morning. Herbalist Cottage."

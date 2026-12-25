@@ -1,0 +1,30 @@
+name: a player who does not allow live voices goes on with the recordings
+storage:
+  preferences: '{"knowsControls": true, "driver": "swipe", "voices": "recorded"}'
+steps:
+  - await:
+      contains: "It is Morning. You are Human in the Whispering Woods. To become a Wisp, swipe down with two fingers"
+  - gesture: DoubleDown
+  - await:
+      text: "Journal"
+  - gesture: Up
+  - gesture: Up
+  - gesture: Up
+  - await:
+      text: "Settings"
+  - gesture: Right
+  - await:
+      text: "Controls: Swipe to turn"
+  - gesture: Down
+  - await:
+      text: "Recorded voices"
+  - gesture: Right
+  - gesture: Down
+  - await:
+      contains: "Live voices."
+  - gesture: Right
+  - await:
+      text: "The voices stay recorded. The game can ask you again the next time you open it."
+  - await:
+      text: "Recorded voices"
+  - assert: ${test => JSON.parse(test.storage.preferences).voices === "recorded"}

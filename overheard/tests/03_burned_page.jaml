@@ -1,0 +1,27 @@
+name: a Wisp in the Manor garden hears about the burned page through the open doors
+storage:
+  preferences: '{"knowsControls": true, "driver": "swipe", "voices": "recorded"}'
+  game: |
+    {
+      "introduced": true, "hasBeenWisp": true, "solved": false,
+      "phase": 1, "day": 1, "wisp": true, "player": {"x": 22, "y": 23.5, "facing": 180},
+      "clues": [], "met": [], "asked": [],
+      "openDoors": ["garden_doors", "garden_gate", "cottage_door"]
+    }
+steps:
+  - await:
+      text: "It is Noon. You are a Wisp in the Manor garden."
+  - advance: 30000
+  - await:
+      text: "New in your journal: The burned page."
+  - assert: ${test => JSON.parse(test.storage.game).clues.join() === "burned_page"}
+
+  - gesture: DoubleDown
+  - await:
+      text: "Journal"
+  - gesture: Right
+  - await:
+      text: "You have found 1 of 8 clues, and 0 of 4 key clues. You need 3 key clues to accuse somebody."
+  - gesture: Down
+  - await:
+      contains: "The burned page. Noon. Manor hall, garden doors open."

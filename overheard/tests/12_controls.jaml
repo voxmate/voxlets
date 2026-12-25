@@ -1,0 +1,38 @@
+name: the controls chosen in the settings are remembered
+storage:
+  preferences: '{"knowsControls": true, "driver": "swipe", "voices": "recorded"}'
+steps:
+  - await:
+      contains: "It is Morning. You are Human in the Whispering Woods. To become a Wisp, swipe down with two fingers"
+  - gesture: DoubleDown
+  - await:
+      text: "Journal"
+  - gesture: Up
+  - gesture: Up
+  - gesture: Up
+  - await:
+      text: "Settings"
+  - gesture: Right
+  - await:
+      text: "Controls: Swipe to turn"
+  - gesture: Right
+  - await:
+      text: "Touch map"
+  - gesture: Up
+  - await:
+      text: "Turn with your phone"
+  - gesture: Right
+  - await:
+      contains: "Turn with your phone. "
+  - await:
+      text: "Controls: Turn with your phone"
+  - gesture: Left
+  - await:
+      text: "Settings"
+  - gesture: Down
+  - gesture: Down
+  - await:
+      text: "Leave"
+  - gesture: Right
+  - await: exit
+  - assert: ${test => JSON.parse(test.storage.preferences).driver === "compass"}

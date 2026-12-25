@@ -1,0 +1,26 @@
+name: changing form is refused beside the Fountain
+storage:
+  preferences: '{"knowsControls": true, "driver": "swipe", "voices": "recorded"}'
+  game: |
+    {
+      "introduced": true, "hasBeenWisp": true, "solved": false,
+      "phase": 0, "day": 1, "wisp": false, "player": {"x": 4, "y": 0, "facing": 270},
+      "clues": [], "met": [], "asked": [],
+      "openDoors": ["garden_doors", "garden_gate", "cottage_door"]
+    }
+steps:
+  - await:
+      text: "It is Morning. You are Human in the Village Square."
+  - gesture: DoubleDown
+  - await:
+      text: "Journal"
+  - gesture: Down
+  - gesture: Down
+  - await:
+      text: "Change form to Wisp"
+  - gesture: Right
+  - await:
+      text: "Changing form is only safe in the Whispering Woods."
+  - await:
+      text: "Change form to Wisp"
+  - assert: ${test => JSON.parse(test.storage.game).wisp === false}

@@ -14,6 +14,7 @@ Voxlets are written against the published SDK packages [`@voxmate/voxmate`](http
 | knowville | trivia town |
 | mathdoku | KenKen-style number puzzles |
 | news | news reader |
+| overheard | a murder mystery for headphones |
 | play | media playback hub |
 | podcasts | podcast player |
 | quiz | quiz game |

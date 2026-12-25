@@ -1,0 +1,974 @@
+{
+    "voices/act1/one_cup_1.ogg": {
+        "text": "[quietly] Say it plainly, Marta. How much did you pour him?",
+        "voice": "jhBzyKbsdeM6F66SZCaK",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/one_cup_2.ogg": {
+        "text": "[defensive] Less than they'll say I did.",
+        "voice": "ImnfuV8oxhB7ya99oJfc",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/one_cup_3.ogg": {
+        "text": "They pulled him out of the Fountain at first light. They'll say plenty.",
+        "voice": "jhBzyKbsdeM6F66SZCaK",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/one_cup_4.ogg": {
+        "text": "[sighs] One cup of mine and a pull from his own flask, and by eleven he couldn't stand. I had a full room till the bell. I never saw who took him home.",
+        "voice": "ImnfuV8oxhB7ya99oJfc",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/one_cup_5.ogg": {
+        "text": "[grimly] Nobody took him home.",
+        "voice": "jhBzyKbsdeM6F66SZCaK",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/one_cup_6.ogg": {
+        "text": "I've seen that man drink six and climb his tower whistling. [uneasy] One cup, Garrick.",
+        "voice": "ImnfuV8oxhB7ya99oJfc",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/one_cup_7.ogg": {
+        "text": "Then keep that behind this window. A drunk who drowns is a sad thing. A drunk from your Tavern is the end of you.",
+        "voice": "jhBzyKbsdeM6F66SZCaK",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/one_cup_cover_1.ogg": {
+        "text": "[brightly] Another log on the fire, Garrick? It's a cold one.",
+        "voice": "ImnfuV8oxhB7ya99oJfc",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/one_cup_cover_2.ogg": {
+        "text": "It is. Cold for the time of year.",
+        "voice": "jhBzyKbsdeM6F66SZCaK",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/one_cup_cover_3.ogg": {
+        "text": "Fog by noon, I shouldn't wonder.",
+        "voice": "ImnfuV8oxhB7ya99oJfc",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/empty_shelf_1.ogg": {
+        "text": "[impatient] My usual, Sorrel, and quickly. I have not slept.",
+        "voice": "KKqCgJEpQqvlGXepFfmn",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/empty_shelf_2.ogg": {
+        "text": "[coughs] Nobody has, my lady. Not after this morning.",
+        "voice": "oNRN9HppGQaRc2aCxlG9",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/empty_shelf_3.ogg": {
+        "text": "What is this? This is the weak one.",
+        "voice": "KKqCgJEpQqvlGXepFfmn",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/empty_shelf_4.ogg": {
+        "text": "The strong draught's gone, my lady. You'll have to open this one yourself. These hands can't pull a cork.",
+        "voice": "oNRN9HppGQaRc2aCxlG9",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/empty_shelf_5.ogg": {
+        "text": "Gone? There was a full bottle on that shelf on Sunday.",
+        "voice": "KKqCgJEpQqvlGXepFfmn",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/empty_shelf_6.ogg": {
+        "text": "There was. Then there was an order on my step, with the coin on top. So I filled it. I always do.",
+        "voice": "oNRN9HppGQaRc2aCxlG9",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/empty_shelf_7.ogg": {
+        "text": "[coldly] An order from whom?",
+        "voice": "KKqCgJEpQqvlGXepFfmn",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/empty_shelf_8.ogg": {
+        "text": "[quietly] I'd sooner not say, with the bell-ringer lying cold. Good day to you, my lady.",
+        "voice": "oNRN9HppGQaRc2aCxlG9",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/empty_shelf_cover_1.ogg": {
+        "text": "[cheerfully] And a spoon of honey for the throat, my lady.",
+        "voice": "oNRN9HppGQaRc2aCxlG9",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/empty_shelf_cover_2.ogg": {
+        "text": "How very kind.",
+        "voice": "KKqCgJEpQqvlGXepFfmn",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/empty_shelf_cover_3.ogg": {
+        "text": "The chimes say rain. They're never wrong, my chimes.",
+        "voice": "oNRN9HppGQaRc2aCxlG9",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/late_stroke_1.ogg": {
+        "text": "[out of breath] You've stopped hammering. You only stop when something's wrong.",
+        "voice": "oNRN9HppGQaRc2aCxlG9",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/late_stroke_2.ogg": {
+        "text": "Did you hear it last night? Midnight?",
+        "voice": "jhBzyKbsdeM6F66SZCaK",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/late_stroke_3.ogg": {
+        "text": "I'm old, Garrick, not deaf. Twelve strokes.",
+        "voice": "oNRN9HppGQaRc2aCxlG9",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/late_stroke_4.ogg": {
+        "text": "Eleven, and then a twelfth. [quietly] It hung back, like a foot feeling for a stair.",
+        "voice": "jhBzyKbsdeM6F66SZCaK",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/late_stroke_5.ogg": {
+        "text": "The man had been drinking. That's all it was.",
+        "voice": "oNRN9HppGQaRc2aCxlG9",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/late_stroke_6.ogg": {
+        "text": "[firmly] Thirty years, and he never once dragged the last stroke. Whoever rang midnight, it wasn't Tobias.",
+        "voice": "jhBzyKbsdeM6F66SZCaK",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/late_stroke_7.ogg": {
+        "text": "[whispers] Then where was Tobias?",
+        "voice": "oNRN9HppGQaRc2aCxlG9",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/late_stroke_8.ogg": {
+        "text": "[grimly] I don't like to think where Tobias was.",
+        "voice": "jhBzyKbsdeM6F66SZCaK",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/late_stroke_cover_1.ogg": {
+        "text": "Horseshoes, then. Four of them.",
+        "voice": "jhBzyKbsdeM6F66SZCaK",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/late_stroke_cover_2.ogg": {
+        "text": "Four's the usual number, for a horse.",
+        "voice": "oNRN9HppGQaRc2aCxlG9",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/late_stroke_cover_3.ogg": {
+        "text": "[gruffly] It is.",
+        "voice": "jhBzyKbsdeM6F66SZCaK",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/burned_page_1.ogg": {
+        "text": "I'll put your basket here, my lady. [hesitates] They say Tobias came up this road, the day before he died.",
+        "voice": "ImnfuV8oxhB7ya99oJfc",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/burned_page_2.ogg": {
+        "text": "They say a great deal at your Tavern.",
+        "voice": "KKqCgJEpQqvlGXepFfmn",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/burned_page_3.ogg": {
+        "text": "He paid me everything he owed that night. In new crowns, my lady.",
+        "voice": "ImnfuV8oxhB7ya99oJfc",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/burned_page_4.ogg": {
+        "text": "[coldly] Very well. He had found something in the parish register, and he meant to read it out in church.",
+        "voice": "KKqCgJEpQqvlGXepFfmn",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/burned_page_5.ogg": {
+        "text": "I paid him to burn a page, and he burned it. Why would I want him dead after that?",
+        "voice": "KKqCgJEpQqvlGXepFfmn",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/burned_page_6.ogg": {
+        "text": "[quietly] Whose page was it?",
+        "voice": "ImnfuV8oxhB7ya99oJfc",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/burned_page_7.ogg": {
+        "text": "[sharply] It is ash now, and you will leave it so. Good day, Marta.",
+        "voice": "KKqCgJEpQqvlGXepFfmn",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/burned_page_cover_1.ogg": {
+        "text": "The pears were excellent, Marta.",
+        "voice": "KKqCgJEpQqvlGXepFfmn",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/burned_page_cover_2.ogg": {
+        "text": "[politely] I'm glad, my lady. It's been a good year for pears.",
+        "voice": "ImnfuV8oxhB7ya99oJfc",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/burned_page_cover_3.ogg": {
+        "text": "There is a wind today. I do believe the leaves are turning.",
+        "voice": "KKqCgJEpQqvlGXepFfmn",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/grey_mare_1.ogg": {
+        "text": "[out of breath] Stay with me a moment. I can't look at that water alone.",
+        "voice": "oNRN9HppGQaRc2aCxlG9",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/grey_mare_2.ogg": {
+        "text": "You're shaking, Sorrel. What is it?",
+        "voice": "ImnfuV8oxhB7ya99oJfc",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/grey_mare_3.ogg": {
+        "text": "[voice breaking] It was mine, what he drank. My strong draught was in that flask. I'd know the smell of it anywhere.",
+        "voice": "oNRN9HppGQaRc2aCxlG9",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/grey_mare_4.ogg": {
+        "text": "Who did you sell it to?",
+        "voice": "ImnfuV8oxhB7ya99oJfc",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/grey_mare_5.ogg": {
+        "text": "I never saw a face. The order came from the Manor, for the grey mare.",
+        "voice": "oNRN9HppGQaRc2aCxlG9",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/grey_mare_6.ogg": {
+        "text": "Sorrel, they sold that mare in spring.",
+        "voice": "ImnfuV8oxhB7ya99oJfc",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/grey_mare_7.ogg": {
+        "text": "[gasps] Sold? [whispers] Then who ordered a sleeping draught for her?",
+        "voice": "oNRN9HppGQaRc2aCxlG9",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/grey_mare_8.ogg": {
+        "text": "[whispers] Somebody who didn't want you to ask who would be sleeping.",
+        "voice": "ImnfuV8oxhB7ya99oJfc",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/grey_mare_cover_1.ogg": {
+        "text": "[sighs] It's the evenings I notice. They draw in.",
+        "voice": "oNRN9HppGQaRc2aCxlG9",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/grey_mare_cover_2.ogg": {
+        "text": "I'll bring you some soup later.",
+        "voice": "ImnfuV8oxhB7ya99oJfc",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/grey_mare_cover_3.ogg": {
+        "text": "You're a good girl, Marta.",
+        "voice": "oNRN9HppGQaRc2aCxlG9",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/garden_gate_1.ogg": {
+        "text": "[softly] I've brought the lamp oil, my lady.",
+        "voice": "tJhWDBTSAveEOucKUtO0",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/garden_gate_2.ogg": {
+        "text": "Put it there. I slept badly last night, Ambrose.",
+        "voice": "KKqCgJEpQqvlGXepFfmn",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/garden_gate_3.ogg": {
+        "text": "I'm sorry to hear it, my lady.",
+        "voice": "tJhWDBTSAveEOucKUtO0",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/garden_gate_4.ogg": {
+        "text": "Midnight struck, and then I heard the garden gate. That was you, Ambrose?",
+        "voice": "KKqCgJEpQqvlGXepFfmn",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/garden_gate_5.ogg": {
+        "text": "[hesitates] It was. The hinge wants oil. I'm sorry if it woke you.",
+        "voice": "tJhWDBTSAveEOucKUtO0",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/garden_gate_6.ogg": {
+        "text": "I was awake. So if anybody asks, I can say where you were, and you can say where I was.",
+        "voice": "KKqCgJEpQqvlGXepFfmn",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/garden_gate_7.ogg": {
+        "text": "[quietly] That's kind of you, my lady.",
+        "voice": "tJhWDBTSAveEOucKUtO0",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/garden_gate_8.ogg": {
+        "text": "It is not kindness. It is common sense.",
+        "voice": "KKqCgJEpQqvlGXepFfmn",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/garden_gate_cover_1.ogg": {
+        "text": "The late roses want cutting back, my lady.",
+        "voice": "tJhWDBTSAveEOucKUtO0",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/garden_gate_cover_2.ogg": {
+        "text": "Then cut them back.",
+        "voice": "KKqCgJEpQqvlGXepFfmn",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/garden_gate_cover_3.ogg": {
+        "text": "[gently] I'll see to it before the frost.",
+        "voice": "tJhWDBTSAveEOucKUtO0",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/hammer_1.ogg": {
+        "text": "People are asking where you were, Garrick. You and Tobias had words that day.",
+        "voice": "ImnfuV8oxhB7ya99oJfc",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/hammer_2.ogg": {
+        "text": "[annoyed] I was at my anvil. Where else would I be?",
+        "voice": "jhBzyKbsdeM6F66SZCaK",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/hammer_3.ogg": {
+        "text": "[chuckles] Oh, I know. Ten till midnight, your hammer never stopped. I should know, I was cursing it.",
+        "voice": "ImnfuV8oxhB7ya99oJfc",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/hammer_4.ogg": {
+        "text": "[chuckles] Cursing it, were you? [sighs] I was hammering so I wouldn't have to think.",
+        "voice": "jhBzyKbsdeM6F66SZCaK",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/hammer_5.ogg": {
+        "text": "About what?",
+        "voice": "ImnfuV8oxhB7ya99oJfc",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/hammer_6.ogg": {
+        "text": "[quietly] About a man who rang that bell for thirty years, and me shouting at him over a bill.",
+        "voice": "jhBzyKbsdeM6F66SZCaK",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/hammer_7.ogg": {
+        "text": "[softly] Drink up. It's on the house tonight.",
+        "voice": "ImnfuV8oxhB7ya99oJfc",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/hammer_cover_1.ogg": {
+        "text": "Same again?",
+        "voice": "ImnfuV8oxhB7ya99oJfc",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/hammer_cover_2.ogg": {
+        "text": "Same again.",
+        "voice": "jhBzyKbsdeM6F66SZCaK",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/hammer_cover_3.ogg": {
+        "text": "Mind the step on your way out. The lamp's low.",
+        "voice": "ImnfuV8oxhB7ya99oJfc",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/lords_son_1.ogg": {
+        "text": "[softly] There. That's the last of the roses covered.",
+        "voice": "tJhWDBTSAveEOucKUtO0",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/lords_son_2.ogg": {
+        "text": "[sighs] You'd have laughed, Tobias. All my life I've clipped another family's hedges, and they were mine.",
+        "voice": "tJhWDBTSAveEOucKUtO0",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/lords_son_3.ogg": {
+        "text": "You found it in the register, and you shook my hand. You said you'd read it out on Sunday.",
+        "voice": "tJhWDBTSAveEOucKUtO0",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/lords_son_4.ogg": {
+        "text": "[whispers] A lord's son, you told me. [voice breaking] Then you sold my name for fifty crowns.",
+        "voice": "tJhWDBTSAveEOucKUtO0",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/lords_son_5.ogg": {
+        "text": "[quietly] You never even asked me for fifty-one.",
+        "voice": "tJhWDBTSAveEOucKUtO0",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/lords_son_6.ogg": {
+        "text": "[sighs] It's nearly time. Somebody has to ring it.",
+        "voice": "tJhWDBTSAveEOucKUtO0",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/lords_son_cover_1.ogg": {
+        "text": "[startled] Oh. I didn't hear you on the gravel.",
+        "voice": "tJhWDBTSAveEOucKUtO0",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/lords_son_cover_2.ogg": {
+        "text": "[gently] Mind the thorns. They're hard to see after dark.",
+        "voice": "tJhWDBTSAveEOucKUtO0",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/lords_son_cover_3.ogg": {
+        "text": "There'll be frost by morning.",
+        "voice": "tJhWDBTSAveEOucKUtO0",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/marta_greeting_1.ogg": {
+        "text": "[warmly] Come in, love. Forgive the long faces. We lost our bell-ringer in the night.",
+        "voice": "ImnfuV8oxhB7ya99oJfc",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/marta_tobias_1.ogg": {
+        "text": "Everybody did. He rang us awake, and he rang us to bed. [sighs] One cup every evening, and he always put his chair back.",
+        "voice": "ImnfuV8oxhB7ya99oJfc",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/marta_midnight_1.ogg": {
+        "text": "Here, with a full room. Thirty people heard that bell with me, and every one of them wanted another drink.",
+        "voice": "ImnfuV8oxhB7ya99oJfc",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/marta_stand_1.ogg": {
+        "text": "[whispers] Keep your voice down. He could barely stand when he left, and I'm the one who poured.",
+        "voice": "ImnfuV8oxhB7ya99oJfc",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/marta_stand_2.ogg": {
+        "text": "[sighs] But one cup never did that to Tobias. Ask Sorrel what does.",
+        "voice": "ImnfuV8oxhB7ya99oJfc",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/marta_crowns_1.ogg": {
+        "text": "New crowns, the kind you only see at the Manor. I counted them twice, and I wish I hadn't.",
+        "voice": "ImnfuV8oxhB7ya99oJfc",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/marta_mare_1.ogg": {
+        "text": "I was at the fair when she went. Ambrose held her rope, and he cried like a child. [quietly] Everybody at the Manor knew.",
+        "voice": "ImnfuV8oxhB7ya99oJfc",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/marta_hammer_1.ogg": {
+        "text": "On my mother's ladle. Ten till midnight, and not one breath between.",
+        "voice": "ImnfuV8oxhB7ya99oJfc",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/garrick_greeting_1.ogg": {
+        "text": "[gruffly] If it's shoeing, it can wait. If it's about Tobias, be quick.",
+        "voice": "jhBzyKbsdeM6F66SZCaK",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/garrick_tobias_1.ogg": {
+        "text": "I mended his bell, and he rang it. [pause] We got on.",
+        "voice": "jhBzyKbsdeM6F66SZCaK",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/garrick_midnight_1.ogg": {
+        "text": "At the anvil. Ask anybody who was trying to sleep.",
+        "voice": "jhBzyKbsdeM6F66SZCaK",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/garrick_home_1.ogg": {
+        "text": "I was at the forge. [quietly] If I'd seen him, I'd have carried him myself.",
+        "voice": "jhBzyKbsdeM6F66SZCaK",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/garrick_stroke_1.ogg": {
+        "text": "You hear a man walk for thirty years, you know his step. [quietly] Listen for yourself. It still comes late.",
+        "voice": "jhBzyKbsdeM6F66SZCaK",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/garrick_ringer_1.ogg": {
+        "text": "Ambrose took the rope this morning. Nobody asked him to.",
+        "voice": "jhBzyKbsdeM6F66SZCaK",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/garrick_quarrel_1.ogg": {
+        "text": "[annoyed] He owed me for mending that bell, and I told him so.",
+        "voice": "jhBzyKbsdeM6F66SZCaK",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/garrick_quarrel_2.ogg": {
+        "text": "[quietly] Thirty years he rang it, and I shouted at him on his last day.",
+        "voice": "jhBzyKbsdeM6F66SZCaK",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/isolde_greeting_1.ogg": {
+        "text": "[coldly] You may have two minutes.",
+        "voice": "KKqCgJEpQqvlGXepFfmn",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/isolde_tobias_1.ogg": {
+        "text": "He was punctual. One does not think further about a bell.",
+        "voice": "KKqCgJEpQqvlGXepFfmn",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/isolde_midnight_1.ogg": {
+        "text": "In my own house, with the lamp lit. Where else would I be?",
+        "voice": "KKqCgJEpQqvlGXepFfmn",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/isolde_sleep_1.ogg": {
+        "text": "Because I do not sleep. [impatient] And she gave me the weak one.",
+        "voice": "KKqCgJEpQqvlGXepFfmn",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/isolde_name_1.ogg": {
+        "text": "[sharply] A child of my father's, whom nobody had ever mentioned to me.",
+        "voice": "KKqCgJEpQqvlGXepFfmn",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/isolde_name_2.ogg": {
+        "text": "I did not ask for the name. I paid so that I would never have to know it.",
+        "voice": "KKqCgJEpQqvlGXepFfmn",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/isolde_gate_1.ogg": {
+        "text": "The bell, and then the gate, and then boots on the gravel. Ambrose has walked that path for twenty years. One knows.",
+        "voice": "KKqCgJEpQqvlGXepFfmn",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/sorrel_greeting_1.ogg": {
+        "text": "[coughs] Ah, a visitor. Speak up, child, and don't touch the blue jars.",
+        "voice": "oNRN9HppGQaRc2aCxlG9",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/sorrel_tobias_1.ogg": {
+        "text": "I gave him syrup for his chest every winter. He paid me in gossip, and it was good gossip.",
+        "voice": "oNRN9HppGQaRc2aCxlG9",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/sorrel_poison_1.ogg": {
+        "text": "[laughs] Look at me like that, would you? Child, I'd have needed somebody to open the bottle for me.",
+        "voice": "oNRN9HppGQaRc2aCxlG9",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/sorrel_draught_1.ogg": {
+        "text": "[quietly] A sleeping draught. A strong one, in something sweet. He'd never taste it.",
+        "voice": "oNRN9HppGQaRc2aCxlG9",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/sorrel_buyer_1.ogg": {
+        "text": "It was an order on my step, written out neatly, with the coin on top. [quietly] I don't like to say where it was from.",
+        "voice": "oNRN9HppGQaRc2aCxlG9",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/sorrel_drink_1.ogg": {
+        "text": "I told Garrick it was the drink. I've been telling myself the same ever since.",
+        "voice": "oNRN9HppGQaRc2aCxlG9",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/sorrel_order_1.ogg": {
+        "text": "Small round letters, very tidy. A kind hand, I thought. [voice breaking] I thought it was a kind hand.",
+        "voice": "oNRN9HppGQaRc2aCxlG9",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/ambrose_greeting_1.ogg": {
+        "text": "[softly] Good day to you. It's a sad one, but the garden doesn't know that.",
+        "voice": "tJhWDBTSAveEOucKUtO0",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/ambrose_tobias_1.ogg": {
+        "text": "He was kind to me. [pause] He used to call down from the tower and ask how the roses were.",
+        "voice": "tJhWDBTSAveEOucKUtO0",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/ambrose_midnight_1.ogg": {
+        "text": "Coming home. Her ladyship heard me at the gate.",
+        "voice": "tJhWDBTSAveEOucKUtO0",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/ambrose_bell_1.ogg": {
+        "text": "[softly] I've rung it ever since, because somebody has to. [sighs] The village shouldn't wake to silence as well.",
+        "voice": "tJhWDBTSAveEOucKUtO0",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/ambrose_mare_1.ogg": {
+        "text": "[pause] The mare. [quietly] I looked after her for eleven years. I expect somebody forgot that she was gone.",
+        "voice": "tJhWDBTSAveEOucKUtO0",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/ambrose_gate_1.ogg": {
+        "text": "On the path. [pause] You don't notice where you are, on a path you know.",
+        "voice": "tJhWDBTSAveEOucKUtO0",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/ambrose_son_1.ogg": {
+        "text": "[whispers] He read it to me by candlelight. He said, you'll never have to kneel in that garden again.",
+        "voice": "tJhWDBTSAveEOucKUtO0",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/ambrose_son_2.ogg": {
+        "text": "[voice breaking] I was so happy that I forgot to ask him to write it down.",
+        "voice": "tJhWDBTSAveEOucKUtO0",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/look_water_1.ogg": {
+        "text": "The water is not even knee-deep. Somebody has laid one white rose on the rim.",
+        "voice": "fnYMz3F5gMEDGMWcH1ex",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/look_shelf_1.ogg": {
+        "text": "There is one gap on the shelf, the size of a bottle. The dust around it is fresh.",
+        "voice": "fnYMz3F5gMEDGMWcH1ex",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/look_slate_1.ogg": {
+        "text": "One bell mended, says the slate, and under it a sum. Somebody has wiped the sum away, but not the name.",
+        "voice": "fnYMz3F5gMEDGMWcH1ex",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/look_labels_1.ogg": {
+        "text": "Every rose has its own label, in small round letters. Somebody loves this garden.",
+        "voice": "fnYMz3F5gMEDGMWcH1ex",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/introduction_1.ogg": {
+        "text": "[calm] Dawn. The fountain runs, the bell has rung, and Tobias the bell-ringer is dead.",
+        "voice": "fnYMz3F5gMEDGMWcH1ex",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/introduction_2.ogg": {
+        "text": "You are in the Whispering Woods, above the village. The people down there will talk to you, and they will not tell you everything.",
+        "voice": "fnYMz3F5gMEDGMWcH1ex",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/introduction_3.ogg": {
+        "text": "But the Woods can lend you another shape. Nobody sees a Wisp. Stand by a window, and listen.",
+        "voice": "fnYMz3F5gMEDGMWcH1ex",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/introduction_4.ogg": {
+        "text": "Four bells make a day. When it is over, the same day begins again, and only you remember it.",
+        "voice": "fnYMz3F5gMEDGMWcH1ex",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/first_change_1.ogg": {
+        "text": "[softly] You let go of your weight, and of your name. Nobody can see you now. Go and listen.",
+        "voice": "fnYMz3F5gMEDGMWcH1ex",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act1/first_change_2.ogg": {
+        "text": "No door will open for you like this. Come back to the Woods when you want to be a person again.",
+        "voice": "fnYMz3F5gMEDGMWcH1ex",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/accusation_1.ogg": {
+        "text": "The whole village comes together. The water runs, and nobody speaks. Say the name.",
+        "voice": "fnYMz3F5gMEDGMWcH1ex",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/solved_1.ogg": {
+        "text": "You turn to Ambrose, and you ask him to ring the bell. Just once more, so that everybody can hear it.",
+        "voice": "fnYMz3F5gMEDGMWcH1ex",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/solved_2.ogg": {
+        "text": "[quietly] There. The last one. It's late.",
+        "voice": "jhBzyKbsdeM6F66SZCaK",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/solved_3.ogg": {
+        "text": "[whispers] Like it was on the night he died.",
+        "voice": "ImnfuV8oxhB7ya99oJfc",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/solved_4.ogg": {
+        "text": "[softly] He always said I pulled like a man who was sorry.",
+        "voice": "tJhWDBTSAveEOucKUtO0",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/solved_5.ogg": {
+        "text": "[voice breaking] He promised me my name, and he sold it. I wanted him to know what that was like. To have nobody hear you.",
+        "voice": "tJhWDBTSAveEOucKUtO0",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/solved_6.ogg": {
+        "text": "[crying] He could hardly stand, and he asked me if I was cold. That's the last thing he said.",
+        "voice": "tJhWDBTSAveEOucKUtO0",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/solved_7.ogg": {
+        "text": "[quietly] I never asked whose name it was. I should have asked.",
+        "voice": "KKqCgJEpQqvlGXepFfmn",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/solved_8.ogg": {
+        "text": "They lead him past the roses. He asks Marta to cover them if it freezes, and she says that she will.",
+        "voice": "fnYMz3F5gMEDGMWcH1ex",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/solved_9.ogg": {
+        "text": "The next morning comes with no bell at all. It is very quiet, and it is a new day.",
+        "voice": "fnYMz3F5gMEDGMWcH1ex",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/not_proven_1.ogg": {
+        "text": "You say his name. Ambrose looks at his hands.",
+        "voice": "fnYMz3F5gMEDGMWcH1ex",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/not_proven_2.ogg": {
+        "text": "[coldly] Nonsense. He came in by my gate after midnight had struck. Tobias was still ringing.",
+        "voice": "KKqCgJEpQqvlGXepFfmn",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/not_proven_3.ogg": {
+        "text": "[gruffly] Then it can't have been him. Nobody drowns a man who's up a tower.",
+        "voice": "jhBzyKbsdeM6F66SZCaK",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/not_proven_4.ogg": {
+        "text": "[softly] Thank you, my lady.",
+        "voice": "tJhWDBTSAveEOucKUtO0",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/not_proven_5.ogg": {
+        "text": "Something about that bell will not leave you alone. But you cannot prove it, and the light is going.",
+        "voice": "fnYMz3F5gMEDGMWcH1ex",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/ending_again_1.ogg": {
+        "text": "The last stroke comes late. It is the same morning again, and only you remember.",
+        "voice": "fnYMz3F5gMEDGMWcH1ex",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/wrong_marta_1.ogg": {
+        "text": "Everybody looks at Marta, and at the cup in her hand.",
+        "voice": "fnYMz3F5gMEDGMWcH1ex",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/wrong_marta_2.ogg": {
+        "text": "[voice breaking] I had thirty people in my room till the bell. Ask them. Ask any of them!",
+        "voice": "ImnfuV8oxhB7ya99oJfc",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/wrong_marta_3.ogg": {
+        "text": "Nobody asks. They have nailed the Tavern shut before they think of counting who was in it.",
+        "voice": "fnYMz3F5gMEDGMWcH1ex",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/wrong_garrick_1.ogg": {
+        "text": "They take the hammer out of Garrick's hand, and he lets them.",
+        "voice": "fnYMz3F5gMEDGMWcH1ex",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/wrong_garrick_2.ogg": {
+        "text": "[quietly] I shouted at him. I'd have liked to say sorry.",
+        "voice": "jhBzyKbsdeM6F66SZCaK",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/wrong_garrick_3.ogg": {
+        "text": "[gasps] Wait. The hammer! It never stopped, not till midnight. He can't have been at the Fountain!",
+        "voice": "ImnfuV8oxhB7ya99oJfc",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/wrong_garrick_4.ogg": {
+        "text": "But the cart has already gone.",
+        "voice": "fnYMz3F5gMEDGMWcH1ex",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/wrong_isolde_1.ogg": {
+        "text": "For the first time, nobody stands up when Lady Isolde comes in.",
+        "voice": "fnYMz3F5gMEDGMWcH1ex",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/wrong_isolde_2.ogg": {
+        "text": "[coldly] I had bought what I wanted, and he had delivered it. Why would I pay twice?",
+        "voice": "KKqCgJEpQqvlGXepFfmn",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/wrong_isolde_3.ogg": {
+        "text": "[quietly] Her ladyship was indoors when it struck. I saw her lamp.",
+        "voice": "tJhWDBTSAveEOucKUtO0",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/wrong_isolde_4.ogg": {
+        "text": "By the time anybody listens, they have turned her out, and the house is dark.",
+        "voice": "fnYMz3F5gMEDGMWcH1ex",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/wrong_sorrel_1.ogg": {
+        "text": "They carry Sorrel's jars out into the road, and break them one by one.",
+        "voice": "fnYMz3F5gMEDGMWcH1ex",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/wrong_sorrel_2.ogg": {
+        "text": "[coughs] Child, give me that bottle. Look at my hands. Look! I can't even open it.",
+        "voice": "oNRN9HppGQaRc2aCxlG9",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/wrong_sorrel_3.ogg": {
+        "text": "[crying] She couldn't have pulled that rope. She couldn't have pulled a cork.",
+        "voice": "ImnfuV8oxhB7ya99oJfc",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    },
+    "voices/act2/wrong_sorrel_4.ogg": {
+        "text": "It is very quiet then. All the blue jars are broken.",
+        "voice": "fnYMz3F5gMEDGMWcH1ex",
+        "stability": 0.5,
+        "model": "eleven_v4_turbo"
+    }
+}

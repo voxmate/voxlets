@@ -1,0 +1,31 @@
+name: somebody who has solved the mystery can begin again, with an empty journal
+storage:
+  preferences: '{"knowsControls": true, "driver": "swipe", "voices": "recorded"}'
+  game: |
+    {
+      "introduced": true, "hasBeenWisp": true, "solved": true,
+      "phase": 0, "day": 2, "wisp": false, "player": {"x": 19.5, "y": 30, "facing": 270},
+      "clues": ["one_cup", "late_stroke", "grey_mare"], "met": ["ambrose"], "asked": [],
+      "openDoors": ["garden_doors", "garden_gate", "cottage_door"]
+    }
+steps:
+  - await:
+      text: "You have solved the mystery."
+  - await:
+      text: "Begin a new game"
+  - gesture: Right
+
+  - advance: 1000
+  - gesture: Left
+  - await:
+      contains: "It is Morning. You are Human in the Whispering Woods. To become a Wisp, swipe down with two fingers"
+  - assert: ${test => test.says[2].startedAt < 10000}
+  - gesture: DoubleDown
+  - await:
+      text: "Journal"
+  - gesture: Right
+  - await:
+      contains: "You have not found any clues yet."
+  - gesture: Down
+  - await:
+      text: "You do not know anybody here yet."

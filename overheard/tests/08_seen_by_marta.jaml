@@ -1,0 +1,17 @@
+name: people who see a Human change the subject, and there is no clue
+storage:
+  preferences: '{"knowsControls": true, "driver": "swipe", "voices": "recorded"}'
+  game: |
+    {
+      "introduced": true, "hasBeenWisp": true, "solved": false,
+      "phase": 0, "day": 1, "wisp": false, "player": {"x": -18, "y": 18.5, "facing": 180},
+      "clues": [], "met": [], "asked": [],
+      "openDoors": ["garden_doors", "garden_gate", "cottage_door"]
+    }
+steps:
+  - await:
+      text: "It is Morning. You are Human in the village."
+  - await:
+      text: "They have seen you, and change the subject."
+  - advance: 45000
+  - assert: ${test => JSON.parse(test.storage.game).clues.length === 0}

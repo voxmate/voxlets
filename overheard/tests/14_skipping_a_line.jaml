@@ -1,0 +1,9 @@
+name: any gesture skips one recorded line
+storage:
+  preferences: '{"knowsControls": true, "driver": "swipe", "voices": "recorded"}'
+steps:
+  - advance: 1000
+  - gesture: Down
+  - await:
+      contains: "It is Morning. You are Human in the Whispering Woods. To become a Wisp, swipe down with two fingers"
+  - assert: ${test => test.says[0].startedAt > 21000 && test.says[0].startedAt < 25000}
