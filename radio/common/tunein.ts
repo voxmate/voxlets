@@ -120,5 +120,5 @@ export async function findStream(context: Activity, stationId: string): Promise<
 }
 
 export function goesStale(url: string): boolean {
-    return [SHORT_LIVED_ADDRESS, NOT_IN_THIS_COUNTRY, NOT_ON_THIS_DEVICE].some(kind => kind.test(url));
+    return SHORT_LIVED_ADDRESS.test(url);
 }

@@ -66,10 +66,6 @@ export class RadioService implements IService {
                 if (!station)
                     continue;
 
-                // Filter out stations in old format
-                if ("streams" in station)
-                    continue;
-
                 if (radioSettings.group && station.group) {
                     const list = groups[station.group] = groups[station.group] || [];
                     list.push(station);
@@ -176,11 +172,7 @@ export class RadioService implements IService {
     async getSettings(forceRefresh: boolean = false): Promise<IRadioSettings> {
         const settings = await this.root.getVoxletSettings(forceRefresh) as IRadioSettings;
 
-        const prunedStations = settings.stations.filter((station) => {
-            if (!station) return false;
-            if ("streams" in station) return false;
-            return true;
-        });
+        const prunedStations = settings.stations.filter(station => station);
 
         if (settings.stations.length != prunedStations.length) {
             settings.stations = prunedStations;
