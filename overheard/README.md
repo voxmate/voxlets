@@ -33,7 +33,7 @@ These are always the same:
 
 **Voices** are recordings. In the settings you can have them made live instead, which needs the internet and can cost credits. The words are the same.
 
-The game remembers everything whenever you leave. The part of the day you were in begins again.
+The game remembers everything whenever you leave. To begin again from the first word, pick Start over in the menu. The part of the day you were in begins again.
 
 ## For developers
 

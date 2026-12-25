@@ -63,3 +63,19 @@ test("a new game forgets the old one, but not how the player likes to play", () 
     expect(reopened().game).toMatchObject({clues: [], solved: false, introduced: false});
     expect(reopened().preferences).toEqual({knowsControls: true, driver: "compass", voices: "recorded"});
 });
+
+test("starting over is like the very first launch, except for the chosen controls and voices", () => {
+    const first = reopened();
+    const saved = reopened();
+    Object.assign(saved.game, {
+        introduced: true, hasBeenWisp: true, wisp: true, phase: 2, day: 3, player: {x: 1, y: 2, facing: 90},
+        openDoors: ["tavern_door"], clues: ["one_cup"], met: ["marta"], asked: ["marta_stand"]
+    });
+    Object.assign(saved.preferences, {knowsControls: true, driver: "compass", voices: "live"});
+    saved.save();
+
+    saved.forgetEverything();
+
+    expect(reopened().game).toEqual(first.game);
+    expect(reopened().preferences).toEqual({...first.preferences, driver: "compass", voices: "live"});
+});

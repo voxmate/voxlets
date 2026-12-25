@@ -46,6 +46,11 @@ export class SavedGame {
         this.save();
     }
 
+    forgetEverything(): void {
+        this.preferences.knowsControls = false;
+        this.startOver();
+    }
+
     solve(): void {
         this.game.solved = true;
         this.save();

@@ -1,8 +1,7 @@
 import {RollActivity} from "@voxmate/orc/RollActivity";
 import {SavedGame} from "./SavedGame";
 import {STORY} from "./script";
-import {IEnding} from "./story";
-import {VillageActivity} from "./VillageActivity";
+import {START_OVER, VillageActivity, VillageOutcome} from "./VillageActivity";
 
 export class OverheardActivity extends RollActivity<void> {
 
@@ -11,10 +10,12 @@ export class OverheardActivity extends RollActivity<void> {
     protected override async run(): Promise<void> {
         let bellHasRung = false;
         while (!this.saved.game.solved || await this.beginsNewGame()) {
-            const ending: IEnding | undefined = await this.exec(new VillageActivity(this.saved, bellHasRung));
-            if (!ending)
+            const outcome: VillageOutcome = await this.exec(new VillageActivity(this.saved, bellHasRung));
+            if (!outcome)
                 return;
-            bellHasRung = !ending.solved;
+            if (outcome === START_OVER)
+                this.saved.forgetEverything();
+            bellHasRung = outcome !== START_OVER && !outcome.solved;
         }
     }
 

@@ -1,0 +1,52 @@
+name: a player in the middle of the story starts over, and it is like the first launch
+storage:
+  preferences: '{"knowsControls": true, "driver": "compass", "voices": "recorded"}'
+  game: |
+    {
+      "introduced": true, "hasBeenWisp": true, "solved": false,
+      "phase": 2, "day": 3, "wisp": true, "player": {"x": 4, "y": 0, "facing": 270},
+      "clues": ["one_cup", "late_stroke"], "met": ["marta"], "asked": ["marta_tobias"],
+      "openDoors": ["tavern_door"]
+    }
+steps:
+  - await:
+      text: "It is Dusk. You are a Wisp in the Village Square."
+  - advance: 1000
+  - gesture: DoubleDown
+  - await:
+      text: "Journal"
+  - gesture: Down
+  - gesture: Down
+  - gesture: Down
+  - await:
+      text: "Start over"
+  - gesture: Right
+  - await:
+      text: "Start the story from the beginning? Your clues will be forgotten."
+  - await:
+      text: "No"
+  - gesture: Right
+  - await:
+      text: "Start over"
+  - assert: ${test => JSON.parse(test.storage.game).clues.length === 2}
+
+  - gesture: Right
+  - await:
+      text: "No"
+  - gesture: Down
+  - await:
+      text: "Yes"
+  - gesture: Right
+  - await:
+      contains: "Welcome to Overheard. Headphones are best"
+  - gesture: DoubleTap
+  - await:
+      contains: "Turn by moving your phone."
+  - await:
+      text: "To leave the game, pick Leave in the menu."
+  - await:
+      contains: "It is Morning. You are Human in the Whispering Woods. To become a Wisp, swipe down with two fingers"
+  - advance: 1000
+  - assert: ${test => { const game = JSON.parse(test.storage.game); return game.introduced && !game.wisp && !game.hasBeenWisp && game.phase === 0 && game.day === 1 && game.clues.length + game.met.length + game.asked.length === 0; }}
+  - assert: ${test => { const game = JSON.parse(test.storage.game); return game.player.x === -28 && game.player.y === 30 && game.openDoors.join() === "garden_doors,garden_gate,cottage_door"; }}
+  - assert: ${test => { const {driver, voices, knowsControls} = JSON.parse(test.storage.preferences); return driver === "compass" && voices === "recorded" && knowsControls; }}

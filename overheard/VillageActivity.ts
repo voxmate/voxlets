@@ -43,7 +43,11 @@ const NOT_AS_A_WISP: { [kind in IInteractable["kind"]]: string } = {
     thing: `A Wisp cannot touch anything. ${TO_BECOME_HUMAN}`
 };
 
-export class VillageActivity extends SpatialWorldActivity<IEnding | undefined> {
+export const START_OVER = "start over";
+
+export type VillageOutcome = IEnding | typeof START_OVER | undefined;
+
+export class VillageActivity extends SpatialWorldActivity<VillageOutcome> {
 
     private readonly placeNames: PlaceNames;
     private readonly bell: WorldTimer;
@@ -265,6 +269,10 @@ export class VillageActivity extends SpatialWorldActivity<IEnding | undefined> {
                 return () => this.changeForm();
             await this.sayDynamicInfo("Changing form is only safe in the Whispering Woods.");
         }).showWhen(async () => this.underWay);
+        menu.add("Start over", async () => {
+            if (await this.confirm("Start the story from the beginning? Your clues will be forgotten.", true))
+                return () => this.end(START_OVER);
+        });
     }
 
     private async changeForm(): Promise<void> {
@@ -305,6 +313,10 @@ export class VillageActivity extends SpatialWorldActivity<IEnding | undefined> {
                 saved.save();
             }
         }));
+    }
+
+    protected override get controls(): string[] {
+        return [...super.controls, "To leave the game, pick Leave in the menu."];
     }
 
     protected override worldHelp(): string[] {
