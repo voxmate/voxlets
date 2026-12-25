@@ -409,8 +409,15 @@ export class GameCenterMainMenu extends GameCenterBaseActivity {
     }
 
     // Asked when the user picks a game: once it starts, the other players would wait for the answer.
-    private async mayOpenGames(): Promise<boolean> {
-        return await this.attemptGatedAction(() => undefined, "apps");
+    private async canPlay({ident, name}: IGameCenterGame): Promise<boolean> {
+        if (!await this.attemptGatedAction(() => undefined, "apps"))
+            return false;
+        try {
+            return await this.wrap(voxmate.system.prepare(ident));
+        } catch (e) {
+            await this.sayWhyItDidNotOpen(name, e);
+            return false;
+        }
     }
 
     private async refreshQueuing(): Promise<boolean> {
@@ -435,7 +442,7 @@ export class GameCenterMainMenu extends GameCenterBaseActivity {
     }
 
     private async offerNewGame(ident: string, params?: Record<string, unknown>): Promise<void> {
-        if (!await this.confirm("Do you want to look for a new game?"))
+        if (!await this.confirm("Do you want to look for a new game?") || !await this.canPlay(this.getGameInfo(ident)))
             return;
         await this.queueForGame({ident, params});
         if (await this.refreshQueuing() && this.queuing)
@@ -594,7 +601,7 @@ export class GameCenterMainMenu extends GameCenterBaseActivity {
                             await this.sayDynamicInfo(final);
 
                         }, async () => {
-                            if (!await this.mayOpenGames())
+                            if (!await this.canPlay(game))
                                 return;
                             const gp = await this.createGameParameterization(game);
                             if (gp != undefined)
@@ -608,7 +615,7 @@ export class GameCenterMainMenu extends GameCenterBaseActivity {
                 if (!await this.refreshQueuing())
                     return;
 
-                if (this.queuing && await this.mayOpenGames())
+                if (this.queuing && await this.canPlay(this.getGameInfo(this.queuing.game.ident)))
                     await this.openQueuing();
 
             } finally {
