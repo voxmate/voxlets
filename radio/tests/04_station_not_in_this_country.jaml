@@ -1,0 +1,20 @@
+name: says that a station is not available in the user's country, and stays open
+mocks:
+  http:
+    - urlContains: "opml.radiotime.com/Browse.ashx?c=local"
+      status: 200
+      body: '{"head": {"title": "Local Radio", "status": "200"}, "body": [{"element": "outline", "type": "audio", "item": "station", "text": "Harbour Radio", "guide_id": "s1001"}]}'
+    - urlContains: "opml.radiotime.com/Tune.ashx"
+      status: 200
+      body: '{"head": {"status": "200"}, "body": [{"element": "audio", "url": "http://cdn-cms.tunein.com/service/Audio/georestricted.enUS.mp3", "media_type": "mp3", "is_direct": true}]}'
+steps:
+  - await:
+      contains: "Browse Local Stations"
+  - gesture: right
+  - await:
+      contains: "Harbour Radio"
+  - gesture: right
+  - await:
+      contains: "Harbour Radio is not available in your country"
+  - await:
+      contains: "Harbour Radio"
