@@ -1,7 +1,8 @@
 import {RPCSocketActivity, subscribe} from "@voxmate/orc/RPCSocketActivity";
+import {RpcFault} from "@voxmate/orc/RpcConnection";
 import {Activity} from "@voxmate/orc/orc";
 import voxmate, {Gesture, IKeyPress, Sound} from "@voxmate/voxmate";
-import {getChatSocketUrl, getMessageText, getUserName, IChatMessage, IChatSettings} from "../chat/common";
+import {getChatSocketUrl, getMessageText, getUserName, HistoryChange, IChatMessage, IChatSettings} from "../chat/common";
 import {VoxLiveChatService} from "../chat/VoxLiveChatService";
 import {VoxLiveChatHistoryView} from "./VoxLiveChatHistoryView";
 
@@ -27,6 +28,7 @@ interface ISetNickResult {
 export class VoxLiveChat extends RPCSocketActivity {
 
     private readonly chat!: VoxLiveChatService;
+    private unansweredMessages = 0;
 
     private async updateHistory(): Promise<void> {
         this.chat.history = await this.rpc.call("history") as IChatMessage[];
@@ -37,15 +39,24 @@ export class VoxLiveChat extends RPCSocketActivity {
     }
 
     private async postMessage(text: string) {
+        this.unansweredMessages++;
         await this.rpc.call("post", {text: text});
+        this.unansweredMessages--;
+    }
+
+    protected override sentenceForFault(fault: RpcFault): string | undefined {
+        if (fault.kind !== "lost")
+            return super.sentenceForFault(fault);
+        return this.unansweredMessages > 0
+            ? "There is still no connection. Your last message may not have been sent."
+            : "There is still no connection. You left the chat.";
     }
 
     private async setNick(nick: string): Promise<ISetNickResult | null | undefined> {
         return await this.rpc.call<ISetNickResult | null | undefined>("setNick", {nick: nick});
     }
 
-    protected async init() {
-        await super.init();
+    protected override async synchronize() {
         const timer = new Date().getTime();
 
         const nickResult = await this.setNick(this.chatSettings.nick);
@@ -139,8 +150,8 @@ export class VoxLiveChat extends RPCSocketActivity {
 
     @subscribe("message")
     async onMessage(message: IChatMessage) {
-        this.chat.addMessageToHistory(message);
-        await this.announceMessage(message);
+        if (this.chat.addMessageToHistory(message) !== HistoryChange.KnownMessage)
+            await this.announceMessage(message);
     }
 
     @subscribe("client")

@@ -164,32 +164,32 @@ export abstract class GameCenterBaseActivity<T = any> extends RichActivity<T> {
         return null;
     }
 
-    async leaveCurrentGame(queuing: IGameCenterQueuing | null, quietly: boolean = false) {
+    async leaveCurrentGame(queuing: IGameCenterQueuing | null, tellOthers: () => Promise<void>) {
 
         if (queuing == null) {
             await this.sayInfo("Already left");
             return;
         }
 
-        let ok = quietly;
+        const isPlaying = queuing.partyStatus === "playing";
+        const question = isPlaying
+            ? "Are you sure you want to abandon the game?"
+            : "Are you sure you want to stop queuing?";
+        if (isTerminalStatus(queuing.partyStatus) || !await this.confirm(question, true))
+            return;
 
-        if (!ok) {
-            if (isWaitingStatus(queuing.partyStatus) || queuing.partyStatus === "gathering") {
-                ok = await this.confirm("Are you sure you want to stop queuing?", true);
-            } else if (queuing.partyStatus === "playing") {
-                ok = await this.confirm("Are you sure you want to abandon the game?", true);
-            }
-        }
+        this.sound(Sound.Good);
+        if (isPlaying)
+            await tellOthers();
+        await this.leaveParty(queuing.partyId);
+    }
 
-        if (ok) {
-            this.sound(Sound.Good);
-            const payload = queuing.partyId ? {partyId: queuing.partyId} : {};
-            const left = await this.sendOrWarn(
-                () => this.freeze(this.backend.leave(payload)), "You may still be in the game.");
-            if (left) {
-                this.gcs.party = null;
-                await this.sayInfo("Left the game");
-            }
+    protected async leaveParty(partyId: string): Promise<void> {
+        const answer = await this.sendOrWarn(
+            () => this.freeze(this.backend.leave({partyId})), "You may still be in the game.");
+        if (answer) {
+            this.gcs.party = null;
+            await this.sayInfo("Left the game");
         }
     }
 

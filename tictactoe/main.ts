@@ -7,11 +7,15 @@ import {CancellationToken} from "@voxmate/orc/RPCUtility";
 import {GameRoomActivity} from "@voxmate/orc/GameRoomActivity";
 import {ControllablePromise} from "@voxmate/voxmate/utility/common";
 import {
+    describeEnding,
     GameCenterServiceLauncher,
     IGameCenterPlayLaunch,
     IGameCenterServiceLaunch,
     IGameCenterServiceResult,
+    MatchEnding,
 } from "@voxmate/orc/gamecenter";
+import {arrayToText} from "@voxmate/voxmate/utility/array";
+import {mult} from "@voxmate/voxmate/utility/strings";
 import {RichActivity} from "@voxmate/orc/RichActivity";
 
 const TICTACTOE_IDENT = "github.com/voxmate/voxlets/tictactoe";
@@ -39,7 +43,7 @@ class TicTacToeGame {
     constructor(public grid: IGridTile[], readonly mark: "x" | "o") {
     }
 
-    async beginPicking() {
+    beginPicking(): Promise<IGridTile> {
         this._picking = new ControllablePromise<IGridTile>();
         return this._picking;
     }
@@ -107,32 +111,34 @@ class TicTacToeBoardActivity extends NavigatorActivity {
 
 export class TicTacToeGameRoom extends GameRoomActivity {
 
-    private game!: TicTacToeGame;
+    private game?: TicTacToeGame;
 
-    protected async init() {
-        await super.init();
+    protected override async synchronize() {
+        await super.synchronize();
         const {grid, mark} = await this.rpc.call("info");
-        this.game = new TicTacToeGame(grid, mark);
-        this.updateGrid(grid);
+        if (this.game)
+            this.updateGrid(grid);
+        else this.game = new TicTacToeGame(grid, mark);
     }
 
     @subscribe("grid")
     updateGrid(grid: IGridTile[]) {
-        this.game.grid = grid;
+        this.game!.grid = grid;
     }
 
     @clientRPC("pickGridElement", false)
     async pickGridElement(cancel: CancellationToken) {
-        return this.registerPlayerAction(cancel, this.game.beginPicking());
+        return this.registerPlayerAction(cancel, this.game!.beginPicking());
     }
 
     async makePlayingActivity(): Promise<Activity> {
-        return new TicTacToeBoardActivity(this.game);
+        return new TicTacToeBoardActivity(this.game!);
     }
 }
 
 interface ITicTacToeResult {
     moves: number;
+    ending: MatchEnding;
 }
 
 export async function main(launch?: IGameCenterServiceLaunch<ITicTacToeResult>) {
@@ -156,16 +162,12 @@ export async function main(launch?: IGameCenterServiceLaunch<ITicTacToeResult>) 
         async launchResultActivity(result: IGameCenterServiceResult<ITicTacToeResult>) {
             return new class extends RichActivity {
                 protected async run() {
-                    if (result.result) {
-                        const moves = result.result.moves;
-                        if (result.winner)
-                            await this.sayDynamicInfo(`You won this game in ${moves} moves`);
-                        else if (result.winner === false)
-                            await this.sayDynamicInfo(`You lost this game after ${moves} moves`);
-                        else {
-                            await this.sayDynamicInfo(`The game lasted for ${moves} moves, and ended in a draw`);
-                        }
-                    }
+                    if (!result.result)
+                        return;
+                    const {moves, ending} = result.result;
+                    await this.sayDynamicInfo(describeEnding(result.winner, ending, arrayToText(Object.values(result.players))));
+                    if (moves > 0)
+                        await this.sayDynamicInfo(`It took ${moves} ${mult("move", moves)}.`);
                 }
             };
         }

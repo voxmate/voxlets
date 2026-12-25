@@ -30,6 +30,7 @@ export interface IChatSettings {
 export enum HistoryChange {
     AddedMessage,
     UpdatedMessage,
+    KnownMessage,
 }
 
 export function normalizeTimestampMs(timestamp: string | number): number {

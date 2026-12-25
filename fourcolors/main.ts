@@ -6,10 +6,12 @@ import {clientRPC, RPCSocketOptions, subscribe} from "@voxmate/orc/RPCSocketActi
 import {CancellationToken} from "@voxmate/orc/RPCUtility";
 import {backendSocketUrl} from "@voxmate/orc/backend";
 import {
+    describeEnding,
     GameCenterServiceLauncher,
     IGameCenterPlayLaunch,
     IGameCenterServiceLaunch,
     IGameCenterServiceResult,
+    MatchEnding,
 } from "@voxmate/orc/gamecenter";
 import {AsyncAction} from "@voxmate/orc/types";
 import {ControllablePromise} from "@voxmate/voxmate/utility/common";
@@ -68,6 +70,8 @@ interface IGameState {
     turn: boolean; // true if it's my turn
     turnCount: number;
     cards: ICard[];
+    playable: number[];
+    mayDraw: boolean;
     top: ICard;
     color?: ColorType;
     opponents: {
@@ -101,10 +105,9 @@ interface IBareGameRoomConfig {
 }
 
 interface IFourColorsResult {
-    type?: "clean" | "timeout" | "abandonment";
-    winner?: string | null;
-    moves?: number;
-    scores?: Record<string, number>;
+    ending: MatchEnding;
+    moves: number;
+    scores: Record<string, number>;
 }
 
 function getCardName(card: ICard): string {
@@ -220,10 +223,6 @@ class GameSession {
     readonly move = new UniqueQuery<Move>("player move");
     readonly confirmLast = new UniqueQuery<boolean>("confirm last");
 
-    constructor(private readonly room: FourColorsGameRoom) {
-
-    }
-
     async updateState(state: IGameState) {
 
         this._state = state;
@@ -283,14 +282,6 @@ class GameSession {
 
     get begun() {
         return this._gameBegun;
-    }
-
-    async canPlayCard(card: ICard): Promise<boolean> {
-        return this.room.canPlayCard(card.id);
-    }
-
-    async canDrawCard(): Promise<boolean> {
-        return this.room.canDrawCard();
     }
 
     onUpdate(fn: GameStateUpdateFunction): DeregisterFunction {
@@ -456,14 +447,12 @@ class FourColorsPlayActivity extends RichActivity {
 
             if (!this.isMyMove) return await this.notifyNotYourTurn();
 
-            const legal = await this.session.canPlayCard(selection.card);
-            if (!legal) {
+            if (!this.state.playable.includes(selection.card.id)) {
                 this.sound(Sound.Bad);
                 await this.sayDynamicInfo("You can't play this card right now.");
                 return;
             }
 
-            // Temporary adjust the card set. It should echo back correct from the server.
             removeArrayElement(this.cards, selection.card);
             this.moveLeft(true);
 
@@ -478,8 +467,7 @@ class FourColorsPlayActivity extends RichActivity {
 
             if (!this.isMyMove) return await this.notifyNotYourTurn();
 
-            const legal = await this.session.canDrawCard();
-            if (!legal) {
+            if (!this.state.mayDraw) {
                 this.sound(Sound.Bad);
                 await this.sayDynamicInfo("You can't draw cards when you still have valid cards to play.");
                 return;
@@ -652,13 +640,16 @@ class FourColorsPlayActivity extends RichActivity {
 
 export class FourColorsGameRoom extends GameRoomActivity {
 
-    session: GameSession = new GameSession(this);
+    session: GameSession = new GameSession();
 
     protected async init(): Promise<void> {
         await super.init();
         await this.preloadAssets();
-        const state = await this.getCurrentState();
-        await this.session.updateState(state);
+    }
+
+    protected override async synchronize(): Promise<void> {
+        await super.synchronize();
+        await this.session.updateState(await this.getCurrentState());
     }
 
     @subscribe("state", false)
@@ -741,14 +732,6 @@ export class FourColorsGameRoom extends GameRoomActivity {
         return await this.rpc.call("state") as IGameState;
     }
 
-    async canPlayCard(cardId: number) {
-        return await this.rpc.call("canPlayCard", cardId) as boolean;
-    }
-
-    async canDrawCard() {
-        return await this.rpc.call("canDrawCard") as boolean;
-    }
-
     async makePlayingActivity(): Promise<Activity> {
         return new FourColorsPlayActivity(this.session);
     }
@@ -791,33 +774,12 @@ export async function main(rawLaunch: IGameCenterServiceLaunch<IFourColorsResult
         async launchResultActivity(result: IGameCenterServiceResult<IFourColorsResult>) {
             return new class extends RichActivity {
                 protected async run() {
-                    const details = result.result;
-                    const moves = details?.moves;
-
-                    if (result.status === "abandoned" || details?.type === "abandonment") {
-                        await this.sayDynamicInfo("This game was abandoned.");
+                    if (!result.result)
                         return;
-                    }
-
-                    if (result.winner === true) {
-                        await this.sayDynamicInfo(
-                            moves !== undefined
-                                ? `You won this game in ${moves} ${mult("move", moves)}`
-                                : "You won this game"
-                        );
-                    } else if (result.winner === false) {
-                        await this.sayDynamicInfo(
-                            moves !== undefined
-                                ? `You lost this game after ${moves} ${mult("move", moves)}`
-                                : "You lost this game"
-                        );
-                    } else {
-                        await this.sayDynamicInfo(
-                            moves !== undefined
-                                ? `The game ended after ${moves} ${mult("move", moves)}`
-                                : "The game ended"
-                        );
-                    }
+                    const {moves, ending} = result.result;
+                    await this.sayDynamicInfo(describeEnding(result.winner, ending, arrayToText(Object.values(result.players))));
+                    if (moves > 0)
+                        await this.sayDynamicInfo(`It took ${moves} ${mult("move", moves)}.`);
                 }
             };
         }

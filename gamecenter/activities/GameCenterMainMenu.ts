@@ -3,6 +3,7 @@ import {
     GameCenterContract,
     IGameCenterGame,
     IGameCenterQueuing,
+    IGameCenterRecentGame,
     IInstalledGameInput,
     isTerminalStatus,
     isWaitingStatus,
@@ -10,7 +11,14 @@ import {
 import {GameCenterNicknameEditor, GameCenterProfileActivity} from "./GameCenterNicknameEditor";
 import {IGameCenterParty, IGameCenterPartyPlayer} from "./GameCenterService";
 import {BackendCallError, backendSocketUrl, tenantNameOf, useBackend} from "@voxmate/orc/backend";
-import {IGameCenterPlayLaunch, IGameCenterServiceResult} from "@voxmate/orc/gamecenter";
+import {
+    describeEnding,
+    GameRoomResult,
+    IGameCenterPlayLaunch,
+    IGameCenterServiceResult,
+    leaveMatch,
+    MatchEnding,
+} from "@voxmate/orc/gamecenter";
 import {RPCSocketActivity, subscribe} from "@voxmate/orc/RPCSocketActivity";
 import voxmate, {Gesture, Sound} from "@voxmate/voxmate";
 import {arrayToText} from "@voxmate/voxmate/utility/array";
@@ -21,6 +29,9 @@ import relativeTime from "dayjs/plugin/relativeTime";
 dayjs.extend(relativeTime);
 
 const BACKGROUND_CHANNEL = "periodic";
+
+const OPEN_MATCH_KEY = "openMatch";
+const LEAVE_PATIENCE_MS = 8_000;
 
 const GAMECENTER_IDENT = "github.com/voxmate/voxlets/gamecenter";
 
@@ -46,6 +57,10 @@ function toLaunchPlayers(players?: IGameCenterPartyPlayer[]): Record<string, { n
             out[id] = {nick: player.nick};
     }
     return Object.keys(out).length > 0 ? out : undefined;
+}
+
+function endingOf(match: IGameCenterRecentGame): MatchEnding | undefined {
+    return match.result?.ending ?? (match.status === "abandoned" ? "called-off" : undefined);
 }
 
 type GatherForPartyResult = boolean | "aborted";
@@ -97,9 +112,12 @@ export class GameCenterPurgatoryActivity extends RPCSocketActivity<IPurgatoryAct
         return this._backend;
     }
 
-    protected async init(): Promise<void> {
-        await super.init();
+    protected override async synchronize(): Promise<void> {
         this.party = await this.rpc.call("getPartyUpdate");
+    }
+
+    protected override resultOfFault(): IPurgatoryActivityResult {
+        return {ok: false};
     }
 
     constructor(partyId: string) {
@@ -394,44 +412,106 @@ export class GameCenterMainMenu extends GameCenterBaseActivity {
         return await this.attemptGatedAction(() => undefined, "apps");
     }
 
+    private async refreshQueuing(): Promise<boolean> {
+        const refreshed = await this.sendOrWarn(async () => {
+            await this.freeze(this.updateCurrentQueuing());
+            return true;
+        }, "Try again when you are back online.");
+        return refreshed === true;
+    }
+
+    private async tellRoomThatILeave(): Promise<void> {
+        if (!this.queuing)
+            return;
+        const game = this.getGameInfo(this.queuing.game.ident);
+        const launch = this.buildPlayLaunch(game, this.queuing);
+        const told = leaveMatch(this, tenantNameOf(game.ident), launch).catch((e) => {
+            if (this.isFlowControl(e))
+                throw e;
+            console.log("The room did not hear that the player leaves", e);
+        });
+        await this.freeze(this.withTimeout(undefined, LEAVE_PATIENCE_MS, told));
+    }
+
+    private async offerNewGame(ident: string, params?: Record<string, unknown>): Promise<void> {
+        if (!await this.confirm("Do you want to look for a new game?"))
+            return;
+        await this.queueForGame({ident, params});
+        if (await this.refreshQueuing() && this.queuing)
+            await this.openQueuing();
+    }
+
+    private async tellHowTheOpenMatchEnded(): Promise<void> {
+        const partyId = localStorage.getItem(OPEN_MATCH_KEY);
+        if (!partyId || this.queuing?.partyId === partyId)
+            return;
+
+        const games = await this.sendOrWarn(() => this.freeze(this.myRecentGames()), "Try again when you are back online.");
+        if (!games)
+            return;
+        localStorage.removeItem(OPEN_MATCH_KEY);
+        const match = games.find((game) => game.partyId === partyId);
+        if (!match)
+            return;
+
+        const opponents = arrayToText(Object.values(match.players));
+        const ending = endingOf(match);
+        await this.sayDynamicInfo(`Your game of ${this.getGameInfo(match.ident).name} with ${opponents} is over.`);
+        await this.sayDynamicInfo(describeEnding(match.winner, ending, opponents));
+        if (ending === "never-began" && !this.queuing)
+            await this.offerNewGame(match.ident, match.params);
+    }
+
+    private async playMatch(queuing: IGameCenterQueuing): Promise<void> {
+        const game = this.getGameInfo(queuing.game.ident);
+        const launch = this.buildPlayLaunch(game, queuing);
+        localStorage.setItem(OPEN_MATCH_KEY, queuing.partyId);
+        const result: GameRoomResult | undefined = await this.exec(new GameCenterLaunchGameActivity(game, launch));
+
+        const hasHeardTheEnd = result !== undefined && result !== "lost";
+        if (hasHeardTheEnd)
+            localStorage.removeItem(OPEN_MATCH_KEY);
+        if (result === "abandon")
+            await this.leaveParty(queuing.partyId);
+        if (!await this.refreshQueuing())
+            return;
+        if (!hasHeardTheEnd)
+            await this.tellHowTheOpenMatchEnded();
+        else if (result === "never-began" && !this.queuing)
+            await this.offerNewGame(queuing.game.ident, queuing.game.params);
+    }
+
     private async openQueuing(): Promise<void> {
 
         if (this.queuing) {
-            if (this.queuing.partyStatus === "playing" && (this.queuing.roomId || this.queuing.partyId)) {
-                const game = this.getGameInfo(this.queuing.game.ident);
-                const launch = this.buildPlayLaunch(game, this.queuing);
-                const result = await this.exec(new GameCenterLaunchGameActivity(game, launch));
-                if (result === "abandon") {
-                    const queuing = await this.freeze(this.updateCurrentQueuing());
-                    await this.leaveCurrentGame(queuing, true);
-                }
-            } else {
-                const purgatory = new GameCenterPurgatoryActivity(this.queuing.partyId);
-                const result = await this.exec(purgatory);
-                if (result) {
-                    if (result.error)
-                        await this.sayInfo(result.error);
-                    else if (result.ok) {
-                        const partyFromSocket = result.party ?? null;
-                        await this.freeze(this.updateCurrentQueuing());
-                        if (partyFromSocket && !this.gcs.party)
-                            this.gcs.party = partyFromSocket;
-                        if (partyFromSocket && this.queuing) {
-                            this.queuing = {
-                                ...this.queuing,
-                                partyStatus: "playing",
-                                roomId: this.queuing.roomId ?? partyFromSocket.roomId,
-                                server: this.queuing.server ?? partyFromSocket.server,
-                                matchTicket: this.queuing.matchTicket ?? partyFromSocket.matchTicket,
-                            };
-                        }
-                        return this.openQueuing();
+            if (this.queuing.partyStatus === "playing" && (this.queuing.roomId || this.queuing.partyId))
+                return await this.playMatch(this.queuing);
+
+            const purgatory = new GameCenterPurgatoryActivity(this.queuing.partyId);
+            const result = await this.exec(purgatory);
+            if (result) {
+                if (result.error)
+                    await this.sayInfo(result.error);
+                else if (result.ok) {
+                    const partyFromSocket = result.party ?? null;
+                    await this.refreshQueuing();
+                    if (partyFromSocket && !this.gcs.party)
+                        this.gcs.party = partyFromSocket;
+                    if (partyFromSocket && this.queuing) {
+                        this.queuing = {
+                            ...this.queuing,
+                            partyStatus: "playing",
+                            roomId: this.queuing.roomId ?? partyFromSocket.roomId,
+                            server: this.queuing.server ?? partyFromSocket.server,
+                            matchTicket: this.queuing.matchTicket ?? partyFromSocket.matchTicket,
+                        };
                     }
+                    return this.openQueuing();
                 }
             }
         }
 
-        await this.freeze(this.updateCurrentQueuing());
+        await this.refreshQueuing();
     }
 
     private async createGameParameterization(game: IGameCenterGame) {
@@ -493,8 +573,9 @@ export class GameCenterMainMenu extends GameCenterBaseActivity {
 
             GameCenterPurgatoryActivity.SUPPRESS_NOTIFICATIONS = true;
             try {
-                const queuing = await this.freeze(this.updateCurrentQueuing());
-                if (!queuing) {
+                if (!await this.refreshQueuing())
+                    return;
+                if (!this.queuing) {
 
                     const gamePicker = this.roll();
                     for (const game of this.games) {
@@ -522,7 +603,8 @@ export class GameCenterMainMenu extends GameCenterBaseActivity {
                     await gamePicker.run();
                 }
 
-                await this.freeze(this.updateCurrentQueuing());
+                if (!await this.refreshQueuing())
+                    return;
 
                 if (this.queuing && await this.mayOpenGames())
                     await this.openQueuing();
@@ -546,9 +628,10 @@ export class GameCenterMainMenu extends GameCenterBaseActivity {
             }
             return "";
         }, async () => {
-            const queuing = await this.freeze(this.updateCurrentQueuing());
-            await this.leaveCurrentGame(queuing);
-            await this.updateCurrentQueuing();
+            if (!await this.refreshQueuing())
+                return;
+            await this.leaveCurrentGame(this.queuing, () => this.tellRoomThatILeave());
+            await this.refreshQueuing();
             start.goto();
         }).showWhen(async () => !!this.queuing);
 
@@ -601,6 +684,7 @@ export class GameCenterMainMenu extends GameCenterBaseActivity {
             if (!await this.setupNickname())
                 return;
 
+            await this.tellHowTheOpenMatchEnded();
             await this.runMainMenu();
 
         } catch (e) {

@@ -11,6 +11,9 @@ export class VoxLiveChatService {
 
     addMessageToHistory(message: IChatMessage): HistoryChange {
 
+        if (!message.edited && this.history.some(m => m.id === message.id))
+            return HistoryChange.KnownMessage;
+
         if (message.edited) {
             if (message.id) {
                 const oldMessage = this.history.find(m => m.id == message.id);
