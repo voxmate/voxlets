@@ -1,7 +1,7 @@
-name: boots to audiobook provider menu
+name: opens on the bookshelf of LibriVox
 steps:
   - await:
-      contains: "Librivox"
-  - gesture: Down
+      contains: "My Bookshelf"
+  - gesture: down
   - await:
-      say: "*"
+      contains: "Browse Books by Genre"

@@ -647,6 +647,14 @@ class LibriVoxSearch extends LibriVoxActivityBase {
 
 
 export class LibriVoxMainActivity extends LibriVoxActivityBase {
+
+    async help() {
+        return [
+            "The audiobooks come from LibriVox, where volunteers read books that belong to everybody. They are free.",
+            "Swipe up and down to choose between your bookshelf, the genres and the search, then swipe right to open one."
+        ];
+    }
+
     async run() {
         const dex = this.roll().setActor(Actor.Informational);
         dex.add("My Bookshelf", async () => {
