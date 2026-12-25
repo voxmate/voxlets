@@ -87,7 +87,6 @@ export abstract class GameCenterContract {
         gameIdent?: string;
         parameters?: Record<string, unknown>;
         installedGame?: IInstalledGameInput;
-        game?: { ident: string; params?: Record<string, unknown> };
     }): Promise<IGameCenterQueuingResult>;
     abstract leave(input: { partyId?: string }): Promise<{ left: boolean; partyId?: string }>;
     abstract bump(input: { partyId?: string }): Promise<{ bumped: boolean; partyId?: string; bumpedAt?: number }>;
@@ -203,15 +202,10 @@ export abstract class GameCenterBaseActivity<T = any> extends RichActivity<T> {
         params?: Record<string, unknown>;
         installedGame?: IInstalledGameInput;
     }): Promise<IGameCenterQueuing | null> {
-        const parameters = game.params ?? {};
         const result = await this.sendOrWarn(() => this.backend.join({
             gameIdent: game.ident,
-            parameters,
+            parameters: game.params ?? {},
             ...(game.installedGame ? {installedGame: game.installedGame} : {}),
-            game: {
-                ident: game.ident,
-                ...(Object.keys(parameters).length > 0 ? {params: parameters} : {}),
-            },
         }), "You may not have joined the game.");
 
         this.gcs.party = result?.party ?? null;
