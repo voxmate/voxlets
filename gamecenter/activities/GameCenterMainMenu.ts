@@ -389,6 +389,11 @@ export class GameCenterMainMenu extends GameCenterBaseActivity {
         };
     }
 
+    // Asked when the user picks a game: once it starts, the other players would wait for the answer.
+    private async mayOpenGames(): Promise<boolean> {
+        return await this.attemptGatedAction(() => undefined, "apps");
+    }
+
     private async openQueuing(): Promise<void> {
 
         if (this.queuing) {
@@ -506,6 +511,8 @@ export class GameCenterMainMenu extends GameCenterBaseActivity {
                             await this.sayDynamicInfo(final);
 
                         }, async () => {
+                            if (!await this.mayOpenGames())
+                                return;
                             const gp = await this.createGameParameterization(game);
                             if (gp != undefined)
                                 return await this.queueForGame(gp);
@@ -517,7 +524,7 @@ export class GameCenterMainMenu extends GameCenterBaseActivity {
 
                 await this.freeze(this.updateCurrentQueuing());
 
-                if (this.queuing)
+                if (this.queuing && await this.mayOpenGames())
                     await this.openQueuing();
 
             } finally {
@@ -569,10 +576,10 @@ export class GameCenterMainMenu extends GameCenterBaseActivity {
                         result: game.result,
                         status: game.status === "abandoned" ? "abandoned" : "finished",
                     };
-                    await this.goto(info.ident, {
+                    await this.attemptGatedAction(() => this.goto(info.ident, {
                         action: "result",
                         result: normalizedResult
-                    });
+                    }), "apps");
                 });
             }
 
