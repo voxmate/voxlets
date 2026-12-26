@@ -1,0 +1,12 @@
+name: whoever is cut off while walking comes back to the last place they reached
+storage:
+  preferences: '{"knowsControls": true, "driver": "swipe"}'
+  walk: '{"phase": 0, "day": 1, "walker": {"x": -30, "y": 80, "facing": 0}}'
+steps:
+  - await:
+      text: "It is Morning. You are on the Shore."
+  - gesture: Up
+  - advance: 12000
+  - await:
+      text: "Old Bridge."
+  - assert: ${test => JSON.parse(test.storage.walk).walker.y > 90}
