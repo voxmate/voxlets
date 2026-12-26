@@ -3,7 +3,7 @@ import {SudokuSpaceActivity} from "./SudokuSpaceActivity";
 import {Activity} from "@voxmate/orc/orc";
 import {Screen} from "@voxmate/orc/screen";
 import voxmate, {Gesture, Sound} from "@voxmate/voxmate";
-import {boardScreen} from "../game/boardScreen";
+import {boardScreen, nameOfSpace} from "../game/boardScreen";
 import {ISudokuTile} from "../game/types";
 import {INavGridLocation, NavGrid} from "@voxmate/orc/navigation/NavGrid";
 
@@ -12,17 +12,13 @@ const positions = ["North Western", "Northern", "North Eastern", "Western",
 
 export abstract class SudokuMapBaseActivity extends SudokuUIBaseActivity<any> {
     private ng = new NavGrid(3, 3).stepToCenter();
-    private touched: ISudokuTile | null = null;
-    private readonly board = new Screen(this, () => boardScreen(this.sudoku, async tile => {
-        this.touched = tile;
-        await this.exec(new SudokuSpaceActivity(tile));
-    }));
+    private readonly board = new Screen(this, () => boardScreen(this.sudoku, tile => this.exec(new SudokuSpaceActivity(tile))));
 
     abstract describeMapTile(i: number, j: number);
 
     abstract descend(i: number, j: number): Activity;
 
-    protected abstract placeOf(tile: ISudokuTile): INavGridLocation | null;
+    protected abstract goTo(tile: ISudokuTile): INavGridLocation;
 
     private async descendInternal() {
         await this.exec(this.descend(this.ng.i, this.ng.j));
@@ -52,9 +48,6 @@ export abstract class SudokuMapBaseActivity extends SudokuUIBaseActivity<any> {
                     }
 
                     if (await this.board.takes(ui)) {
-                        const place = this.touched && this.placeOf(this.touched);
-                        if (place)
-                            ng.jump(place);
                         isRead = true;
                         continue;
                     }
@@ -62,6 +55,11 @@ export abstract class SudokuMapBaseActivity extends SudokuUIBaseActivity<any> {
                     if (ui.kind != "gesture") {
                         continue;
                     }
+
+                    const touched = this.board.current;
+                    const tile = touched && this.sudoku.tiles.find(tile => nameOfSpace(tile) === touched.name);
+                    if (tile)
+                        ng.jump(this.goTo(tile));
 
                     if (ng.isSteppingGesture(ui.gesture)) {
                         ng.step(ui.gesture);
@@ -105,7 +103,7 @@ export class SudokuBoardActivity extends SudokuMapBaseActivity {
         return new SudokuSquareActivity(k, l);
     }
 
-    protected placeOf(tile: ISudokuTile): INavGridLocation {
+    protected goTo(tile: ISudokuTile): INavGridLocation {
         return {i: Math.floor(tile.j / 3), j: Math.floor(tile.i / 3)};
     }
 
@@ -136,9 +134,10 @@ export class SudokuSquareActivity extends SudokuMapBaseActivity {
         return new SudokuSpaceActivity(tiles[i + 3 * j]);
     }
 
-    protected placeOf(tile: ISudokuTile): INavGridLocation | null {
-        const index = this.sudoku.getSquareTiles(this.k, this.l).indexOf(tile);
-        return index < 0 ? null : {i: index % 3, j: Math.floor(index / 3)};
+    protected goTo(tile: ISudokuTile): INavGridLocation {
+        this.k = Math.floor(tile.j / 3);
+        this.l = Math.floor(tile.i / 3);
+        return {i: tile.j % 3, j: tile.i % 3};
     }
 
     async describeMapTile(i: number, j: number): Promise<any> {

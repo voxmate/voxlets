@@ -12,9 +12,13 @@ export function describePlace({i, j}: ISudokuTile): string {
     return `row ${i + 1}, column ${j + 1}`;
 }
 
+export function nameOfSpace(tile: ISudokuTile): string {
+    return `${describeTile(tile)}, ${describePlace(tile)}`;
+}
+
 function space(tile: ISudokuTile, open: (tile: ISudokuTile) => Promise<void>): IPart {
     const options = {
-        name: `${describeTile(tile)}, ${describePlace(tile)}`,
+        name: nameOfSpace(tile),
         shaded: (Math.floor(tile.i / 3) + Math.floor(tile.j / 3)) % 2 === 0
     };
     const shown = tile.value === 0 ? "" : `${tile.value}${tile.unsure ? " ?" : ""}`;
