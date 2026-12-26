@@ -39,9 +39,10 @@ export class PadUnderFinger extends HuntDemo {
     }
 
     private anywhere(): IPart {
-        return this.target("Touch anywhere", "lift", () => this.press("5", this.landing), {
+        let landing: IScreenPoint | null = null;
+        return this.target("Touch anywhere", "lift", () => this.press("5", landing), {
             quiet: true, enter: at => {
-                this.landing = at;
+                this.landing = landing = at;
                 this.redraw();
             }
         });
