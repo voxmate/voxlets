@@ -1,31 +1,28 @@
 import {SudokuUIBaseActivity} from "./SudokuUIBaseActivity";
+import {SudokuSpaceActivity} from "./SudokuSpaceActivity";
 import {Activity} from "@voxmate/orc/orc";
+import {Screen} from "@voxmate/orc/screen";
 import voxmate, {Gesture, Sound} from "@voxmate/voxmate";
+import {boardScreen} from "../game/boardScreen";
 import {ISudokuTile} from "../game/types";
 import {INavGridLocation, NavGrid} from "@voxmate/orc/navigation/NavGrid";
 
-export class Point {
-    constructor(readonly i: number, readonly j: number) {
-    }
-}
-
-const positions = ["North Eastern", "Northern", "North Western", "Eastern",
-    "Central", "Western", "South Eastern", "Southern", "South Western"];
+const positions = ["North Western", "Northern", "North Eastern", "Western",
+    "Central", "Eastern", "South Western", "Southern", "South Eastern"];
 
 export abstract class SudokuMapBaseActivity extends SudokuUIBaseActivity<any> {
     private ng = new NavGrid(3, 3).stepToCenter();
-
-    constructor() {
-        super();
-    }
-
-    protected async init(): Promise<void> {
-        await super.init();
-    }
+    private touched: ISudokuTile | null = null;
+    private readonly board = new Screen(this, () => boardScreen(this.sudoku, async tile => {
+        this.touched = tile;
+        await this.exec(new SudokuSpaceActivity(tile));
+    }));
 
     abstract describeMapTile(i: number, j: number);
 
     abstract descend(i: number, j: number): Activity;
+
+    protected abstract placeOf(tile: ISudokuTile): INavGridLocation | null;
 
     private async descendInternal() {
         await this.exec(this.descend(this.ng.i, this.ng.j));
@@ -34,20 +31,32 @@ export abstract class SudokuMapBaseActivity extends SudokuUIBaseActivity<any> {
     protected async run(): Promise<void | undefined> {
 
         const ng = this.ng;
+        this.board.show();
 
         await this.execOutsideNavigationalScope(async () => {
 
                 let bump: INavGridLocation = null;
+                let isRead = false;
 
                 while (this.isActive) {
 
                     let ui = this.getInterrupt();
-                    if (ui === null) {
+                    if (ui === null && !isRead) {
+                        this.board.moveAway();
                         ui = await this.asSayGroup(async () => await this.describeMapTile(ng.i, ng.j));
                     }
+                    isRead = false;
 
                     if (!ui) {
                         ui = await this.get();
+                    }
+
+                    if (await this.board.takes(ui)) {
+                        const place = this.touched && this.placeOf(this.touched);
+                        if (place)
+                            ng.jump(place);
+                        isRead = true;
+                        continue;
                     }
 
                     if (ui.kind != "gesture") {
@@ -70,6 +79,7 @@ export abstract class SudokuMapBaseActivity extends SudokuUIBaseActivity<any> {
 
                     } else if (ui.gesture === Gesture.DoubleTap) {
                         await this.descendInternal();
+                        this.board.show();
                     }
 
                     if (ng.isOutsideBounds)
@@ -94,6 +104,10 @@ export class SudokuBoardActivity extends SudokuMapBaseActivity {
 
     descend(k: number, l: number): Activity {
         return new SudokuSquareActivity(k, l);
+    }
+
+    protected placeOf(tile: ISudokuTile): INavGridLocation {
+        return {i: Math.floor(tile.j / 3), j: Math.floor(tile.i / 3)};
     }
 
     async describeMapTile(k: number, l: number): Promise<any> {
@@ -123,6 +137,11 @@ export class SudokuSquareActivity extends SudokuMapBaseActivity {
         return new SudokuSpaceActivity(tiles[i + 3 * j]);
     }
 
+    protected placeOf(tile: ISudokuTile): INavGridLocation | null {
+        const index = this.sudoku.getSquareTiles(this.k, this.l).indexOf(tile);
+        return index < 0 ? null : {i: index % 3, j: Math.floor(index / 3)};
+    }
+
     async describeMapTile(i: number, j: number): Promise<any> {
         const tiles = this.sudoku.getSquareTiles(this.k, this.l);
         const tile: ISudokuTile = tiles[i + 3 * j];
@@ -139,116 +158,4 @@ export class SudokuSquareActivity extends SudokuMapBaseActivity {
             }
         }
     }
-}
-
-export class SudokuSpaceActivity extends SudokuUIBaseActivity<any> {
-
-    constructor(private readonly tile: ISudokuTile) {
-        super();
-    }
-
-    protected async run(): Promise<void | any> {
-
-        const that = this;
-
-        async function showTileSequence(tiles: ISudokuTile[], self: ISudokuTile, isRow: boolean) {
-            const sequence = that.roll();
-            let lastIndex = null;
-            for (let i = 0; i < tiles.length; ++i) {
-
-                const tile = tiles[i];
-                let valueS = "";
-                if (i === 0) {
-                    if (isRow) {
-                        valueS += "Left Edge ";
-                    } else {
-                        valueS += "Top Edge ";
-                    }
-                }
-
-                if (i === tiles.length - 1) {
-                    if (isRow) {
-                        valueS += "Right Edge ";
-                    } else {
-                        valueS += "Bottom Edge ";
-                    }
-                }
-
-                if (tile === self) {
-                    voxmate.audio.sound(Sound.Marker);
-                }
-
-                if (tile.value === 0)
-                    valueS += "not set";
-                else valueS += tile.value.toString();
-
-                if (tile.provided) {
-                    valueS += " given";
-                } else if (tile.value > 0) {
-                    valueS += " set";
-                }
-
-                if (tile.unsure) {
-                    valueS += " unsure";
-                }
-
-                sequence.add(async () => {
-                    if (i === 0 && lastIndex === tiles.length - 1) {
-                        voxmate.audio.sound(Sound.Separator);
-                    }
-                    lastIndex = i;
-                    return valueS;
-                });
-            }
-            await sequence.run();
-        }
-
-        if (this.tile.provided) {
-            voxmate.audio.sound(Sound.Separator);
-            return;
-        }
-
-        const roll = this.roll();
-
-        roll.add("Set Value", async () => {
-            const options = this.roll();
-            for (let i = 0; i <= 9; ++i) {
-                const value = (i + this.tile.value) % 10;
-                options.add(async () => {
-                    if (value > 0) return value.toString();
-                    return "Clear";
-                }, async () => {
-                    this.changeValue(this.tile, value);
-                    roll.unwind();
-                }).showWhen(async () => {
-                    if (value === 0)
-                        return true;
-
-                    const square = this.sudoku.getTileSquare(this.tile);
-                    return square.find((tile) => tile.value === value) === undefined;
-                });
-            }
-            await options.run();
-        });
-
-        roll.add("Check Row", async () => {
-            const row = this.manager.sudoku.getRowTiles(this.tile.i);
-            await showTileSequence(row, this.tile, true);
-        });
-
-        roll.add("Check Column", async () => {
-            const col = this.manager.sudoku.getColumnTiles(this.tile.j);
-            await showTileSequence(col, this.tile, false);
-        });
-
-        roll.add(async () => this.tile.unsure ? "Mark Confident" : "Mark Unsure", async () => {
-            this.tile.unsure = !this.tile.unsure;
-            roll.unwind();
-        }).showWhen(async () => this.tile.value !== 0);
-
-
-        await roll.run();
-
-    }
-
 }
