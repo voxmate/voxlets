@@ -10,8 +10,6 @@ export interface Card {
     suit: string;
 }
 
-export type Winner = "player" | "dealer" | "nobody";
-
 const deck = (): Card[] => SUITS.flatMap((suit) => NAMES.map((name) => ({name, suit})));
 
 export function totalOf(cards: Card[]): number {
@@ -47,12 +45,10 @@ export class Round {
         while (totalOf(this.dealer) < DEALER_STOPS_AT) this.dealer.push(this.draw());
     }
 
-    get winner(): Winner {
-        if (isBusted(this.player)) return "dealer";
-        if (isBusted(this.dealer)) return "player";
-        if (isBlackjack(this.player) !== isBlackjack(this.dealer)) return isBlackjack(this.player) ? "player" : "dealer";
-        const lead = totalOf(this.player) - totalOf(this.dealer);
-        return lead === 0 ? "nobody" : lead > 0 ? "player" : "dealer";
+    get isWon(): boolean {
+        if (!this.isOver || isBusted(this.player)) return false;
+        if (isBusted(this.dealer) || isBlackjack(this.player)) return true;
+        return !isBlackjack(this.dealer) && totalOf(this.player) >= totalOf(this.dealer);
     }
 
     private showHidden(): void {

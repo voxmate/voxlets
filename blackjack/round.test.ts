@@ -20,41 +20,44 @@ describe("a round", () => {
         const game = round("10 9", "10 7");
         expect([names(game.player), names(game.dealer), game.isOver]).toEqual(["10 9", "10", false]);
         game.stand();
-        expect([names(game.dealer), game.isOver, game.winner]).toEqual(["10 7", true, "player"]);
+        expect([names(game.dealer), game.isOver, game.isWon]).toEqual(["10 7", true, true]);
     });
 
     it("lets the dealer draw up to seventeen", () => {
         const game = round("10 8", "2 3", "4 5 6 7");
         game.stand();
-        expect([names(game.dealer), game.winner]).toEqual(["2 3 4 5 6", "dealer"]);
+        expect([names(game.dealer), game.isWon]).toEqual(["2 3 4 5 6", false]);
     });
 
     it("is lost when the player has too much, and the dealer draws nothing more", () => {
         const game = round("10 6", "2 3", "King 4");
         game.hit();
-        expect([isBusted(game.player), names(game.dealer), game.isOver, game.winner]).toEqual([true, "2 3", true, "dealer"]);
+        expect([isBusted(game.player), names(game.dealer), game.isOver, game.isWon]).toEqual([true, "2 3", true, false]);
     });
 
     it("is won when the dealer has too much", () => {
         const game = round("10 2", "10 6", "King");
         game.stand();
-        expect([names(game.dealer), game.winner]).toEqual(["10 6 King", "player"]);
+        expect([names(game.dealer), game.isWon]).toEqual(["10 6 King", true]);
     });
 
     it("goes to the dealer by itself once the player has twenty-one", () => {
         const game = round("5 6", "10 5", "King 2");
         game.hit();
-        expect([game.isOver, names(game.dealer), game.winner]).toEqual([true, "10 5 2", "player"]);
+        expect([game.isOver, names(game.dealer), game.isWon]).toEqual([true, "10 5 2", true]);
     });
 
-    it("ends at once with a blackjack, which beats any other twenty-one", () => {
+    it("ends at once with a blackjack", () => {
         expect([["Ace King", "10 5"], ["10 9", "Ace King"], ["Ace King", "Queen Ace"]].map(([player, dealer]) => {
             const game = round(player, dealer);
-            return [game.isOver, names(game.dealer), game.winner];
-        })).toEqual([[true, "10 5", "player"], [true, "Ace King", "dealer"], [true, "Queen Ace", "nobody"]]);
-        const late = round("5 6", "Ace 5", "King 5");
-        late.hit();
-        expect([totalOf(late.player), totalOf(late.dealer), late.winner]).toEqual([21, 21, "nobody"]);
+            return [game.isOver, names(game.dealer), game.isWon];
+        })).toEqual([[true, "10 5", true], [true, "Ace King", false], [true, "Queen Ace", true]]);
+    });
+
+    it("is won by the player when both have the same", () => {
+        const game = round("10 8", "9 9");
+        game.stand();
+        expect(game.isWon).toBe(true);
     });
 
     it("is dealt from a whole deck without a card twice", () => {

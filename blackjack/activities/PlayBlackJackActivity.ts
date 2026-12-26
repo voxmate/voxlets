@@ -49,14 +49,6 @@ export class PlayBlackJackActivity extends Activity {
         localStorage.setItem("CASH", this.cash.toString());
     }
 
-    private async payOut() {
-        const {isOver, winner} = this.round;
-        if (!isOver || winner === "dealer") return await this.saySkippingContent("I won this time.");
-        this.cash += winner === "player" ? 2 * this.bet : this.bet;
-        this.save();
-        await this.saySkippingContent(winner === "player" ? "You won!" : "Nobody won. You get your bet back.");
-    }
-
     private async announceCash() {
         await this.sayDynamicContent(`You've got ${this.cash} dollars`);
     }
@@ -90,6 +82,7 @@ export class PlayBlackJackActivity extends Activity {
                     if (isBlackjack(this.round.dealer)) await this.saySkippingContent("I got blackjack!");
                     else if (isBlackjack(this.round.player)) await this.saySkippingContent("You got blackjack");
                     else if (isBusted(this.round.player)) await this.sayInfo("I am busted", {forwardInterrupt: true});
+                    else if (this.round.isWon) await this.saySkippingContent("You won!");
                     break;
                 }
 
@@ -112,7 +105,13 @@ export class PlayBlackJackActivity extends Activity {
                 }
             } while (this.isActive);
 
-            await this.payOut();
+            if (this.round.isWon) {
+                this.cash += 2 * this.bet;
+                this.save();
+            } else {
+                await this.saySkippingContent("I won this time.");
+            }
+
             await this.announceCash();
         }
 
