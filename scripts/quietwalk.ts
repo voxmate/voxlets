@@ -2,15 +2,15 @@ import type {IRecipe} from "./soundFile.ts";
 import type {Samples, Studio} from "./studio.ts";
 import {between, dice, fading, swelling} from "./studio.ts";
 
-type Roll = () => number;
-type Level = (t: number) => number;
+export type Roll = () => number;
+export type Level = (t: number) => number;
 
 const RATE = 32_000;
 const QUALITY = 3;
 
 const gauss = (roll: Roll): number => Math.sqrt(-2 * Math.log(1 - roll())) * Math.cos(2 * Math.PI * roll());
 
-function drift(studio: Studio, roll: Roll, slowest: number, fastest: number): Level {
+export function drift(studio: Studio, roll: Roll, slowest: number, fastest: number): Level {
     const waves = Array.from({length: 7}, () => ({
         turns: Math.max(1, Math.round(studio.seconds / between(roll, fastest, slowest))), shift: roll(), weight: between(roll, 0.4, 1)
     }));
@@ -22,28 +22,28 @@ function drift(studio: Studio, roll: Roll, slowest: number, fastest: number): Le
     };
 }
 
-function dust(studio: Studio, roll: Roll, seconds: number, perSecond: Level, rarity = 3): Samples {
+export function dust(studio: Studio, roll: Roll, seconds: number, perSecond: Level, rarity = 3): Samples {
     return studio.drawn(seconds, t => roll() * studio.rate < perSecond(t) ? (roll() < 0.5 ? -1 : 1) * roll() ** rarity : 0);
 }
 
-function sung(studio: Studio, seconds: number, pitch: Level, overtones: number[], rise = 0.25, fall = 0.4): Samples {
+export function sung(studio: Studio, seconds: number, pitch: Level, overtones: number[], rise = 0.25, fall = 0.4): Samples {
     return studio.shaped(studio.voice(seconds, pitch, overtones), swelling(seconds * rise, seconds * (1 - rise - fall), seconds * fall));
 }
 
-const curve = (seconds: number, ...pitches: number[]): Level => t => {
+export const curve = (seconds: number, ...pitches: number[]): Level => t => {
     const x = Math.min(0.9999, Math.max(0, t / seconds)) * (pitches.length - 1);
     const i = Math.floor(x);
     const smooth = (1 - Math.cos(Math.PI * (x - i))) / 2;
     return pitches[i] + (pitches[i + 1] - pitches[i]) * smooth;
 };
 
-function bubble(studio: Studio, roll: Roll, hertz: number, rising = 1): Samples {
+export function bubble(studio: Studio, roll: Roll, hertz: number, rising = 1): Samples {
     const fade = Math.min(0.09, 26 / hertz * between(roll, 0.6, 1.7));
     const rise = between(roll, 0.5, 3) * rising;
     return studio.ring(hertz, [[1, 1, fade]], {attack: Math.min(0.004, 1.2 / hertz), bend: t => 1 + rise * t});
 }
 
-function outdoors(studio: Studio, volume: number, seconds = 1.1): void {
+export function outdoors(studio: Studio, volume: number, seconds = 1.1): void {
     studio.room({seconds, volume, brightness: 3_600, size: 2});
 }
 
@@ -474,7 +474,7 @@ const bucket = (seed: number) => (studio: Studio): void => {
     studio.room({seconds: 0.5, volume: 0.25, brightness: 3_500});
 };
 
-const creak = (seed: number) => (studio: Studio): void => {
+export const creak = (seed: number) => (studio: Studio): void => {
     const roll = dice(seed);
     const seconds = studio.seconds - 0.4;
     const rate = curve(seconds, between(roll, 16, 26), between(roll, 34, 62), between(roll, 24, 44), between(roll, 12, 20));
@@ -525,18 +525,18 @@ const thunder = (seed: number, seconds: number) => (studio: Studio): void => {
     studio.reshape(sound => studio.eased(sound, 0.25, seconds * 0.35));
 };
 
-const STEP_SECONDS = 0.54;
+export const STEP_SECONDS = 0.54;
 
-function walking(studio: Studio, seed: number, step: (roll: Roll, at: number, strength: number, n: number) => void): void {
+export function walking(studio: Studio, seed: number, step: (roll: Roll, at: number, strength: number, n: number) => void): void {
     const roll = dice(seed);
     for (let n = 0; n < Math.round(studio.seconds / STEP_SECONDS); n++)
         step(roll, n * STEP_SECONDS + 0.01 + 0.03 * roll(), (n % 2 ? 0.88 : 1) * between(roll, 0.68, 1), n);
 }
 
-const grains = (studio: Studio, roll: Roll, seconds: number, perSecond: number, hertz: number, q: number, shape: Level, rarity = 2): Samples =>
+export const grains = (studio: Studio, roll: Roll, seconds: number, perSecond: number, hertz: number, q: number, shape: Level, rarity = 2): Samples =>
     studio.bandpass(dust(studio, roll, seconds, t => perSecond * shape(t), rarity), hertz, q);
 
-const thud = (studio: Studio, hertz: number, fade: number): Samples =>
+export const thud = (studio: Studio, hertz: number, fade: number): Samples =>
     studio.ring(hertz, [[1, 1, fade], [1.9, 0.35, fade * 0.6]], {attack: 0.006, bend: t => 1 + 0.35 * Math.exp(-t * 40)});
 
 const stepsOn: { [floor: string]: (studio: Studio) => void } = {
@@ -613,15 +613,15 @@ function bump(studio: Studio): void {
     studio.place(studio.shaped(studio.bandpass(studio.pinkNoise(1_902, 0.4), 1_200, 0.6), rustle), {at: 0.01, volume: 0.4});
 }
 
-const loop = (seconds: number, loudness: number, make: (studio: Studio) => void): IRecipe =>
+export const loop = (seconds: number, loudness: number, make: (studio: Studio) => void): IRecipe =>
     ({seconds, loudness, make, rate: RATE, quality: QUALITY, isLoop: true, isMono: true});
 
-const once = (seconds: number, loudness: number, make: (studio: Studio) => void): IRecipe =>
+export const once = (seconds: number, loudness: number, make: (studio: Studio) => void): IRecipe =>
     ({seconds, loudness, make, rate: RATE, quality: QUALITY, isMono: true});
 
 const steps = (loudness: number, make: (studio: Studio) => void): IRecipe => loop(12 * STEP_SECONDS, loudness, make);
 
-const takes = (name: string, recipes: IRecipe[]): { [file: string]: IRecipe } =>
+export const takes = (name: string, recipes: IRecipe[]): { [file: string]: IRecipe } =>
     Object.fromEntries(recipes.map((recipe, i) => [`assets/${name}_${i + 1}.ogg`, recipe]));
 
 export const QUIET_WALK: { [file: string]: IRecipe } = {
