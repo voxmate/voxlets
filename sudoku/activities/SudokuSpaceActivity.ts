@@ -2,7 +2,7 @@ import {ScreenActivity} from "@voxmate/orc/ScreenActivity";
 import {button, grid, IScreen, key, text} from "@voxmate/orc/screen";
 import {KeyKind, Sound, UserInput} from "@voxmate/voxmate";
 import {SudokuGameManager} from "../SudokuGameManager";
-import {describePlace, describeTile} from "../game/boardScreen";
+import {describeTile, nameOfSpace} from "../game/boardScreen";
 import {ISudokuTile} from "../game/types";
 
 const DIGITS = [1, 2, 3, 4, 5, 6, 7, 8, 9];
@@ -17,7 +17,7 @@ export class SudokuSpaceActivity extends ScreenActivity<void> {
 
     protected screen(): IScreen {
         const {tile} = this;
-        const place = `${describeTile(tile)}, ${describePlace(tile)}`;
+        const place = nameOfSpace(tile);
         const taken = this.manager.sudoku.getTileSquare(tile).filter(other => other !== tile).map(({value}) => value);
         return {
             title: "Which number?",
