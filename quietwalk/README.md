@@ -25,6 +25,7 @@ It remembers where you were and which part of the day it was.
 | `scenery.ts` | Everything that sounds: where it is, how loud, when, and in which weather |
 | `Soundscape.ts`, `Bed.ts` | Play it: loops that swell and fade, animals that call now and then, and those that travel |
 | `Weather.ts` | When it rains |
+| `Awake.ts` | Keeps a locked phone awake for half an hour after the last gesture |
 | `Clips.ts`, `loadingOrder.ts` | Load the sounds while the walk is under way, the nearest first |
 | `QuietWalkActivity.ts` | The words, the menu and what is remembered |
 | `tests/` | Whole walks, on the Voxmate engine |

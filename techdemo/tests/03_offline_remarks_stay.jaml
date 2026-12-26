@@ -1,4 +1,12 @@
-name: without a connection a remark stays on the phone with everything that belongs to it
+name: as long as the server doesn't answer, a remark stays on the phone with everything that belongs to it
+mocks:
+  http:
+    - urlContains: "auth.voxmate.com/token"
+      status: 503
+      body: ""
+    - urlContains: "/b/techdemo@main"
+      status: 503
+      body: ""
 steps:
   - await:
       text: "Sound"
