@@ -1,0 +1,35 @@
+name: the sea and the hedges stop a walk, say so, and let go again
+storage:
+  preferences: '{"knowsControls": true, "driver": "swipe"}'
+  walk: '{"phase": 0, "day": 1, "walker": {"x": -60, "y": 50, "facing": 270}}'
+steps:
+  - await:
+      text: "It is Morning. You are in the Shallows."
+  - gesture: Up
+  - advance: 8000
+  - await:
+      text: "Deep water."
+  - gesture: DoubleUp
+  - await:
+      contains: "Shallows, facing west."
+  - gesture: Right
+  - gesture: Right
+  - gesture: Right
+  - gesture: Right
+  - await:
+      text: "east"
+  - gesture: Up
+  - advance: 14000
+  - gesture: Down
+  - gesture: DoubleUp
+  - await:
+      contains: "Shore, facing east."
+
+  - gesture: Right
+  - gesture: Right
+  - await:
+      text: "south"
+  - gesture: Up
+  - advance: 35000
+  - await:
+      text: "A hedge."

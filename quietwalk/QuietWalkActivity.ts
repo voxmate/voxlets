@@ -85,7 +85,7 @@ export class QuietWalkActivity extends SpatialWorldActivity<void> {
         if (place)
             this.placeNames.learn(place.id);
 
-        const whereAndWhen = `It is ${this.saved.partName}. You are ${place ? `${place.preposition} the ${place.name}` : "in the Open Fields"}.`;
+        const whereAndWhen = `It is ${this.saved.partName}. You are ${this.whereabouts()}.`;
         const words = preferences.knowsControls ? [whereAndWhen] : [...FIRST_WORDS, whereAndWhen];
         const cutShort = await this.aside(() => this.sayDynamicInfo(words.join(" ")), {ducked: true});
 
@@ -196,6 +196,13 @@ export class QuietWalkActivity extends SpatialWorldActivity<void> {
     private placeHere(): IDestination | null {
         const place = this.world.map.placeAt(this.world.player());
         return DESTINATIONS.find(({id}) => id === place?.id) ?? null;
+    }
+
+    private whereabouts(): string {
+        const {map} = this.world;
+        const place = map.placeAt(this.world.player()) ?? MAP;
+        const preposition = this.placeHere()?.preposition ?? "in";
+        return `${preposition} the ${place.name}`;
     }
 
     private remember(): void {

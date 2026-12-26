@@ -1,0 +1,42 @@
+name: the controls chosen in the settings are remembered, and every way of walking has its own help
+storage:
+  preferences: '{"knowsControls": true, "driver": "swipe"}'
+steps:
+  - await:
+      text: "It is Morning. You are on the Shore."
+  - gesture: DoubleDown
+  - await:
+      text: "Wait for the next bell"
+  - gesture: Down
+  - gesture: Down
+  - await:
+      text: "Settings"
+  - gesture: Right
+  - await:
+      text: "Controls: Swipe to turn"
+  - gesture: Right
+  - await:
+      text: "Swipe to turn"
+  - gesture: Down
+  - await:
+      text: "Touch map"
+  - gesture: Down
+  - await:
+      text: "Turn with your phone"
+  - gesture: Right
+  - await:
+      contains: "Turn with your phone. "
+  - await:
+      text: "Controls: Turn with your phone"
+  - gesture: Left
+  - await:
+      text: "Settings"
+  - gesture: Down
+  - await:
+      text: "Help"
+  - gesture: Down
+  - await:
+      text: "Leave"
+  - gesture: Right
+  - await: exit
+  - assert: ${test => JSON.parse(test.storage.preferences).driver === "compass"}

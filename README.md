@@ -17,6 +17,7 @@ Voxlets are written against the published SDK packages [`@voxmate/voxmate`](http
 | overheard | a murder mystery for headphones |
 | play | media playback hub |
 | podcasts | podcast player |
+| quietwalk | a walk for headphones, with nothing to win |
 | quiz | quiz game |
 | radio | internet radio |
 | sudoku | sudoku, by voice |
@@ -25,11 +26,11 @@ Voxlets are written against the published SDK packages [`@voxmate/voxmate`](http
 
 ## Sounds
 
-Every sound here is computed by a script in `scripts/`. None is a recording, and none comes from anybody else. `scripts/voxville.ts`, `scripts/fourcolors.ts` and `scripts/mathdoku.ts` describe the sounds, and this makes the files, which needs Node 24 and ffmpeg:
+Every sound here is computed by a script in `scripts/`. None is a recording, and none comes from anybody else. `scripts/voxville.ts`, `scripts/quietwalk.ts`, `scripts/fourcolors.ts` and `scripts/mathdoku.ts` describe the sounds, and this makes the files, which needs Node 24 and ffmpeg:
 
 ```sh
 node scripts/make-sounds.ts            # all of them
-node scripts/make-sounds.ts rain ping  # only those with one of these words in their name
+node scripts/make-sounds.ts rain ping  # only those with one of these words in their folder or name
 ```
 
 The sounds of *Overheard* have [their own scripts](overheard/README.md#recordings).

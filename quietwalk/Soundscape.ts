@@ -11,7 +11,8 @@ import {Weather} from "./Weather";
 const AIR = "air";
 const CAT = "cat";
 
-const LIVELY_MS = 250;
+const CHANGING_MS = 250;
+const WALKING_MS = 500;
 const CALM_MS = 1_000;
 const SWELL_MS = 4_000;
 const NIGHTFALL_MS = 20_000;
@@ -106,8 +107,8 @@ export class Soundscape {
         if (isSettled)
             this.changing = SWELL_MS;
 
-        const isLively = walker.isWalking || !isSettled || this.weather.isChanging;
-        this.after(isLively ? LIVELY_MS : CALM_MS, () => this.tick());
+        const isChanging = !isSettled || this.weather.isChanging;
+        this.after(isChanging ? CHANGING_MS : walker.isWalking ? WALKING_MS : CALM_MS, () => this.tick());
     }
 
     private levelOf(bed: Bed): number {

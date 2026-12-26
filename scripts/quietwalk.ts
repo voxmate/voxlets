@@ -115,7 +115,7 @@ function leaves(studio: Studio): void {
 
 function brook(studio: Studio): void {
     const roll = dice(841);
-    const rills = [[390, 11, 1], [620, 20, 0.85], [930, 26, 0.7], [1_420, 24, 0.5], [2_200, 18, 0.32], [3_300, 12, 0.2]];
+    const rills = [[410, 9, 0.75], [650, 18, 0.8], [980, 28, 0.8], [1_480, 34, 0.75], [2_250, 34, 0.65], [3_400, 30, 0.5], [5_000, 22, 0.32]];
     for (const [hertz, perSecond, volume] of rills) {
         const [flow, hurry] = [drift(studio, roll, 9, 1.4), drift(studio, roll, 0.9, 0.16)];
         for (let n = 0; n < perSecond * studio.seconds * 2; n++) {
@@ -137,8 +137,8 @@ function brook(studio: Studio): void {
         }
     }
     const [flow, ripple] = [drift(studio, roll, 9, 1.8), drift(studio, roll, 0.5, 0.12)];
-    studio.place(studio.shaped(studio.bandpass(studio.pinkNoise(842), t => 900 + 400 * flow(t), 0.5), t => 0.09 + 0.07 * flow(t) * ripple(t)));
-    studio.place(studio.shaped(studio.bandpass(studio.noise(843), 3_800, 0.5), t => 0.014 + 0.016 * ripple(t)));
+    studio.place(studio.shaped(studio.bandpass(studio.pinkNoise(842), t => 1_100 + 500 * flow(t), 0.45), t => 0.13 + 0.12 * flow(t) * ripple(t)));
+    studio.place(studio.shaped(studio.bandpass(studio.noise(843), 4_200, 0.45), t => 0.03 + 0.035 * ripple(t)));
 }
 
 function fountain(studio: Studio): void {
@@ -530,7 +530,7 @@ const STEP_SECONDS = 0.54;
 function walking(studio: Studio, seed: number, step: (roll: Roll, at: number, strength: number, n: number) => void): void {
     const roll = dice(seed);
     for (let n = 0; n < Math.round(studio.seconds / STEP_SECONDS); n++)
-        step(roll, n * STEP_SECONDS + 0.012 + 0.012 * roll(), (n % 2 ? 0.9 : 1) * between(roll, 0.8, 1), n);
+        step(roll, n * STEP_SECONDS + 0.01 + 0.03 * roll(), (n % 2 ? 0.88 : 1) * between(roll, 0.68, 1), n);
 }
 
 const grains = (studio: Studio, roll: Roll, seconds: number, perSecond: number, hertz: number, q: number, shape: Level, rarity = 2): Samples =>
@@ -573,9 +573,9 @@ const stepsOn: { [floor: string]: (studio: Studio) => void } = {
     leaves: studio => walking(studio, 1_501, (roll, at, strength) => {
         const [press, drag] = [swelling(0.015, 0.05, 0.13), swelling(0.07, 0.06, 0.16)];
         studio.place(thud(studio, between(roll, 66, 80), 0.055), {at, volume: 0.7 * strength});
-        studio.place(grains(studio, roll, 0.21, 1_500, between(roll, 1_900, 2_700), 0.7, press, 3), {at, volume: 2 * strength});
-        studio.place(grains(studio, roll, 0.21, 700, between(roll, 4_200, 5_600), 0.8, press, 3), {at, volume: 1.6 * strength});
-        studio.place(grains(studio, roll, 0.3, 1_100, between(roll, 2_600, 3_600), 0.7, drag, 3), {at: at + 0.13, volume: 1.7 * strength});
+        studio.place(grains(studio, roll, 0.21, 620, between(roll, 1_900, 2_700), 0.7, press, 4), {at, volume: 3.4 * strength});
+        studio.place(grains(studio, roll, 0.21, 300, between(roll, 4_200, 5_600), 0.8, press, 4), {at, volume: 2.8 * strength});
+        studio.place(grains(studio, roll, 0.3, 430, between(roll, 2_600, 3_600), 0.7, drag, 4), {at: at + 0.13, volume: 3 * strength});
         if (roll() < 0.3) studio.place(studio.ring(between(roll, 900, 1_500), [[1, 1, 0.012], [2.3, 0.6, 0.007]], {attack: 0.0004}), {at: at + between(roll, 0.02, 0.09), volume: 0.8 * strength});
     }),
     cobbles: studio => walking(studio, 1_601, (roll, at, strength, n) => {
@@ -588,8 +588,8 @@ const stepsOn: { [floor: string]: (studio: Studio) => void } = {
     straw: studio => walking(studio, 1_701, (roll, at, strength) => {
         const [press, drag] = [swelling(0.02, 0.04, 0.12), swelling(0.07, 0.04, 0.17)];
         studio.place(thud(studio, between(roll, 84, 98), 0.085), {at, volume: strength});
-        studio.place(grains(studio, roll, 0.19, 2_600, between(roll, 2_400, 3_200), 0.6, press, 3), {at, volume: 1.1 * strength});
-        studio.place(grains(studio, roll, 0.29, 2_200, between(roll, 3_400, 4_800), 0.6, drag, 3), {at: at + 0.12, volume: 0.9 * strength});
+        studio.place(grains(studio, roll, 0.19, 1_300, between(roll, 2_400, 3_200), 0.6, press, 4), {at, volume: 1.9 * strength});
+        studio.place(grains(studio, roll, 0.29, 1_000, between(roll, 3_400, 4_800), 0.6, drag, 4), {at: at + 0.12, volume: 1.6 * strength});
     }),
     rock: studio => walking(studio, 1_801, (roll, at, strength, n) => {
         const pitch = between(roll, 0.92, 1.08);
@@ -625,46 +625,46 @@ const takes = (name: string, recipes: IRecipe[]): { [file: string]: IRecipe } =>
     Object.fromEntries(recipes.map((recipe, i) => [`assets/${name}_${i + 1}.ogg`, recipe]));
 
 export const QUIET_WALK: { [file: string]: IRecipe } = {
-    "assets/shore/waves.ogg": loop(47, -15, waves),
-    "assets/shore/sea.ogg": loop(19, -22, sea),
-    "assets/shore/boat.ogg": loop(8, -20, boat),
-    ...takes("shore/gull", [once(3.2, -20, gull(1_041, 4)), once(2.4, -20, gull(1_042, 2)), once(3.8, -20, gull(1_043, 6)), once(2.1, -20, gull(1_044, 1))]),
-    "assets/air/wind.ogg": loop(31, -20, wind),
-    "assets/air/grass.ogg": loop(23, -21, grass),
-    "assets/air/crickets.ogg": loop(25, -20, crickets),
-    "assets/air/grasshoppers.ogg": loop(21, -22, grasshoppers),
-    "assets/air/bee.ogg": loop(10, -20, bee),
-    "assets/air/lark.ogg": loop(16, -20, lark),
-    "assets/stream/brook.ogg": loop(27, -20, brook),
-    "assets/wood/leaves.ogg": loop(29, -19, leaves),
-    ...takes("wood/robin", [921, 922, 923, 924].map((seed, i) => once(2.6 + 0.4 * (i % 3), -20, robin(seed)))),
-    ...takes("wood/blackbird", [931, 932, 933, 934, 935].map((seed, i) => once(3.1 + 0.3 * (i % 3), -19, blackbird(seed)))),
-    ...takes("wood/tit", [once(2.3, -21, tit(4_350, 3_250, 5)), once(2, -21, tit(4_050, 3_350, 4))]),
-    ...takes("wood/cuckoo", [once(8, -19, cuckoo)]),
-    ...takes("wood/pigeon", [once(5.8, -20, pigeon(455, 2)), once(3.2, -20, pigeon(430, 1))]),
-    ...takes("wood/woodpecker", [once(1.9, -19, woodpecker(1_051, 980, 14)), once(2.2, -19, woodpecker(1_061, 1_220, 19))]),
-    ...takes("wood/nightingale", [once(4, -19, nightingale(1_071, "sighs")), once(3, -19, nightingale(1_072, "bubbling")), once(3, -19, nightingale(1_073, "rattle")), once(4, -19, nightingale(1_074, "sighs")), once(3, -19, nightingale(1_075, "bubbling"))]),
-    ...takes("wood/owl", [once(6.4, -19, owl(790, true)), once(2.8, -20, owl(840, false))]),
-    "assets/village/fountain.ogg": loop(23, -18, fountain),
-    "assets/village/bell.ogg": once(14, -17, bell),
-    ...takes("village/sparrows", [1_081, 1_082, 1_083].map(seed => once(2.4, -21, sparrows(seed)))),
-    ...takes("village/chime", [[1_091, 3], [1_092, 5], [1_093, 2], [1_094, 6], [1_095, 4]].map(([seed, strikes]) => once(5.4, -20, chime(seed, strikes)))),
-    ...takes("village/pebble", [once(1.2, -17, pebble(1_096, false)), once(1.2, -17, pebble(1_097, false))]),
-    ...takes("barn/bucket", [1_141, 1_142, 1_143, 1_144].map(seed => once(0.9, -21, bucket(seed)))),
-    ...takes("barn/creak", [once(1.7, -23, creak(1_151)), once(2.3, -23, creak(1_152)), once(1.4, -23, creak(1_153))]),
-    "assets/barn/purr.ogg": loop(12, -18, purr),
-    "assets/rain/rain.ogg": loop(19, -19, rain),
-    "assets/rain/roof.ogg": loop(21, -18, roof),
-    ...takes("rain/thunder", [once(10, -18, thunder(1_161, 10)), once(8, -19, thunder(1_164, 8))]),
-    ...takes("cave/drip", [1_171, 1_172, 1_173, 1_174, 1_175].map(seed => once(2.2, -20, drip(seed)))),
-    ...takes("cave/pebble", [once(2.8, -17, pebble(1_181, true)), once(2.8, -17, pebble(1_182, true))]),
-    "assets/steps/sand.ogg": steps(-25, stepsOn.sand),
-    "assets/steps/grass.ogg": steps(-26, stepsOn.grass),
-    "assets/steps/water.ogg": steps(-23, stepsOn.water),
-    "assets/steps/planks.ogg": steps(-22, stepsOn.planks),
-    "assets/steps/leaves.ogg": steps(-24, stepsOn.leaves),
-    "assets/steps/cobbles.ogg": steps(-24, echoing(stepsOn.cobbles, 0.5, 0.16, 3_500)),
-    "assets/steps/straw.ogg": steps(-25, stepsOn.straw),
-    "assets/steps/rock.ogg": steps(-24, echoing(stepsOn.rock, 1.6, 0.35, 2_800)),
-    "assets/steps/bump.ogg": once(0.6, -22, bump)
+    "assets/loops/waves.ogg": loop(47, -15, waves),
+    "assets/loops/sea.ogg": loop(19, -22, sea),
+    "assets/loops/boat.ogg": loop(8, -20, boat),
+    ...takes("calls/gull", [once(3.2, -20, gull(1_041, 4)), once(2.4, -20, gull(1_042, 2)), once(3.8, -20, gull(1_043, 6)), once(2.1, -20, gull(1_044, 1))]),
+    "assets/loops/wind.ogg": loop(31, -20, wind),
+    "assets/loops/grass.ogg": loop(23, -21, grass),
+    "assets/loops/crickets.ogg": loop(25, -20, crickets),
+    "assets/loops/grasshoppers.ogg": loop(21, -22, grasshoppers),
+    "assets/loops/bee.ogg": loop(10, -20, bee),
+    "assets/loops/lark.ogg": loop(16, -20, lark),
+    "assets/loops/brook.ogg": loop(27, -20, brook),
+    "assets/loops/leaves.ogg": loop(29, -19, leaves),
+    ...takes("calls/robin", [921, 922, 923, 924].map((seed, i) => once(2.6 + 0.4 * (i % 3), -20, robin(seed)))),
+    ...takes("calls/blackbird", [931, 932, 933, 934, 935].map((seed, i) => once(3.1 + 0.3 * (i % 3), -19, blackbird(seed)))),
+    ...takes("calls/tit", [once(2.3, -21, tit(4_350, 3_250, 5)), once(2, -21, tit(4_050, 3_350, 4))]),
+    ...takes("calls/cuckoo", [once(8, -19, cuckoo)]),
+    ...takes("calls/pigeon", [once(5.8, -20, pigeon(455, 2)), once(3.2, -20, pigeon(430, 1))]),
+    ...takes("calls/woodpecker", [once(1.9, -19, woodpecker(1_051, 980, 14)), once(2.2, -19, woodpecker(1_061, 1_220, 19))]),
+    ...takes("calls/nightingale", [once(4, -19, nightingale(1_071, "sighs")), once(3, -19, nightingale(1_072, "bubbling")), once(3, -19, nightingale(1_073, "rattle")), once(4, -19, nightingale(1_074, "sighs")), once(3, -19, nightingale(1_075, "bubbling"))]),
+    ...takes("calls/owl", [once(6.4, -19, owl(790, true)), once(2.8, -20, owl(840, false))]),
+    "assets/loops/fountain.ogg": loop(23, -18, fountain),
+    "assets/calls/bell.ogg": once(14, -17, bell),
+    ...takes("calls/sparrows", [1_081, 1_082, 1_083].map(seed => once(2.4, -21, sparrows(seed)))),
+    ...takes("calls/chime", [[1_091, 3], [1_092, 5], [1_093, 2], [1_094, 6], [1_095, 4]].map(([seed, strikes]) => once(5.4, -20, chime(seed, strikes)))),
+    ...takes("calls/pebble", [once(1.2, -17, pebble(1_096, false)), once(1.2, -17, pebble(1_097, false))]),
+    ...takes("calls/bucket", [1_141, 1_142, 1_143, 1_144].map(seed => once(0.9, -21, bucket(seed)))),
+    ...takes("calls/creak", [once(1.7, -23, creak(1_151)), once(2.3, -23, creak(1_152)), once(1.4, -23, creak(1_153))]),
+    "assets/loops/purr.ogg": loop(12, -18, purr),
+    "assets/loops/rain.ogg": loop(19, -19, rain),
+    "assets/loops/roof.ogg": loop(21, -18, roof),
+    ...takes("calls/thunder", [once(10, -18, thunder(1_161, 10)), once(8, -19, thunder(1_164, 8))]),
+    ...takes("calls/drip", [1_171, 1_172, 1_173, 1_174, 1_175].map(seed => once(2.2, -20, drip(seed)))),
+    ...takes("calls/cave_pebble", [once(2.8, -17, pebble(1_181, true)), once(2.8, -17, pebble(1_182, true))]),
+    "assets/loops/steps_sand.ogg": steps(-30, stepsOn.sand),
+    "assets/loops/steps_grass.ogg": steps(-31, stepsOn.grass),
+    "assets/loops/steps_water.ogg": steps(-28, stepsOn.water),
+    "assets/loops/steps_planks.ogg": steps(-27, stepsOn.planks),
+    "assets/loops/steps_leaves.ogg": steps(-29, stepsOn.leaves),
+    "assets/loops/steps_cobbles.ogg": steps(-29, echoing(stepsOn.cobbles, 0.5, 0.16, 3_500)),
+    "assets/loops/steps_straw.ogg": steps(-30, stepsOn.straw),
+    "assets/loops/steps_rock.ogg": steps(-29, echoing(stepsOn.rock, 1.6, 0.35, 2_800)),
+    "assets/calls/bump.ogg": once(0.6, -22, bump)
 };

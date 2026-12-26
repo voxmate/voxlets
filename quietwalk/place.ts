@@ -49,7 +49,7 @@ export const MAP: IWorldMapSpec = {
         {id: "basin", name: "Fountain Basin", corners: [[-24, 200], [-20, 200], [-20, 204], [-24, 204]], floor: "water"}
     ],
     landmarks: [
-        {id: "tower", name: "Bell Tower", x: 2, y: 208, sound: "village/bell.ogg", volume: 0.8, refDistance: 40, maxDistance: 400}
+        {id: "tower", name: "Bell Tower", x: 2, y: 208, sound: "calls/bell.ogg", volume: 1, refDistance: 40, maxDistance: 400}
     ],
     marks: []
 };
@@ -83,16 +83,16 @@ export const DAY: IDaySpec = {
 
 export const SOUNDS: ISoundSpec = {
     footsteps: {
-        sand: "steps/sand.ogg",
-        grass: "steps/grass.ogg",
-        water: "steps/water.ogg",
-        planks: "steps/planks.ogg",
-        leaves: "steps/leaves.ogg",
-        cobbles: "steps/cobbles.ogg",
-        straw: "steps/straw.ogg",
-        rock: "steps/rock.ogg"
+        sand: "loops/steps_sand.ogg",
+        grass: "loops/steps_grass.ogg",
+        water: "loops/steps_water.ogg",
+        planks: "loops/steps_planks.ogg",
+        leaves: "loops/steps_leaves.ogg",
+        cobbles: "loops/steps_cobbles.ogg",
+        straw: "loops/steps_straw.ogg",
+        rock: "loops/steps_rock.ogg"
     },
-    bump: "steps/bump.ogg",
-    bell: "village/bell.ogg",
+    bump: "calls/bump.ogg",
+    bell: "calls/bell.ogg",
     bellLandmark: "tower"
 };

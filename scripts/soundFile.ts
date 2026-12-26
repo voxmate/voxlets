@@ -30,7 +30,7 @@ const ENCODERS: { [ending: string]: string[] } = {
 export function record({seconds, loudness, make, rate = RATE, isLoop = false, isMono = false}: IRecipe): IRecording {
     const studio = new Studio(rate, seconds, isLoop);
     make(studio);
-    const heard = [studio.left, studio.right];
+    const heard = [studio.left, isMono ? studio.left : studio.right];
     const gain = decibels(loudness - loudestMoment(heard, rate));
     const channels = (isMono ? [studio.left] : heard).map(channel => channel.map(x => softened(x * gain)));
     return {rate, channels};
