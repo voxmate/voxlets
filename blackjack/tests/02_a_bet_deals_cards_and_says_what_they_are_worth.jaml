@@ -1,0 +1,13 @@
+name: a bet deals cards, and says what both hands are worth
+steps:
+  - await:
+      contains: "Swipe down to place 10 dollar bet"
+  - gesture: down
+  - await:
+      contains: " of "
+  - await:
+      contains: "I have "
+  - await:
+      contains: " of "
+  - await:
+      contains: "I have "

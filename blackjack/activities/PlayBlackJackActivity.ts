@@ -1,95 +1,11 @@
 import {Activity} from "@voxmate/orc/orc";
 import {Actor, Gesture} from "@voxmate/voxmate";
 
-import * as blackjack from "engine-blackjack";
-
-const actions = blackjack.actions as any;
-const Game = blackjack.Game;
-
-interface ICard {
-    text: "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "10" | "J" | "Q" | "K" | "A";
-    value: 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 1;
-    suite: "spades" | "diamonds" | "hearts" | "clubs";
-    color: "R" | "B";
-}
-
-interface HandValue {
-    hi: number,
-    lo: number
-}
-
-interface AvailableActions {
-    double: boolean,
-    split: boolean,
-    insurance: boolean,
-    hit: boolean,
-    stand: boolean,
-    surrender: boolean
-}
-
-interface Hand {
-
-    cards: ICard[],
-    playerValue: HandValue,
-    playerHasBlackjack: boolean,
-    playerHasBusted: boolean,
-    playerHasSurrendered: boolean,
-    close: boolean,
-    availableActions: AvailableActions
-
-}
-
-interface HandInfo {
-    left: any | Hand,
-    right: Hand
-}
-
-interface Rule {
-    decks: number,
-    standOnSoft17: boolean,
-    double: string,
-    doubleAfterSplit: boolean,
-    split: boolean,
-    surrender: boolean,
-    insurance: boolean,
-    showdownAfterAceSplit: boolean
-}
-
-interface SideBets {
-    luckyLucky: boolean,
-    perfectPairs: boolean,
-    royalMatch: boolean,
-    luckyLadies: boolean,
-    inBet: boolean,
-    MatchTheDealer: boolean
-}
-
-interface IGameState {
-
-    hits: number,
-    initialBet: number,
-    finalBet: number,
-    finalWin: number,
-    wonOnRight: number,
-    wonOnLeft: Number,
-    stage: string,
-    deck: ICard[],
-    handInfo: HandInfo,
-    history: Array<any>,
-    availableBets: SideBets,
-    sideBetsInfo: any,
-    rules: Rule,
-    dealerCards: ICard[],
-    dealerValue: HandValue;
-
-    dealerHoleCard?: ICard,
-    dealerHasBlackjack: boolean,
-    dealerHasBusted: boolean
-}
+import {type Card, isBlackjack, isBusted, Round, totalOf} from "../round";
 
 export class PlayBlackJackActivity extends Activity {
 
-    private game;
+    private round!: Round;
     private cash: number = 100;
     private bet: number = 10;
     private rulesAnnounceCount = 0;
@@ -100,57 +16,10 @@ export class PlayBlackJackActivity extends Activity {
     }
 
     startGame() {
-        console.log("**** RESTART ****");
-        this.game = new Game(null, {
-            decks: 1,
-            standOnSoft17: true,
-            double: 'none',
-            split: false,
-            doubleAfterSplit: true,
-            surrender: false,
-            insurance: false,
-            showdownAfterAceSplit: false
-        });
-
-        this.game.dispatch(actions.deal());
+        this.round = new Round();
         this.cash -= this.bet;
 
         this.save();
-    }
-
-    printCards(cards: ICard[]) {
-        if (cards) {
-            const short = [];
-            for (let card of cards) {
-                short.push(card.text + card.suite[0].toUpperCase());
-            }
-            return short.join(" ");
-        }
-        return "-";
-    }
-
-    printValue(hand: Hand) {
-        if (hand && hand.playerValue) {
-            return hand.playerValue.hi + "/" + hand.playerValue.lo;
-        }
-        return "-";
-    }
-
-    printState() {
-
-        const state = this.game.getState() as IGameState;
-
-        console.log("DEALER", this.printCards(state.dealerCards), JSON.stringify(state["dealerValue"]));
-        if (state.handInfo) {
-            console.log("ME", this.printCards(state.handInfo.right.cards), this.printValue(state.handInfo.right));
-            console.log("ACTIONS", JSON.stringify(state.handInfo.right.availableActions));
-        }
-        console.log("STATE", state.stage);
-        if (state.stage === "done") {
-            console.log("WIN", state.wonOnRight);
-        }
-
-        console.log("\n");
     }
 
     async help() {
@@ -160,79 +29,32 @@ export class PlayBlackJackActivity extends Activity {
         ];
     }
 
-    private buildTotal(lo: number, hi: number): string {
-
-        let s = "I have ";
-        if (hi > 21)
-            s += lo.toString();
-        else s += hi.toString();
-
-        return s;
-    }
-
-    private buildCardString(cards: ICard[], skip: number = 0): string[] {
-
-        const nameMap = {"J": "Jack", "Q": "Queen", "K": "King", "A": "Ace"};
-
-        const items: string[] = [];
-        for (let i = 0; i < cards.length; ++i) {
-            if (i < skip) continue;
-
-            const card = cards[i];
-            if (nameMap.hasOwnProperty(card.text)) {
-                items.push(nameMap[card.text] + " of " + card.suite);
-            } else {
-                items.push(card.text + " of " + card.suite);
-            }
-        }
-
-        return items;
-    }
-
-    get state() {
-        return this.game.getState() as IGameState;
+    private buildCardString(cards: Card[], skip: number): string[] {
+        return cards.slice(skip).map(({name, suit}) => `${name} of ${suit}`);
     }
 
     async describeState(skipMe: number, skipDealer: number, userFirst: boolean) {
-        const state = this.state;
-        const handInfo = state.handInfo.right;
-        const dealerCards = state.dealerCards;
-        const dealerValue = state.dealerValue;
+        const {player, dealer} = this.round;
 
-        const myCards = this.buildCardString(handInfo.cards, skipMe);
-        const myValue = this.buildTotal(handInfo.playerValue.lo, handInfo.playerValue.hi);
-        const dealersCards = this.buildCardString(dealerCards, skipDealer);
-        const dealersValue = this.buildTotal(dealerValue.lo, dealerValue.hi);
+        const mine = [...this.buildCardString(player, skipMe), `I have ${totalOf(player)}`];
+        const dealers = [...this.buildCardString(dealer, skipDealer), `I have ${totalOf(dealer)}`];
+        const hasNewDealerCards = dealer.length > skipDealer;
 
-        if (userFirst) {
-            if (myCards.length - skipMe)
-                await this.saySkippingMultiple(Actor.Informational, ...myCards, myValue);
-
-            if (dealerCards.length - skipDealer)
-                await this.saySkippingMultiple(Actor.Content, ...dealersCards, dealersValue);
-        } else {
-            if (dealerCards.length - skipDealer)
-                await this.saySkippingMultiple(Actor.Content, ...dealersCards, dealersValue);
-
-            if (myCards.length - skipMe)
-                await this.saySkippingMultiple(Actor.Informational, ...myCards, myValue);
-        }
-    }
-
-    hit() {
-        this.game.dispatch(actions.hit({position: "right"}));
-    }
-
-    stand() {
-        this.game.dispatch(actions.stand({position: "right"}));
-    }
-
-    done() {
-        return (this.game.getState() as IGameState).stage == "done";
+        if (userFirst) await this.saySkippingMultiple(Actor.Informational, ...mine);
+        if (hasNewDealerCards) await this.saySkippingMultiple(Actor.Content, ...dealers);
+        if (!userFirst) await this.saySkippingMultiple(Actor.Informational, ...mine);
     }
 
     save() {
         localStorage.setItem("CASH", this.cash.toString());
+    }
+
+    private async payOut() {
+        const {isOver, winner} = this.round;
+        if (!isOver || winner === "dealer") return await this.saySkippingContent("I won this time.");
+        this.cash += winner === "player" ? 2 * this.bet : this.bet;
+        this.save();
+        await this.saySkippingContent(winner === "player" ? "You won!" : "Nobody won. You get your bet back.");
     }
 
     private async announceCash() {
@@ -261,30 +83,13 @@ export class PlayBlackJackActivity extends Activity {
                 if (stage === 0)
                     stage = 1;
 
-                dealerCount = this.state.dealerCards.length;
-                myCount = this.state.handInfo.right.cards.length;
+                dealerCount = this.round.dealer.length;
+                myCount = this.round.player.length;
 
-
-                if (this.state.dealerHasBlackjack) {
-                    await this.saySkippingContent("I got blackjack!");
-                    break;
-                }
-
-                if (this.state.handInfo.right.playerHasBlackjack) {
-                    await this.saySkippingContent("You got blackjack");
-                    break;
-                }
-
-                if (this.state.handInfo.right.playerHasBusted) {
-                    await this.sayInfo("I am busted", {forwardInterrupt: true});
-                }
-
-                if (this.state.wonOnRight) {
-                    await this.saySkippingContent("You won!");
-                    break;
-                }
-
-                if (this.done()) {
+                if (this.round.isOver) {
+                    if (isBlackjack(this.round.dealer)) await this.saySkippingContent("I got blackjack!");
+                    else if (isBlackjack(this.round.player)) await this.saySkippingContent("You got blackjack");
+                    else if (isBusted(this.round.player)) await this.sayInfo("I am busted", {forwardInterrupt: true});
                     break;
                 }
 
@@ -297,23 +102,17 @@ export class PlayBlackJackActivity extends Activity {
                 if (ui.kind == "gesture") {
 
                     if (ui.gesture === Gesture.DoubleTap) {
-                        this.hit();
+                        this.round.hit();
                     }
 
                     if (ui.gesture === Gesture.Up) {
                         stage = 2;
-                        this.stand();
+                        this.round.stand();
                     }
                 }
             } while (this.isActive);
 
-            if (this.state.wonOnRight) {
-                this.cash += 2 * this.bet;
-                this.save();
-            } else {
-                await this.saySkippingContent("I won this time.");
-            }
-
+            await this.payOut();
             await this.announceCash();
         }
 

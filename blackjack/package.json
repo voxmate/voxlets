@@ -5,8 +5,5 @@
 	"main": "main.js",
 	"author": "VOXMATE",
 	"license": "UNLICENSED",
-	"private": true,
-	"dependencies": {
-		"engine-blackjack": "0.9.2"
-	}
+	"private": true
 }
