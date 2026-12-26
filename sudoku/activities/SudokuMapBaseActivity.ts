@@ -79,7 +79,6 @@ export abstract class SudokuMapBaseActivity extends SudokuUIBaseActivity<any> {
 
                     } else if (ui.gesture === Gesture.DoubleTap) {
                         await this.descendInternal();
-                        this.board.show();
                     }
 
                     if (ng.isOutsideBounds)
