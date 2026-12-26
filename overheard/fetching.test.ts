@@ -1,7 +1,7 @@
 import {beforeEach, expect, test, vi} from "vitest";
-import {Fetcher} from "./fetching";
+import {Fetcher, refusalOf} from "./fetching";
 
-type Download = Promise<void> & { arrive(): void, cancel: ReturnType<typeof vi.fn> };
+type Download = Promise<void> & { arrive(): void, refuse(reason: string): void, cancel: ReturnType<typeof vi.fn> };
 
 const {ensure} = vi.hoisted(() => ({ensure: vi.fn()}));
 vi.mock("@voxmate/voxmate", () => ({default: {assets: {ensure}}}));
@@ -14,7 +14,7 @@ beforeEach(() => {
         let arrive!: () => void;
         let refuse!: (reason: string) => void;
         const arrival = new Promise<void>((resolve, reject) => [arrive, refuse] = [resolve, reject]);
-        return downloads[name] = Object.assign(arrival, {arrive, cancel: vi.fn(() => refuse("cancelled"))});
+        return downloads[name] = Object.assign(arrival, {arrive, refuse, cancel: vi.fn(() => refuse("cancelled"))});
     });
 });
 
@@ -40,4 +40,24 @@ test("after stopping nothing is under way any more, and what has arrived is left
     expect(downloads.one.cancel).not.toHaveBeenCalled();
     expect(downloads.two.cancel).toHaveBeenCalledTimes(1);
     expect(downloads.three.cancel).toHaveBeenCalledTimes(1);
+});
+
+test("a lost connection is noticed although the files that are needed first are stuck on their way", async () => {
+    const fetcher = new Fetcher();
+    const introduction = fetcher.fetch(["one", "two"], {loadingSound: true});
+    const village = fetcher.fetch(["bell"], {loadingSound: false});
+
+    downloads.bell.refuse("offline");
+
+    await expect(Promise.race([introduction, refusalOf(village)])).rejects.toBe("offline");
+});
+
+test("the files that are needed first do not wait for the others", async () => {
+    const fetcher = new Fetcher();
+    const introduction = fetcher.fetch(["one"], {loadingSound: true});
+    const village = fetcher.fetch(["bell"], {loadingSound: false});
+
+    downloads.one.arrive();
+
+    await expect(Promise.race([introduction, refusalOf(village)])).resolves.toBeUndefined();
 });

@@ -13,7 +13,7 @@ import {HapticSignal} from "@voxmate/voxmate";
 import {ControllablePromise} from "@voxmate/voxmate/utility/common";
 import {AccusationActivity} from "./AccusationActivity";
 import {withVoices} from "./conversation";
-import {Fetcher, prefetch} from "./fetching";
+import {Fetcher, prefetch, refusalOf} from "./fetching";
 import {journalPages} from "./journal";
 import {IInterlude, LinesActivity} from "./LinesActivity";
 import {Loop} from "./Loop";
@@ -57,7 +57,6 @@ export class VillageActivity extends SpatialWorldActivity<VillageOutcome> {
     private readonly told = new ControllablePromise<void>();
     private readonly peopled = new ControllablePromise<void>();
     private readonly fetcher = new Fetcher();
-    private hasLostConnection = false;
     private underWay = false;
 
     constructor(private readonly saved: SavedGame, private readonly bellHasRung: boolean) {
@@ -85,10 +84,7 @@ export class VillageActivity extends SpatialWorldActivity<VillageOutcome> {
     private async startWorld(): Promise<void> {
         const {game: {phase, day}} = this.saved;
         prefetch(prefetchOrder(phase));
-        await this.race(this.fetchWhileTelling().catch(() => {
-            this.hasLostConnection = true;
-            return this.told;
-        }), this.told);
+        await this.race(this.fetchWhileTelling().catch(() => this.told), this.told);
 
         const started = this.world.start(phase, day, {bell: !this.bellHasRung});
         this.peopled.resolve();
@@ -133,8 +129,10 @@ export class VillageActivity extends SpatialWorldActivity<VillageOutcome> {
     }
 
     private async fetchIntroduction(): Promise<boolean> {
-        const files = this.hasLostConnection ? [...this.introductionFiles, ...this.villageFiles] : this.introductionFiles;
-        const isHere = await untilLoaded(this, () => this.fetcher.fetch(files, {loadingSound: true})) !== null;
+        const isHere = await untilLoaded(this, () => Promise.race([
+            this.fetcher.fetch(this.introductionFiles, {loadingSound: true}),
+            refusalOf(this.fetcher.fetch(this.villageFiles, {loadingSound: false}))
+        ])) !== null;
         if (!isHere)
             this.fetcher.stop();
         return isHere;
