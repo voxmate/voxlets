@@ -4,7 +4,7 @@ import {IExperience} from "./experience";
 import levels from "./levels.json";
 import {Call, IRehearsal, rehearse} from "./rehearse";
 import {EXPERIENCES} from "./scenes";
-import {allSpots, SPOTS} from "./where";
+import {allSpots, Side, SPOTS} from "./where";
 
 const CLIP_BYTES = 64 << 20;
 const MOST_SOURCES = 256;
@@ -78,9 +78,8 @@ test("a turn is a movement and ends where it should", () => {
 });
 
 test("every spot in front has a twin behind that is as far to the side", () => {
-    const sideways = (heading: number) => Math.sin(heading * Math.PI / 180);
-    const front = SPOTS.filter(({side}) => side === "front").map(({heading}) => sideways(heading)).sort();
-    const behind = SPOTS.filter(({side}) => side === "behind").map(({heading}) => sideways(heading)).sort();
+    const sideways = (wanted: Side) => SPOTS.filter(({side}) => side === wanted).map(({heading}) => Math.sin(heading * Math.PI / 180)).sort((a, b) => a - b);
+    const [front, behind] = [sideways("front"), sideways("behind")];
     expect(front).toHaveLength(behind.length);
     front.forEach((side, i) => expect(side).toBeCloseTo(behind[i]));
 });
