@@ -4,7 +4,7 @@ import {wrapHeading} from "@voxmate/orc/spatial/bearings";
 export type Renderer = "full" | "simple";
 export type IStageWorld = Pick<IVoxmateStatic["world"],
     | "addWall" | "setWallEnabled" | "setRoomZone" | "createObject" | "setObject" | "moveObject" | "attachListener"
-    | "createSource" | "playSource" | "pauseSource" | "setSourceVolume" | "setSceneDucking" | "getObjects">;
+    | "createSource" | "playSource" | "pauseSource" | "setSourceVolume">;
 
 export type Point = [x: number, y: number];
 
@@ -112,10 +112,6 @@ export class Stage {
         const steps = Math.ceil(seconds * 5);
         for (let step = 1; step <= steps; step++)
             this.after(step * seconds / steps, () => this.volume(source, from + (to - from) * step / steps));
-    }
-
-    level(gain: number): void {
-        this.tools.world.setSceneDucking(gain);
     }
 
     after(seconds: number, action: () => void): void {

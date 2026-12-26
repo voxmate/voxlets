@@ -3,6 +3,7 @@ import {circle, Point, Stage} from "../Stage";
 
 const HERE = {x: 0, y: 0};
 const GUIDE = "guide";
+const WHILE_WALKING = "voices/guide_walking";
 
 type Leg = { line: string, then: Point[], speed: number };
 
@@ -22,12 +23,11 @@ export const close: IExperience = {
     id: "close",
     name: "Somebody close to your ear",
     about: "A voice walks around you and says where it is. Listen for whether you can tell behind you from in front of you.",
-    seconds: 74,
-    level: 1,
+    seconds: 72,
     play(stage) {
         stage.you(0, 0);
         stage.put(GUIDE, 0, 1.5);
-        const steps = stage.loop("loops/steps_cobbles", {on: GUIDE, volume: 0.25});
+        const steps = stage.loop("loops/steps_cobbles", {on: GUIDE, near: 1.5, volume: 0.7});
         stage.pause(steps);
         speakAndWalk(stage, steps, 1);
     }
@@ -38,7 +38,7 @@ function speakAndWalk(stage: Stage, steps: string, startsAt: number): void {
     let from: Point = [0, 1.5];
     for (const {line, then, speed} of WAY) {
         const sound = `voices/${line}`;
-        stage.after(time, () => stage.once(sound, {on: GUIDE}));
+        stage.after(time, () => stage.once(sound, {on: GUIDE, near: 1.4}));
         time += stage.secondsOf(sound) + 0.3;
         if (then.length === 0)
             continue;
@@ -46,10 +46,10 @@ function speakAndWalk(stage: Stage, steps: string, startsAt: number): void {
         stage.after(time, () => {
             stage.resume(steps);
             stage.walk(GUIDE, speed, ...then);
+            stage.once(WHILE_WALKING, {on: GUIDE, near: 1.4});
         });
-        time += meters / speed;
-        stage.after(time, () => stage.pause(steps));
-        time += 0.4;
+        stage.after(time + meters / speed, () => stage.pause(steps));
+        time += Math.max(meters / speed, stage.secondsOf(WHILE_WALKING)) + 0.4;
         from = then[then.length - 1];
     }
 }

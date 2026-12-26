@@ -18,7 +18,6 @@ export const allSpots: IExperience = {
     name: "Front or behind?",
     about: "",
     seconds: SPOTS.length * SECONDS_BETWEEN_SPOTS,
-    level: 1,
     play(stage) {
         stage.you(0, 0);
         SPOTS.forEach(({heading}, i) => stage.after(i * SECONDS_BETWEEN_SPOTS + 0.1, () => stage.once(SOUND, {at: spotAt(heading)})));

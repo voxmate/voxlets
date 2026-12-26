@@ -1,0 +1,43 @@
+name: a double tap switches the renderer, a swipe goes to the next one without asking, and leaving early still asks
+steps:
+  - await:
+      text: "Sound"
+  - gesture: Right
+  - await:
+      text: "Down a path"
+  - gesture: Right
+  - await:
+      contains: "You walk by yourself."
+  - advance: 20000
+  - gesture: DoubleTap
+  - await:
+      text: "Simple"
+  - gesture: DoubleTap
+  - await:
+      text: "3D"
+  - gesture: Down
+  - await:
+      contains: "You sit still"
+  - advance: 20000
+  - gesture: Up
+  - await:
+      contains: "You walk by yourself."
+  - advance: 12000
+  - gesture: Left
+  - await:
+      text: "How was it?"
+  - await:
+      text: "Good"
+  - gesture: Down
+  - await:
+      text: "Not good"
+  - gesture: Down
+  - await:
+      text: "Say why"
+  - gesture: Down
+  - await:
+      text: "Try it again"
+  - gesture: Left
+  - await:
+      text: "Down a path"
+  - assert: ${test => !test.storage.remarks}

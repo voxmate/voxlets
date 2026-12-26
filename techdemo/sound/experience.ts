@@ -5,7 +5,6 @@ export interface IExperience {
     name: string;
     about: string;
     seconds: number;
-    level: number;
     isTurnable?: boolean;
     rehearsedTurns?: [second: number, degrees: number][];
     facts?: string[];

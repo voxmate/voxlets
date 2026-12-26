@@ -10,7 +10,7 @@ export interface IRehearsal {
 
 const UNKNOWN_LENGTH_MS = 3_000;
 
-export function rehearse({play, level, rehearsedTurns = []}: IExperience, lengthOf: (sound: string) => number = () => UNKNOWN_LENGTH_MS): IRehearsal {
+export function rehearse({play, rehearsedTurns = []}: IExperience, lengthOf: (sound: string) => number = () => UNKNOWN_LENGTH_MS): IRehearsal {
     const sounds: string[] = [];
     const calls: Call[] = [];
     const waiting: { ms: number, action: () => void }[] = [];
@@ -36,7 +36,6 @@ export function rehearse({play, level, rehearsedTurns = []}: IExperience, length
     };
 
     const stage = new Stage(tools);
-    stage.level(level);
     play(stage);
     for (const [second, degrees] of rehearsedTurns)
         stage.after(second, () => stage.turn(degrees));

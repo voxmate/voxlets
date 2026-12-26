@@ -3,7 +3,7 @@
 		"strict": true,
 		"module": "esnext",
 		"target": "es2015",
-		"lib": ["es2017", "es2018.asynciterable", "es2019.string"],
+		"lib": ["es2019"],
 		"types": [],
 		"moduleResolution": "bundler",
 		"resolveJsonModule": true,

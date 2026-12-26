@@ -9,9 +9,10 @@ interface IStop {
     room?: Pick<IRoom, "walls" | "ceiling"> & { size: Point };
 }
 
-const SECONDS_EACH = 14.5;
+export const SECONDS_EACH = 14.5;
+export const CLAP_AT = 5.2;
 
-const STOPS: IStop[] = [
+export const STOPS: IStop[] = [
     {name: "cupboard", line: "room_cupboard", at: [0, 0], speaker: 0.45, room: {size: [1.4, 1.4], walls: "curtain", ceiling: 2.1}},
     {name: "living-room", line: "room_living_room", at: [200, 0], speaker: 1.6, room: {size: [5, 4], walls: "wood", ceiling: 2.5}},
     {name: "hall", line: "room_hall", at: [400, 0], speaker: 3, room: {size: [18, 12], walls: "wood", ceiling: 6}},
@@ -24,7 +25,6 @@ export const rooms: IExperience = {
     name: "Rooms",
     about: "You hear the same clap and the same sentence in a cupboard, a living room, a big hall, a cathedral, and outside. Listen for how big each place is.",
     seconds: STOPS.length * SECONDS_EACH,
-    level: 1,
     play(stage) {
         stage.you(...STOPS[0].at);
         STOPS.forEach(({name, line, at: [x, y], speaker, room}, i) => {
@@ -38,7 +38,7 @@ export const rooms: IExperience = {
                 stage.after(starts, () => stage.jump(YOU, x, y));
             stage.after(starts + 0.8, () => stage.once(`voices/${line}`, here));
             stage.after(starts + 3.2, () => stage.once("calls/clap", here));
-            stage.after(starts + 5.2, () => stage.once("calls/clap", here));
+            stage.after(starts + CLAP_AT, () => stage.once("calls/clap", here));
             stage.after(starts + 7.4, () => stage.once("voices/room_sentence", here));
         });
     }

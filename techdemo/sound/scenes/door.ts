@@ -8,11 +8,10 @@ export const door: IExperience = {
     name: "Through the door",
     about: "There is a party behind a wall. Listen for how it opens up when you go in, and what is left of it when the door is shut again.",
     seconds: 66,
-    level: 1,
     play(stage) {
         stage.you(0, -4);
         stage.room("house", {from: [-4, 0], to: [4, 9], walls: "brick", ceiling: 2.7, door: {wall: "south", from: -0.6, to: 0.6, material: "wood"}});
-        stage.loop("loops/wind", {at: [-6, -8], near: 7, volume: 0.2});
+        stage.loop("loops/wind", {at: [-6, -8], near: 7, volume: 0.35});
         stage.loop("loops/party_music", {at: [2.6, 7.6], near: 2.4, volume: 0.9});
         PEOPLE.forEach((at, i) => stage.loop("voices/crowd", {at, near: 1.4, volume: 0.6, startsAt: 6.4 * i}));
         stage.loop("voices/talk_2", {at: [-1.7, 4.6], near: 1.2, volume: 0.8});
@@ -31,11 +30,11 @@ export const door: IExperience = {
             stage.after(until, () => stage.pause(steps));
         };
         const opens = (second: number) => {
-            stage.after(second, () => stage.once("calls/door_opens", {at: [0.5, 0]}));
+            stage.after(second, () => stage.once("calls/door_opens", {at: [0.5, 0], volume: 0.8}));
             stage.after(second + 0.35, () => stage.door("house", true));
         };
         const shuts = (second: number) => {
-            stage.after(second, () => stage.once("calls/door_shuts", {at: [0, 0], near: 1.4}));
+            stage.after(second, () => stage.once("calls/door_shuts", {at: [0, 0], volume: 0.7}));
             stage.after(second + 0.05, () => stage.door("house", false));
         };
 

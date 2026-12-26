@@ -13,7 +13,6 @@ export const tooMuch: IExperience = {
     name: "Too much",
     about: "A clock shop. One clock after another begins to tick, until there are 48. The engine plays the 32 loudest. Listen for whether anything stutters or suddenly goes missing.",
     seconds: 84,
-    level: 1,
     facts: [`${CLOCKS} clocks ticked, and 12 more struck at the end.`, "The engine played the 32 loudest."],
     play(stage) {
         stage.you(0, 0);

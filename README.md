@@ -21,12 +21,13 @@ Voxlets are written against the published SDK packages [`@voxmate/voxmate`](http
 | quiz | quiz game |
 | radio | internet radio |
 | sudoku | sudoku, by voice |
+| techdemo | a workbench for trying out sound and touch |
 | voxville | word town |
 | youtube | YouTube audio player |
 
 ## Sounds
 
-Every sound here is computed by a script in `scripts/`. None is a recording, and none comes from anybody else. `scripts/voxville.ts`, `scripts/quietwalk.ts`, `scripts/fourcolors.ts` and `scripts/mathdoku.ts` describe the sounds, and this makes the files, which needs Node 24 and ffmpeg:
+Every sound here is computed by a script in `scripts/`. None is a recording, and none comes from anybody else, except for the [voices of the Tech Demo](techdemo/README.md#voices). `scripts/voxville.ts`, `scripts/quietwalk.ts`, `scripts/techdemo.ts`, `scripts/fourcolors.ts` and `scripts/mathdoku.ts` describe the sounds, and this makes the files, which needs Node 24 and ffmpeg:
 
 ```sh
 node scripts/make-sounds.ts            # all of them

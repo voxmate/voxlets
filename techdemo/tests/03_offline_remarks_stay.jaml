@@ -1,0 +1,52 @@
+name: without a connection a remark stays on the phone with everything that belongs to it
+steps:
+  - await:
+      text: "Sound"
+  - gesture: Right
+  - await:
+      text: "Down a path"
+  - gesture: Up
+  - await:
+      text: "Front or behind?"
+  - gesture: Up
+  - await:
+      text: "Too much"
+  - gesture: Up
+  - await:
+      text: "At the café"
+  - gesture: Right
+  - await:
+      contains: "Six conversations at once."
+  - advance: 15000
+  - gesture: Right
+  - advance: 1000
+  - gesture: Left
+  - advance: 1000
+  - gesture: DoubleTap
+  - await:
+      text: "Simple"
+  - gesture: DoubleLeft
+  - await:
+      text: "How was it?"
+  - await:
+      text: "Good"
+  - gesture: Down
+  - await:
+      text: "Not good"
+  - gesture: Right
+  - await:
+      text: "Too much"
+  - assert: ${test => JSON.parse(test.storage.remarks).length === 1}
+  - assert: ${test => JSON.parse(test.storage.remarks)[0].demo === "sound/cafe"}
+  - assert: ${test => JSON.parse(test.storage.remarks)[0].verdict === "not good"}
+  - assert: ${test => JSON.parse(test.storage.remarks)[0].wasLeftEarly === true}
+  - assert: ${test => JSON.parse(test.storage.remarks)[0].round.startsWith("Round ")}
+  - gesture: Left
+  - await:
+      text: "Sound"
+  - gesture: Down
+  - await:
+      text: "Touch"
+  - gesture: Down
+  - await:
+      text: "Send again. Remarks that are still on this phone: 1"

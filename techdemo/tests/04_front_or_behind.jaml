@@ -1,0 +1,62 @@
+name: twenty answers give two counts
+steps:
+  - await:
+      text: "Sound"
+  - gesture: Right
+  - await:
+      text: "Down a path"
+  - gesture: Up
+  - await:
+      text: "Front or behind?"
+  - gesture: Right
+  - await:
+      contains: "You hear a rattle, twenty times."
+  - advance: 1500
+  - gesture: Up
+  - advance: 1500
+  - gesture: Up
+  - advance: 1500
+  - gesture: Up
+  - advance: 1500
+  - gesture: Up
+  - advance: 1500
+  - gesture: Up
+  - advance: 1500
+  - gesture: Up
+  - advance: 1500
+  - gesture: Up
+  - advance: 1500
+  - gesture: Up
+  - advance: 1500
+  - gesture: Up
+  - advance: 1500
+  - gesture: Up
+  - advance: 1500
+  - gesture: Up
+  - advance: 1500
+  - gesture: Up
+  - advance: 1500
+  - gesture: Up
+  - advance: 1500
+  - gesture: Up
+  - advance: 1500
+  - gesture: Up
+  - advance: 1500
+  - gesture: Up
+  - advance: 1500
+  - gesture: Up
+  - advance: 1500
+  - gesture: Up
+  - advance: 1500
+  - gesture: Up
+  - advance: 1500
+  - gesture: Up
+  - await:
+      text: "3D: 5 of 10 right. Simple: 5 of 10 right. How was it?"
+  - await:
+      text: "Good"
+  - gesture: Down
+  - gesture: Down
+  - gesture: Down
+  - await:
+      text: "3D: 5 of 10 right."

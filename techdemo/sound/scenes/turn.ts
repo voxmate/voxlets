@@ -9,7 +9,6 @@ export const turn: IExperience = {
     name: "Turn your head",
     about: "Four musicians stand around you. Swipe left or right to turn, or turn around with your phone in your hand. Each of them has to stay where they are.",
     seconds: 75,
-    level: 1,
     isTurnable: true,
     rehearsedTurns: [[8, 45], [11, 45], [17, 45], [20, 45], [26, 45], [29, 45], [35, 45], [38, 45], [46, -90], [52, -90], [58, -90], [64, -90]],
     play(stage) {

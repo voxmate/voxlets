@@ -10,7 +10,6 @@ export const cafe: IExperience = {
     name: "At the café",
     about: "Six conversations at once. Swipe left or right, or turn with your phone. Whoever you turn to gets clearer. Try to follow one of them.",
     seconds: 80,
-    level: 1,
     isTurnable: true,
     rehearsedTurns: [[13, 60], [24, 60], [35, 60], [46, 60], [57, 60], [68, 60]],
     play(stage) {

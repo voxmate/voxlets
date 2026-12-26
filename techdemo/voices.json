@@ -1,4 +1,5 @@
 {
+  "guide_walking": {"lines": [["emma", "I am walking. One, two, three, four, five, six."]], "loudness": -18},
   "guide_front": {"lines": [["emma", "I am standing in front of you. Now I walk around you, to your right."]], "loudness": -18},
   "guide_right": {"lines": [["emma", "This is your right side."]], "loudness": -18},
   "guide_behind": {"lines": [["emma", "Now I am behind you. Do you hear me behind you, or in front?"]], "loudness": -18},
