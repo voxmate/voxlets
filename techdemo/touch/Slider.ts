@@ -4,7 +4,7 @@ import {average, seconds} from "./Hunt";
 import {TouchDemo} from "./TouchDemo";
 
 const STEPS = 20;
-const TONE = "~touch-tone.wav";
+const TONE = "~touch/tone.wav";
 const EXAMPLE_MS = 3000;
 
 type Heard = "Beat" | "Loudness";

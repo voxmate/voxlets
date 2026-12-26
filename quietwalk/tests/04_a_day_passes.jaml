@@ -1,0 +1,22 @@
+name: the bell can be waited for, and brings the next part of the day
+storage:
+  preferences: '{"knowsControls": true, "driver": "swipe"}'
+  walk: '{"phase": 2, "day": 1, "walker": {"x": -30, "y": 140, "facing": 0}}'
+steps:
+  - await:
+      text: "It is Evening. You are in the Wood."
+  - gesture: DoubleDown
+  - await:
+      text: "Wait for the next bell"
+  - gesture: Right
+  - await:
+      text: "Night."
+  - assert: ${test => JSON.parse(test.storage.walk).phase === 3}
+
+  - advance: 80000
+  - advance: 80000
+  - advance: 82000
+  - await:
+      text: "Morning."
+  - assert: ${test => JSON.parse(test.storage.walk).phase === 0}
+  - assert: ${test => JSON.parse(test.storage.walk).day === 2}

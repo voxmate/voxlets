@@ -1,0 +1,29 @@
+name: somebody new hears three sentences, walks over the bridge, and leaves
+steps:
+  - await:
+      contains: "Welcome to Quiet Walk. Headphones are best. Swipe up to walk."
+  - assert: ${test => test.lastSay.text.endsWith("It is Morning. You are on the Shore.")}
+  - gesture: Up
+  - advance: 23000
+  - await:
+      text: "Old Bridge."
+  - gesture: Down
+  - gesture: DoubleUp
+  - await:
+      contains: "Old Bridge, facing north."
+  - gesture: Right
+  - await:
+      text: "north-east"
+
+  - gesture: DoubleDown
+  - await:
+      text: "Wait for the next bell"
+  - gesture: Up
+  - await:
+      text: "Leave"
+  - gesture: Right
+  - await: exit
+  - assert: ${test => JSON.parse(test.storage.preferences).knowsControls === true}
+  - assert: ${test => JSON.parse(test.storage.walk).phase === 0}
+  - assert: ${test => JSON.parse(test.storage.walk).walker.facing === 45}
+  - assert: ${test => Math.abs(JSON.parse(test.storage.walk).walker.y - 96.5) < 1}

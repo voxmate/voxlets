@@ -1,6 +1,6 @@
 import {spawnSync} from "node:child_process";
 import {mkdirSync, writeFileSync} from "node:fs";
-import {dirname, extname, join} from "node:path";
+import {basename, dirname, extname, join} from "node:path";
 import {loudestMoment, peak} from "./loudness.ts";
 import type {Samples} from "./studio.ts";
 import {decibels, Studio} from "./studio.ts";
@@ -30,7 +30,7 @@ const ENCODERS: { [ending: string]: string[] } = {
 export function record({seconds, loudness, make, rate = RATE, isLoop = false, isMono = false}: IRecipe): IRecording {
     const studio = new Studio(rate, seconds, isLoop);
     make(studio);
-    const heard = [studio.left, studio.right];
+    const heard = [studio.left, isMono ? studio.left : studio.right];
     const gain = decibels(loudness - loudestMoment(heard, rate));
     const channels = (isMono ? [studio.left] : heard).map(channel => channel.map(x => softened(x * gain)));
     return {rate, channels};
@@ -74,7 +74,7 @@ export function save(recording: IRecording, path: string, quality?: number): voi
 
 export function makeSounds(folder: string, recipes: { [file: string]: IRecipe }, wanted: string[]): void {
     for (const [file, recipe] of Object.entries(recipes)) {
-        if (wanted.length > 0 && !wanted.some(word => file.includes(word))) continue;
+        if (wanted.length > 0 && !wanted.some(word => join(basename(folder), file).includes(word))) continue;
         const recording = record(recipe);
         const path = join(folder, file);
         mkdirSync(dirname(path), {recursive: true});

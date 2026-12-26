@@ -1,4 +1,4 @@
-import {Activity} from "@voxmate/orc/orc";
+import {IDemo} from "../demo";
 import {Board} from "./Board";
 import {Letters} from "./Letters";
 import {LongList} from "./LongList";
@@ -6,19 +6,9 @@ import {NumberPad} from "./NumberPad";
 import {PadUnderFinger} from "./PadUnderFinger";
 import {Slider} from "./Slider";
 import {ThreeButtons} from "./ThreeButtons";
-import type {ITouchResult} from "./TouchDemo";
 import {TownMap} from "./TownMap";
 
-export type {ITouchResult} from "./TouchDemo";
-
-export interface ITouchDemo {
-    id: string;
-    name: string;
-    about: string;
-    open(): Activity<ITouchResult>;
-}
-
-export const touchDemos: ITouchDemo[] = [
+export const touchDemos: readonly IDemo[] = [
     {id: "three-buttons", name: "Three buttons", about: "Find a button by ear, and press it.", open: () => new ThreeButtons()},
     {id: "number-pad", name: "Number pad", about: "Which is surer: lifting the finger, or a double-tap?", open: () => new NumberPad()},
     {id: "letters", name: "Letters", about: "A computer keyboard on its side, and the alphabet in rows of five.", open: () => new Letters()},

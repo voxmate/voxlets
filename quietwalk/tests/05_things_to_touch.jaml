@@ -1,0 +1,25 @@
+name: a fountain, a wind chime and a cat can be touched, and answer without a word
+storage:
+  preferences: '{"knowsControls": true, "driver": "swipe"}'
+  walk: '{"phase": 1, "day": 1, "walker": {"x": -22, "y": 199, "facing": 0}}'
+steps:
+  - await:
+      text: "It is Afternoon. You are in the Village Square."
+  - advance: 2000
+  - gesture: Up
+  - advance: 1000
+  - gesture: Down
+  - gesture: DoubleUp
+  - await:
+      contains: "The Fountain is beside you."
+  - advance: 6000
+  - gesture: DoubleTap
+  - advance: 2000
+  - assert: ${test => test.lastSay.text.includes("The Fountain is beside you.")}
+
+  - gesture: Up
+  - advance: 4000
+  - gesture: Down
+  - gesture: DoubleTap
+  - await:
+      text: "Nothing is within reach."

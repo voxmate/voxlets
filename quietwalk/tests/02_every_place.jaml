@@ -1,0 +1,135 @@
+name: every named place can be walked to from the menu, one after the other, and the way home is as easy
+storage:
+  preferences: '{"knowsControls": true, "driver": "swipe"}'
+steps:
+  - await:
+      text: "It is Morning. You are on the Shore."
+
+  - gesture: DoubleDown
+  - await:
+      text: "Wait for the next bell"
+  - gesture: Down
+  - await:
+      text: "Walk to a place"
+  - gesture: Right
+  - await:
+      text: "Old Bridge is 37 meters ahead."
+  - gesture: Right
+  - advance: 26000
+  - await:
+      text: "Old Bridge."
+
+  - gesture: DoubleDown
+  - await:
+      text: "Wait for the next bell"
+  - gesture: Down
+  - await:
+      text: "Walk to a place"
+  - gesture: Right
+  - await:
+      contains: "Shore is 39 meters"
+  - gesture: Down
+  - await:
+      text: "Wood is 41 meters ahead."
+  - gesture: Right
+  - advance: 29000
+  - await:
+      text: "Wood."
+
+  - gesture: DoubleDown
+  - await:
+      text: "Wait for the next bell"
+  - gesture: Down
+  - await:
+      text: "Walk to a place"
+  - gesture: Right
+  - await:
+      contains: "Old Bridge is 41 meters"
+  - gesture: Down
+  - await:
+      text: "Village Square is 64 meters ahead."
+  - gesture: Right
+  - advance: 45000
+  - await:
+      text: "Village Square."
+
+  - gesture: DoubleDown
+  - await:
+      text: "Wait for the next bell"
+  - gesture: Down
+  - await:
+      text: "Walk to a place"
+  - gesture: Right
+  - await:
+      text: "Barn is 44 meters ahead."
+  - gesture: Right
+  - advance: 32000
+  - await:
+      text: "Barn."
+
+  - gesture: DoubleDown
+  - await:
+      text: "Wait for the next bell"
+  - gesture: Down
+  - await:
+      text: "Walk to a place"
+  - gesture: Right
+  - await:
+      contains: "Village Square is 44 meters"
+  - gesture: Down
+  - await:
+      contains: "Wood is 108 meters"
+  - gesture: Down
+  - await:
+      contains: "Cave is 139 meters"
+  - gesture: Right
+  - advance: 55000
+  - advance: 55000
+  - await:
+      text: "Cave."
+
+  - gesture: DoubleDown
+  - await:
+      text: "Wait for the next bell"
+  - gesture: Down
+  - await:
+      text: "Walk to a place"
+  - gesture: Right
+  - await:
+      contains: "Wood is 69 meters"
+  - gesture: Down
+  - await:
+      contains: "Old Bridge is 74 meters"
+  - gesture: Down
+  - await:
+      contains: "Meadow is 86 meters"
+  - gesture: Right
+  - advance: 40000
+  - advance: 35000
+  - await:
+      text: "Meadow."
+
+  - gesture: DoubleDown
+  - await:
+      text: "Wait for the next bell"
+  - gesture: Down
+  - await:
+      text: "Walk to a place"
+  - gesture: Right
+  - await:
+      contains: "Shore is 60 meters"
+  - gesture: Right
+  - advance: 42000
+  - await:
+      text: "Shore."
+
+  - gesture: DoubleDown
+  - await:
+      text: "Wait for the next bell"
+  - gesture: Up
+  - await:
+      text: "Leave"
+  - gesture: Right
+  - await: exit
+  - assert: ${test => Math.abs(JSON.parse(test.storage.walk).walker.x + 42) < 0.5}
+  - assert: ${test => Math.abs(JSON.parse(test.storage.walk).walker.y - 62) < 0.5}

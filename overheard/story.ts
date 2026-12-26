@@ -40,7 +40,7 @@ export interface IEnding {
 export interface IStory {
     map: IWorldMapSpec;
     day: IDaySpec;
-    sounds: ISoundSpec;
+    sounds: ISoundSpec & Required<Pick<ISoundSpec, "doorOpen" | "doorClose">>;
     extraSounds: string[];
     tuning: Partial<ITuning>;
     voices: { [speaker: string]: CastVoice };

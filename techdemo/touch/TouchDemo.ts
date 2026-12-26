@@ -1,12 +1,8 @@
 import {ScreenActivity} from "@voxmate/orc/ScreenActivity";
 import {button, IPart, IPartOptions, IRow, IScreen, key, row, text} from "@voxmate/orc/screen";
 import voxmate, {Sound} from "@voxmate/voxmate";
+import {IDemoResult} from "../demo";
 import {flat, Hunt} from "./Hunt";
-
-export interface ITouchResult {
-    facts: string[];
-    switches: string[];
-}
 
 const NAME_WAITS_MS = 300;
 const GAP = 0.35;
@@ -22,7 +18,7 @@ type Switch = keyof typeof switches;
 
 export type PressBy = "lift" | "doubleTap";
 
-export abstract class TouchDemo extends ScreenActivity<ITouchResult> {
+export abstract class TouchDemo extends ScreenActivity<IDemoResult> {
 
     protected abstract body(): IRow[];
 
@@ -72,7 +68,9 @@ export abstract class TouchDemo extends ScreenActivity<ITouchResult> {
     }
 
     protected finish(facts: string[]) {
-        const states = (Object.keys(switches) as Switch[]).map(name => `${name}: ${switches[name] ? "on" : "off"}`);
+        const states: { [name: string]: string } = {};
+        for (const name of Object.keys(switches) as Switch[])
+            states[name] = switches[name] ? "on" : "off";
         this.end({facts, switches: states});
     }
 
