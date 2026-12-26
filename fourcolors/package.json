@@ -8,6 +8,6 @@
 	"private": true,
 	"dependencies": {
 		"@voxmate/orc": "https://codeload.github.com/voxmate/orc/tar.gz/e3098dfc1fd0c7da4331c2d575dd123819aa6631",
-		"@voxmate/voxmate": "https://codeload.github.com/voxmate/common/tar.gz/847a1720319aba4e9726b0068bd58259038ef56a"
+		"@voxmate/voxmate": "https://codeload.github.com/voxmate/common/tar.gz/54e81ce6a5f94b574424b07b15e64029fa6af1f2"
 	}
 }
