@@ -7,6 +7,7 @@ type Level = (t: number) => number;
 
 const RATE = 32_000;
 const QUALITY = 3;
+const QUALITY_OF_SMOOTH_SOUNDS = 8;
 
 const gauss = (roll: Roll): number => Math.sqrt(-2 * Math.log(1 - roll())) * Math.cos(2 * Math.PI * roll());
 
@@ -384,10 +385,10 @@ function boat(studio: Studio): void {
     const roll = dice(981);
     const strokes = 37;
     for (let i = 0; i < strokes; i++) {
-        const at = (i + 0.03 * gauss(roll)) * studio.seconds / strokes;
+        const at = (i + 0.5 + 0.03 * gauss(roll)) * studio.seconds / strokes;
         const volume = between(roll, 0.8, 1) * (i % 2 ? 0.86 : 1);
-        studio.place(studio.ring(82 * between(roll, 0.97, 1.03), [[1, 1, 0.09], [2.1, 0.6, 0.06], [3.4, 0.35, 0.035]], {attack: 0.004, bend: t => 1 + 0.5 * Math.exp(-t * 45)}), {at: Math.max(0, at), volume});
-        studio.place(studio.tap(982 + i % 7, between(roll, 330, 460), 1.1, 0.03, 0.004), {at: Math.max(0, at), volume: 1.3 * volume});
+        studio.place(studio.ring(82 * between(roll, 0.97, 1.03), [[1, 1, 0.09], [2.1, 0.6, 0.06], [3.4, 0.35, 0.035]], {attack: 0.004, bend: t => 1 + 0.5 * Math.exp(-t * 45)}), {at, volume});
+        studio.place(studio.tap(982 + i % 7, between(roll, 330, 460), 1.1, 0.03, 0.004), {at, volume: 1.3 * volume});
     }
     const lapping = drift(studio, roll, 2.4, 0.5);
     studio.place(studio.shaped(studio.bandpass(studio.pinkNoise(990), 700, 0.6), t => 0.03 + 0.12 * lapping(t) ** 2));
@@ -627,7 +628,7 @@ const takes = (name: string, recipes: IRecipe[]): { [file: string]: IRecipe } =>
 export const QUIET_WALK: { [file: string]: IRecipe } = {
     "assets/loops/waves.ogg": loop(47, -15, waves),
     "assets/loops/sea.ogg": loop(19, -22, sea),
-    "assets/loops/boat.ogg": loop(8, -20, boat),
+    "assets/loops/boat.ogg": {...loop(8, -20, boat), quality: QUALITY_OF_SMOOTH_SOUNDS},
     ...takes("calls/gull", [once(3.2, -20, gull(1_041, 4)), once(2.4, -20, gull(1_042, 2)), once(3.8, -20, gull(1_043, 6)), once(2.1, -20, gull(1_044, 1))]),
     "assets/loops/wind.ogg": loop(31, -20, wind),
     "assets/loops/grass.ogg": loop(23, -21, grass),
