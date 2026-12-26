@@ -62,9 +62,9 @@ class TicTacToeGame {
 }
 
 const positions = [
-    "North Eastern", "Northern", "North Western",
-    "Eastern", "Central", "Western",
-    "South Eastern", "Southern", "South Western"];
+    "North Western", "Northern", "North Eastern",
+    "Western", "Central", "Eastern",
+    "South Western", "Southern", "South Eastern"];
 
 class TicTacToeBoardActivity extends NavigatorActivity {
 
