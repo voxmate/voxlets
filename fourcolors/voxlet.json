@@ -6,6 +6,7 @@
 	"requiredEngineVersion": 2,
 	"development": false,
 	"hidden": true,
+	"bootAssets": ["*"],
 	"gamecenter": {
 		"priority": 3,
 		"mature": false,
