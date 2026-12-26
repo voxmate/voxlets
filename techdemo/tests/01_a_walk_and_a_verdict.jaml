@@ -1,0 +1,35 @@
+name: somebody walks down the path, says that it was good, and the remark is sent
+mocks:
+  http:
+    - urlContains: "auth.voxmate.com/token"
+      status: 200
+      body: '{"jwt":"e30.eyJleHAiOjk5OTk5OTk5OTl9.test-sig"}'
+    - urlContains: "/b/techdemo@main"
+      status: 200
+      body: '{"ok":true}'
+steps:
+  - await:
+      contains: "Round "
+  - await:
+      text: "Sound"
+  - gesture: Right
+  - await:
+      text: "Down a path"
+  - gesture: Right
+  - await:
+      contains: "You walk by yourself."
+  - advance: 95000
+  - await:
+      text: "How was it?"
+  - await:
+      text: "Good"
+  - gesture: Right
+  - await:
+      text: "On a bench"
+  - gesture: Left
+  - await:
+      text: "Sound"
+  - gesture: Left
+  - await: exit
+  - assert: ${test => test.http.calls.some(call => call.url.includes("/b/techdemo@main"))}
+  - assert: ${test => test.storage.remarks === "[]"}

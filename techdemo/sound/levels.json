@@ -1,0 +1,11 @@
+{
+  "path": {"full": 0.657, "simple": 1},
+  "bench": {"full": 0.707, "simple": 1},
+  "close": {"full": 0.55, "simple": 0.845},
+  "door": {"full": 0.657, "simple": 1},
+  "rooms": {"full": 0.939, "simple": 1},
+  "turn": {"full": 0.36, "simple": 0.53},
+  "cafe": {"full": 0.654, "simple": 0.766},
+  "too-much": {"full": 0.495, "simple": 0.78},
+  "front-or-behind": {"full": 0.569, "simple": 0.875}
+}

@@ -60,7 +60,7 @@ export class DemoListActivity extends RollActivity<void> {
             words: answer.words ?? null,
             facts,
             switches: result?.switches ?? {},
-            wasLeftEarly: !result
+            wasLeftEarly: result?.isUnfinished ?? !result
         });
         this.sound(Sound.Good);
         return "answered";

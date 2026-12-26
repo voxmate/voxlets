@@ -6,6 +6,7 @@ export interface IDemoResult {
     facts: string[];
     switches?: { [name: string]: string };
     goesTo?: Direction;
+    isUnfinished?: boolean;
 }
 
 export interface IDemo {
