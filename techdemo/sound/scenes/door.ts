@@ -13,7 +13,7 @@ export const door: IExperience = {
         stage.room("house", {from: [-4, 0], to: [4, 9], walls: "brick", ceiling: 2.7, door: {wall: "south", from: -0.6, to: 0.6, material: "wood"}});
         stage.loop("loops/wind", {at: [-6, -8], near: 7, volume: 0.35});
         stage.loop("loops/party_music", {at: [2.6, 7.6], near: 2.4, volume: 0.9});
-        PEOPLE.forEach((at, i) => stage.loop("voices/crowd", {at, near: 1.4, volume: 0.6, startsAt: 6.4 * i}));
+        PEOPLE.forEach((at, i) => stage.loop("voices/crowd", {at, near: 1.4, volume: 0.7, startsAt: 6.4 * i}));
         stage.loop("voices/talk_2", {at: [-1.7, 4.6], near: 1.2, volume: 0.8});
         for (const [second, sound, at] of [[25, "calls/glasses_1", [1.6, 5]], [31, "calls/glasses_2", [-2, 3.2]], [39, "calls/glasses_1", [2, 3.4]]] as [number, string, Point][])
             stage.after(second, () => stage.once(sound, {at, volume: 0.8}));

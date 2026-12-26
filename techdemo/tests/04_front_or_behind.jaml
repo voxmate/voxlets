@@ -11,7 +11,7 @@ steps:
   - gesture: Right
   - await:
       contains: "You hear a rattle, twenty times."
-  - advance: 1500
+  - advance: 6000
   - gesture: Up
   - advance: 1500
   - gesture: Up

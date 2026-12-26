@@ -1,11 +1,11 @@
 {
-  "path": {"full": 0.6, "simple": 0.9},
-  "bench": {"full": 0.6, "simple": 0.9},
-  "close": {"full": 0.6, "simple": 0.9},
-  "door": {"full": 0.6, "simple": 0.9},
-  "rooms": {"full": 0.6, "simple": 0.9},
-  "turn": {"full": 0.6, "simple": 0.9},
-  "cafe": {"full": 0.6, "simple": 0.9},
-  "too-much": {"full": 0.6, "simple": 0.9},
-  "front-or-behind": {"full": 0.6, "simple": 0.9}
+  "path": {"full": 0.784, "simple": 1},
+  "bench": {"full": 0.883, "simple": 1},
+  "close": {"full": 0.644, "simple": 0.99},
+  "door": {"full": 0.757, "simple": 1},
+  "rooms": {"full": 1, "simple": 1},
+  "turn": {"full": 0.406, "simple": 0.596},
+  "cafe": {"full": 0.733, "simple": 0.859},
+  "too-much": {"full": 0.558, "simple": 0.9},
+  "front-or-behind": {"full": 0.83, "simple": 1}
 }

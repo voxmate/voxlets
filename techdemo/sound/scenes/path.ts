@@ -27,11 +27,11 @@ export const path: IExperience = {
         const steps = stage.loop("loops/steps_gravel", {on: YOU, volume: 0.9});
         stage.loop("loops/wind", {on: YOU, at: [-7, 3], volume: 0.3, near: 7});
         stage.loop("loops/wind", {on: YOU, at: [7, -3], volume: 0.3, near: 7, startsAt: 14});
-        STREAM.forEach((at, i) => stage.loop("loops/brook", {at, near: 3.2, far: 40, volume: 1, startsAt: 4.3 * i}));
+        STREAM.forEach((at, i) => stage.loop("loops/brook", {at, near: 3.6, far: 42, volume: 1, startsAt: 4.3 * i}));
         TREES.forEach((at, i) => stage.loop("loops/leaves", {at, near: 3, far: 30, volume: 0.8, startsAt: 7 * i}));
         for (const {sound, at, seconds, near = 4} of BIRDS)
             for (const second of seconds)
-                stage.after(second, () => stage.once(sound, {at, near, far: 110, volume: 0.8}));
+                stage.after(second, () => stage.once(sound, {at, near, far: 110, volume: 0.95}));
 
         stage.walk(YOU, SPEED, [0, GATE - 1]);
         stage.after(REACHED, () => stage.pause(steps));

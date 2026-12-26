@@ -7,11 +7,12 @@ import {QUIET_WALK} from "./quietwalk.ts";
 import type {IRecipe, IRecording} from "./soundFile.ts";
 import {record} from "./soundFile.ts";
 import {Studio} from "./studio.ts";
+import {TECH_DEMO} from "./techdemo.ts";
 import {VOXVILLE} from "./voxville.ts";
 
 const VOXLETS = new URL("../", import.meta.url);
 const RECIPES: { [file: string]: IRecipe } = Object.fromEntries(
-    Object.entries({fourcolors: FOUR_COLORS, mathdoku: MATHDOKU, quietwalk: QUIET_WALK, voxville: VOXVILLE})
+    Object.entries({fourcolors: FOUR_COLORS, mathdoku: MATHDOKU, quietwalk: QUIET_WALK, techdemo: TECH_DEMO, voxville: VOXVILLE})
         .flatMap(([voxlet, sounds]) => Object.entries(sounds).map(([file, recipe]) => [`${voxlet}/${file}`, recipe])));
 const RECORDINGS = Object.entries(RECIPES).map(([file, recipe]) => ({file, recipe, recording: record(recipe)}));
 const LOOPS = RECORDINGS.filter(({recipe}) => recipe.isLoop);
@@ -24,7 +25,8 @@ const level = (sound: Float64Array) => 10 * Math.log10(sound.reduce((sum, x) => 
 test("every sound in this repository is made by a recipe, and every recipe has its file", () => {
     const sounds = readdirSync(VOXLETS, {recursive: true, encoding: "utf8"})
         .filter(file => /\.(mp3|wav|ogg|opus|m4a|aac|flac)$/.test(file) && !/(^|\/)(node_modules|release-assets|takes)\//.test(file));
-    expect(sounds.sort()).toEqual(Object.keys(RECIPES).sort());
+    const spoken = Object.keys(JSON.parse(readFileSync(new URL("techdemo/voices.json", VOXLETS), "utf8"))).map(name => `techdemo/assets/voices/${name}.ogg`);
+    expect(sounds.sort()).toEqual([...Object.keys(RECIPES), ...spoken].sort());
 });
 
 test.each(RECORDINGS)("$file has its length and loudness and is not cut off at the top", ({recipe, recording: {rate, channels}}) => {

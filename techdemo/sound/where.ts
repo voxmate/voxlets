@@ -7,6 +7,7 @@ export const SPOTS: readonly { heading: number, side: Side }[] = [20, 160, -45, 
     .map(heading => ({heading, side: Math.abs(heading) < 90 ? "front" : "behind"}));
 
 export const SOUND = "calls/rattle";
+export const SPOT_NEAR = 1.3;
 export const SECONDS_BETWEEN_SPOTS = 1.5;
 
 export function spotAt(heading: number): Point {
@@ -20,6 +21,6 @@ export const allSpots: IExperience = {
     seconds: SPOTS.length * SECONDS_BETWEEN_SPOTS,
     play(stage) {
         stage.you(0, 0);
-        SPOTS.forEach(({heading}, i) => stage.after(i * SECONDS_BETWEEN_SPOTS + 0.1, () => stage.once(SOUND, {at: spotAt(heading)})));
+        SPOTS.forEach(({heading}, i) => stage.after(i * SECONDS_BETWEEN_SPOTS + 0.1, () => stage.once(SOUND, {at: spotAt(heading), near: SPOT_NEAR})));
     }
 };

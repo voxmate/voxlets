@@ -4,7 +4,7 @@ import {IDemoResult} from "../demo";
 import {Clips} from "./Clips";
 import {listenAsUsual, listenThrough, SPOKEN} from "./ears";
 import {Renderer, Stage} from "./Stage";
-import {allSpots, Side, SOUND, spotAt, SPOTS} from "./where";
+import {allSpots, Side, SOUND, SPOT_NEAR, spotAt, SPOTS} from "./where";
 
 const RENDERERS: Renderer[] = ["full", "simple"];
 const BEFORE_THE_NEXT_MS = 700;
@@ -34,7 +34,8 @@ export class WhereActivity extends Activity<IDemoResult> {
         for (const {heading, side, renderer} of this.rounds()) {
             listenThrough(renderer, allSpots.id);
             await this.delay(BEFORE_THE_NEXT_MS);
-            const rattle = () => stage.once(SOUND, {at: spotAt(heading)});
+            this.forgetEarlyAnswers();
+            const rattle = () => stage.once(SOUND, {at: spotAt(heading), near: SPOT_NEAR});
             rattle();
             if (await this.answer(rattle) === side)
                 right[renderer]++;
@@ -46,6 +47,10 @@ export class WhereActivity extends Activity<IDemoResult> {
     private rounds(): Round[] {
         const rounds = RENDERERS.flatMap(renderer => SPOTS.map(spot => ({...spot, renderer, order: Math.random()})));
         return rounds.sort((a, b) => a.order - b.order);
+    }
+
+    private forgetEarlyAnswers(): void {
+        while (this.takeWaitingInput()) ;
     }
 
     private async answer(again: () => void): Promise<Side> {
