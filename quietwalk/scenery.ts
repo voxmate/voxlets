@@ -85,8 +85,8 @@ const ROOFS = at([-50, 186], [-12, 184], [-48, 222], [-12, 220], [-30, 226]);
 const takes = (name: string, count: number): string[] => Array.from({length: count}, (_, i) => `${name}_${i + 1}.ogg`);
 
 export const CALLERS: ICaller[] = [
-    {id: "robin", sounds: takes("calls/robin", 4), spots: BOUGHS, every: [5, 13], parts: ["morning", "afternoon"], weather: "dry", volume: 0.9, near: 11, far: 80},
-    {id: "blackbird", sounds: takes("calls/blackbird", 5), spots: [...BOUGHS, ...ROOFS], every: [6, 14], parts: ["morning", "evening"], weather: "dry", volume: 1, near: 15, far: 100},
+    {id: "robin", sounds: takes("calls/robin", 6), spots: BOUGHS, every: [5, 13], parts: ["morning", "afternoon"], weather: "dry", volume: 0.9, near: 11, far: 80},
+    {id: "blackbird", sounds: takes("calls/blackbird", 7), spots: [...BOUGHS, ...ROOFS], every: [6, 14], parts: ["morning", "evening"], weather: "dry", volume: 1, near: 15, far: 100},
     {id: "tit", sounds: takes("calls/tit", 2), spots: BOUGHS, every: [11, 26], parts: ["morning", "afternoon"], weather: "dry", volume: 0.75, near: 12, far: 70},
     {id: "cuckoo", sounds: takes("calls/cuckoo", 1), spots: at([-66, 168], [12, 150], [30, 170]), every: [35, 80], parts: ["morning", "afternoon"], weather: "dry", volume: 0.9, near: 18, far: 140},
     {id: "pigeon", sounds: takes("calls/pigeon", 2), spots: [...BOUGHS.slice(0, 5), ...ROOFS], every: [16, 38], parts: ["morning", "afternoon", "evening"], volume: 0.8, near: 11, far: 70},
