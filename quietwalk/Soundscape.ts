@@ -13,15 +13,19 @@ const CAT = "cat";
 
 const CHANGING_MS = 250;
 const WALKING_MS = 500;
-const CALM_MS = 1_000;
+const CALM_MS = 2_000;
 const SWELL_MS = 4_000;
 const NIGHTFALL_MS = 20_000;
 
 const SHELTER_IN_SIGHT = 24;
 const STAYS_ON_THE_BOUGH = 0.7;
-const LISTEN_AGAIN_MS = 2_000;
 const BETWEEN_CALLS_MS: [number, number] = [1_600, 4_200];
 const STROKED_MS = 25_000;
+
+interface IResting {
+    isReady(): boolean;
+    begin(): void;
+}
 
 export interface IWalker extends IWorldPoint {
     isWalking: boolean;
@@ -33,6 +37,7 @@ export class Soundscape {
 
     private readonly clips: Clips;
     private readonly beds = BEDS.map(bed => new Bed(bed));
+    private resting: IResting[] = [];
     private part: Part = "morning";
     private changing = SWELL_MS;
     private lastTick = 0;
@@ -50,9 +55,9 @@ export class Soundscape {
         const {x, y} = this.walker();
         voxmate.world.createObject(AIR, {x, y, solid: false});
 
-        this.tick();
         CALLERS.forEach(caller => this.keepCalling(caller));
         TRAVELLERS.forEach(traveller => this.keepTravelling(traveller));
+        this.tick();
         return this.clips.load(soundsFrom({x, y}, part));
     }
 
@@ -107,6 +112,10 @@ export class Soundscape {
         if (isSettled)
             this.changing = SWELL_MS;
 
+        const [ready, others] = [this.resting.filter(each => each.isReady()), this.resting.filter(each => !each.isReady())];
+        this.resting = others;
+        ready.forEach(each => each.begin());
+
         const isChanging = !isSettled || this.weather.isChanging;
         this.after(isChanging ? CHANGING_MS : walker.isWalking ? WALKING_MS : CALM_MS, () => this.tick());
     }
@@ -117,25 +126,28 @@ export class Soundscape {
     }
 
     private keepCalling(caller: ICaller) {
-        const sounds = new Deck(caller.sounds);
-        const spots = new Deck(caller.spots);
-        let spot: IWorldPoint | null = null;
+        const {sounds, spots, every, far} = caller;
+        const takes = new Deck(sounds);
+        const perches = new Deck(spots);
+        let perch: IWorldPoint | null = null;
 
+        const isHeard = (from: IWorldPoint) => distance(from, this.walker()) < far;
+        const isReady = () => this.isTimeFor(caller) && spots.some(isHeard) && sounds.some(sound => this.isHere(sound));
+        const begin = () => this.after(between([0, every[0]]) * 1_000, call);
         const call = () => {
-            const walker = this.walker();
-            const isHeard = (from: IWorldPoint) => distance(from, walker) < caller.far;
-            if (!this.isTimeFor(caller))
-                return this.after(LISTEN_AGAIN_MS, call);
-            if (!spot || !isHeard(spot) || Math.random() > STAYS_ON_THE_BOUGH)
-                spot = spots.draw(isHeard);
-            const sound = spot && sounds.draw(name => this.clips.get(name) !== null);
-            if (!spot || !sound)
-                return this.after(LISTEN_AGAIN_MS, call);
-
-            this.playOnce(sound, {x: spot.x, y: spot.y, ...loudnessOf(caller)});
-            this.after(this.clips.get(sound)!.durationMs + between(caller.every) * 1_000, call);
+            if (!isReady())
+                return void this.resting.push({isReady, begin});
+            if (!perch || !isHeard(perch) || Math.random() > STAYS_ON_THE_BOUGH)
+                perch = perches.draw(isHeard)!;
+            const sound = takes.draw(take => this.isHere(take))!;
+            this.playOnce(sound, {x: perch.x, y: perch.y, ...loudnessOf(caller)});
+            this.after(this.clips.get(sound)!.durationMs + between(every) * 1_000, call);
         };
-        this.after(between(caller.every) * 500, call);
+        this.resting.push({isReady, begin});
+    }
+
+    private isHere(sound: string): boolean {
+        return this.clips.get(sound) !== null;
     }
 
     private isTimeFor({parts, weather}: Pick<ICaller, "parts" | "weather">): boolean {
@@ -154,15 +166,17 @@ export class Soundscape {
     }
 
     private keepTravelling(traveller: ITraveller) {
+        const {id, rests} = traveller;
+        const isReady = () => this.isTimeFor(traveller) && this.soundsOf(traveller).some(sound => this.isHere(sound));
+        const begin = () => this.after(between([0, rests[0]]) * 1_000, setOff);
         const setOff = () => {
-            const isReady = this.isTimeFor(traveller) && this.soundsOf(traveller).some(name => this.clips.get(name));
-            if (!isReady)
-                return this.after(LISTEN_AGAIN_MS, setOff);
+            if (!isReady())
+                return void this.resting.push({isReady, begin});
             this.travel(traveller).then(
-                () => this.after(between(traveller.rests) * 1_000, setOff),
-                reason => console.warn(`${traveller.id} got lost:`, reason));
+                () => this.after(between(rests) * 1_000, setOff),
+                reason => console.warn(`${id} got lost:`, reason));
         };
-        this.after(between(traveller.rests) * 300, setOff);
+        this.resting.push({isReady, begin});
     }
 
     private soundsOf({hums, calls = []}: ITraveller): string[] {
@@ -180,7 +194,7 @@ export class Soundscape {
         } else {
             const deck = new Deck(calls);
             const call = () => {
-                const sound = isUnderWay && deck.draw(name => this.clips.get(name) !== null);
+                const sound = isUnderWay && deck.draw(name => this.isHere(name));
                 if (!sound)
                     return;
                 this.playOnce(sound, {object: id, ...loudnessOf(traveller)});

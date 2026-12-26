@@ -83,7 +83,8 @@ steps:
   - await:
       contains: "Cave is 139 meters"
   - gesture: Right
-  - advance: 110000
+  - advance: 55000
+  - advance: 55000
   - await:
       text: "Cave."
 
@@ -103,7 +104,8 @@ steps:
   - await:
       contains: "Meadow is 86 meters"
   - gesture: Right
-  - advance: 75000
+  - advance: 40000
+  - advance: 35000
   - await:
       text: "Meadow."
 

@@ -15,9 +15,14 @@ let walker: IWalker;
 let soundscape: Soundscape;
 let missing: Set<string>;
 
+let wakes: number;
+
 const timers = {
     setTimeout: (fn: () => void, ms: number) => {
-        const timer = setTimeout(fn, ms);
+        const timer = setTimeout(() => {
+            ++wakes;
+            fn();
+        }, ms);
         return () => clearTimeout(timer);
     }
 };
@@ -39,6 +44,7 @@ beforeEach(() => {
     world.durationOf = asset => asset.startsWith("~loops/") ? 30_000 : 2_000;
     engine.world = world;
     missing = new Set();
+    wakes = 0;
     engine.assets.ensure.mockReset().mockImplementation(async (sound: string) => {
         if (missing.has(sound))
             throw "offline";
@@ -109,7 +115,7 @@ test("the rain comes when somebody comes to the barn, and the birds wait for its
 test("wind and rain stay around somebody who walks, and do not turn with them", async () => {
     await begin("morning");
     walker = {x: -30, y: 100, isWalking: true};
-    await vi.advanceTimersByTimeAsync(1_000);
+    await vi.advanceTimersByTimeAsync(2_000);
     expect(world.getObjects().find(({id}) => id === "air")).toMatchObject({x: -30, y: 100, facing: 0});
     expect(world.sources.get("bed:wind:0")!.options.object).toBe("air");
 });
@@ -137,11 +143,11 @@ test("what could not be loaded is asked for again, and is heard when it is there
 test("an hour leaves nothing behind but what is sounding, and does not wake the phone too often", async () => {
     await begin("morning");
     await vi.advanceTimersByTimeAsync(60_000);
-    const before = world.calls.length;
+    wakes = 0;
     await vi.advanceTimersByTimeAsync(60 * 60_000);
     expect(world.sources.size).toBeLessThan(80);
     expect(world.objects.size).toBeLessThan(8);
-    expect((world.calls.length - before) / 3_600).toBeLessThan(6);
+    expect(wakes / 3_600).toBeLessThan(1.5);
 });
 
 test("after the end nothing begins any more", async () => {

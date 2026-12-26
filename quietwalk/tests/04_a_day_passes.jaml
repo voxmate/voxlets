@@ -13,7 +13,9 @@ steps:
       text: "Night."
   - assert: ${test => JSON.parse(test.storage.walk).phase === 3}
 
-  - advance: 242000
+  - advance: 80000
+  - advance: 80000
+  - advance: 82000
   - await:
       text: "Morning."
   - assert: ${test => JSON.parse(test.storage.walk).phase === 0}
