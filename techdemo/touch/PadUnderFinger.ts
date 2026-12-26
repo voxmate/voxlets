@@ -30,15 +30,16 @@ export class PadUnderFinger extends HuntDemo {
         if (!this.landing)
             return [this.question(), row([this.anywhere()], SHARE_OF_PAD)];
 
-        const {columns, rows} = padAround(this.landing.x, this.landing.y - TOP, UNITS, HEIGHT);
+        const landing = this.landing;
+        const {columns, rows} = padAround(landing.x, landing.y - TOP, UNITS, HEIGHT);
         return [this.question(), ...PAD.map((line, index) => row(
-            line.map((digit, column) => this.digit(digit, columns[column])),
+            line.map((digit, column) => this.digit(digit, columns[column], landing)),
             SHARE_OF_PAD * rows[index] / HEIGHT
         ))];
     }
 
     private anywhere(): IPart {
-        return this.target("Touch anywhere", "lift", () => this.press("5"), {
+        return this.target("Touch anywhere", "lift", () => this.press("5", this.landing), {
             quiet: true, enter: at => {
                 this.landing = at;
                 this.redraw();
@@ -46,15 +47,15 @@ export class PadUnderFinger extends HuntDemo {
         });
     }
 
-    private digit(digit: string, wide: number): IPart {
-        return digit === NOTHING
-            ? this.target(digit, "lift", () => this.press(null), {quiet: true, wide})
-            : this.target(digit, "lift", () => this.press(digit), {wide});
+    private digit(digit: string, wide: number, landing: IScreenPoint): IPart {
+        const isNothing = digit === NOTHING;
+        return {...this.target(digit, "lift", () => this.press(digit, landing), {quiet: isNothing, wide}), types: undefined};
     }
 
-    private press(digit: string | null): string | void {
-        this.landing = null;
-        if (digit)
+    private press(digit: string, landing: IScreenPoint | null): string | void {
+        if (this.landing === landing)
+            this.landing = null;
+        if (digit !== NOTHING)
             return this.judge(digit);
     }
 }
