@@ -68,7 +68,7 @@ describe("voices that take long to load", () => {
     test("are waited for, and then heard", async () => {
         waitLonger.mockImplementation(async () => {
             arrive(voices);
-            return voices;
+            return {value: voices};
         });
         expect(await speak(async () => "said")).toBe("said");
         expect(waitLonger).toHaveBeenCalledTimes(1);

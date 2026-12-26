@@ -13,7 +13,7 @@ import {HapticSignal} from "@voxmate/voxmate";
 import {ControllablePromise} from "@voxmate/voxmate/utility/common";
 import {AccusationActivity} from "./AccusationActivity";
 import {withVoices} from "./conversation";
-import {fetchQuietly, prefetch} from "./fetchQuietly";
+import {Fetcher, prefetch} from "./fetching";
 import {journalPages} from "./journal";
 import {IInterlude, LinesActivity} from "./LinesActivity";
 import {Loop} from "./Loop";
@@ -26,6 +26,7 @@ import {SettingsActivity} from "./SettingsActivity";
 import {IEnding, phaseLines} from "./story";
 import {TalkActivity} from "./TalkActivity";
 import {HAMMER, HUM_VOLUME} from "./tuning";
+import {untilLoaded} from "./untilLoaded";
 import {createVillage} from "./village";
 import {WorldTimer} from "./WorldTimer";
 
@@ -55,6 +56,8 @@ export class VillageActivity extends SpatialWorldActivity<VillageOutcome> {
     private readonly hum: Loop;
     private readonly told = new ControllablePromise<void>();
     private readonly peopled = new ControllablePromise<void>();
+    private readonly fetcher = new Fetcher();
+    private hasLostConnection = false;
     private underWay = false;
 
     constructor(private readonly saved: SavedGame, private readonly bellHasRung: boolean) {
@@ -82,19 +85,31 @@ export class VillageActivity extends SpatialWorldActivity<VillageOutcome> {
     private async startWorld(): Promise<void> {
         const {game: {phase, day}} = this.saved;
         prefetch(prefetchOrder(phase));
-        await this.race(this.fetchWhatComesFirst(phase).catch(() => this.told), this.told);
+        await this.race(this.fetchWhileTelling().catch(() => {
+            this.hasLostConnection = true;
+            return this.told;
+        }), this.told);
 
         const started = this.world.start(phase, day, {bell: !this.bellHasRung});
         this.peopled.resolve();
         await started;
     }
 
-    private async fetchWhatComesFirst(phase: number): Promise<void> {
-        const {game: {introduced}, preferences: {voices}} = this.saved;
-        const recordingsOf = (lines: ILineSpec[]) => voices === "recorded" ? lines.map(({recording}) => recording) : [];
-        if (!introduced)
-            await fetchQuietly(recordingsOf(STORY.introduction));
-        await fetchQuietly([...VILLAGE_SOUNDS, ...recordingsOf(phaseLines(STORY, phase))]);
+    private async fetchWhileTelling(): Promise<void> {
+        await this.fetcher.fetch(this.introductionFiles, {loadingSound: false});
+        await this.fetcher.fetch(this.villageFiles, {loadingSound: false});
+    }
+
+    private get introductionFiles(): string[] {
+        return this.saved.game.introduced ? [] : this.recordingsOf(STORY.introduction);
+    }
+
+    private get villageFiles(): string[] {
+        return [...VILLAGE_SOUNDS, ...this.recordingsOf(phaseLines(STORY, this.saved.game.phase))];
+    }
+
+    private recordingsOf(lines: ILineSpec[]): string[] {
+        return this.saved.preferences.voices === "recorded" ? lines.map(({recording}) => recording) : [];
     }
 
     private async welcome(): Promise<void> {
@@ -105,15 +120,24 @@ export class VillageActivity extends SpatialWorldActivity<VillageOutcome> {
             this.saved.save();
         }
         if (!game.introduced) {
+            const isIntroductionHere = await this.fetchIntroduction();
             this.told.resolve();
             await this.peopled;
-            if (await this.speak(STORY.introduction)) {
+            if (isIntroductionHere && await this.speak(STORY.introduction)) {
                 game.introduced = true;
                 this.saved.save();
             }
         }
         await this.sayWhereToBegin();
         this.told.resolve();
+    }
+
+    private async fetchIntroduction(): Promise<boolean> {
+        const files = this.hasLostConnection ? [...this.introductionFiles, ...this.villageFiles] : this.introductionFiles;
+        const isHere = await untilLoaded(this, () => this.fetcher.fetch(files, {loadingSound: true})) !== null;
+        if (!isHere)
+            this.fetcher.stop();
+        return isHere;
     }
 
     private async explainControls(): Promise<void> {
