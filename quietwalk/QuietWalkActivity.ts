@@ -10,7 +10,8 @@ import {
     SpatialWorldActivity,
     SwipeTurnUx
 } from "@voxmate/orc/spatial";
-import voxmate, {Gesture, UserInput} from "@voxmate/voxmate";
+import {Gesture, UserInput} from "@voxmate/voxmate";
+import {Awake} from "./Awake";
 import {DAY, DESTINATIONS, IDestination, MAP, PARTS, SOUNDS, THINGS, WALK_SPEED} from "./place";
 import {PlaceNames} from "./PlaceNames";
 import {SavedWalk} from "./SavedWalk";
@@ -19,10 +20,6 @@ import {distance, Soundscape} from "./Soundscape";
 
 const AFTERNOON = PARTS.indexOf("afternoon");
 const AFTERNOON_SHOWER_MS = 100_000;
-
-const LISTENS_ON_MS = 30 * 60_000;
-const AWAKE_MS = 5 * 60_000;
-const RENEWED_MS = 4 * 60_000;
 
 const ARRIVED_WITHIN = 3;
 
@@ -42,8 +39,8 @@ export class QuietWalkActivity extends SpatialWorldActivity<void> {
     private readonly saved: SavedWalk;
     private readonly soundscape: Soundscape;
     private readonly placeNames: PlaceNames;
+    private readonly awake: Awake;
     private underWay = false;
-    private touchedAt = 0;
 
     constructor() {
         const saved = new SavedWalk();
@@ -66,13 +63,15 @@ export class QuietWalkActivity extends SpatialWorldActivity<void> {
         const {world} = this;
         this.saved = saved;
         this.soundscape = new Soundscape(world.timers, () => ({...world.player(), isWalking: world.controller.walking}));
+        this.awake = new Awake(world.timers);
         this.placeNames = new PlaceNames(world.timers, name => world.controller.say(`${name}.`));
     }
 
     protected override async begin(): Promise<void> {
         const {phase, day} = this.saved.walk;
         this.onEnd(() => this.soundscape.stop());
-        this.stayAwake();
+        this.observeInput(() => this.awake.touch());
+        this.awake.touch();
 
         const started = this.world.start(phase, day);
         void this.soundscape.begin(PARTS[phase]);
@@ -107,13 +106,15 @@ export class QuietWalkActivity extends SpatialWorldActivity<void> {
             case "phase_started":
                 return this.onPart(event.index, event.day);
             case "entered_room":
+                this.remember();
                 return this.placeNames.entered(event.place);
             case "left_room":
                 return this.placeNames.left(event.place);
             case "stopped":
+                this.awake.touch();
                 return this.remember();
             case "wall_bump":
-                return this.onBump(event.wall, event.y);
+                return this.onBump(event.wall);
         }
     }
 
@@ -127,11 +128,11 @@ export class QuietWalkActivity extends SpatialWorldActivity<void> {
             this.world.controller.say(`${this.saved.partName}.`);
     }
 
-    private onBump(wall: string, y: number): void | Promise<void> {
+    private onBump(wall: string): void | Promise<void> {
         if (!wall.startsWith("edge."))
             return;
-        const isAtSea = wall === "edge.west" && y < 103;
-        return this.remark(isAtSea ? "Deep water." : "A hedge.");
+        const {map} = this.world;
+        return this.remark(map.floorAt(this.world.player()) === "water" ? "Deep water." : "A hedge.");
     }
 
     protected override async onInteract(target: IInteractable): Promise<void> {
@@ -212,14 +213,7 @@ export class QuietWalkActivity extends SpatialWorldActivity<void> {
     }
 
     private remember(): void {
-        this.touchedAt = voxmate.world.getSceneTime();
         this.saved.walk.walker = this.world.player();
         this.saved.save();
-    }
-
-    private stayAwake(): void {
-        if (voxmate.world.getSceneTime() - this.touchedAt < LISTENS_ON_MS)
-            voxmate.system.stayAwake(AWAKE_MS);
-        this.world.timers.setTimeout(() => this.stayAwake(), RENEWED_MS);
     }
 }

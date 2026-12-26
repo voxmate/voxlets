@@ -64,6 +64,8 @@ export class Soundscape {
     }
 
     turnTo(part: Part): void {
+        if (part === this.part)
+            return;
         this.part = part;
         this.changing = NIGHTFALL_MS;
     }

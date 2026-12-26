@@ -68,6 +68,13 @@ test("the sea swells up from silence, and nothing of the night is heard in the m
     expect(world.loaded.map(asset => asset.slice(1)).sort()).toEqual([...ALL_SOUNDS].sort());
 });
 
+test("the sea swells up just as fast when the part of the day begins that it already is", async () => {
+    await begin("morning");
+    soundscape.turnTo("morning");
+    await vi.advanceTimersByTimeAsync(6_000);
+    expect(volumeOf("waves")).toBe(1);
+});
+
 test("a wave runs along the beach instead of breaking everywhere at once", async () => {
     await begin("morning");
     const starts = [0, 1, 2, 3].map(i => world.sources.get(`bed:waves:${i}`)!.options.startOffsetMs);

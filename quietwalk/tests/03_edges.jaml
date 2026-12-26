@@ -33,3 +33,20 @@ steps:
   - advance: 35000
   - await:
       text: "A hedge."
+
+  - gesture: Right
+  - gesture: Right
+  - await:
+      text: "west"
+  - gesture: Up
+  - advance: 16000
+  - await:
+      text: "Deep water."
+  - gesture: Left
+  - gesture: Left
+  - await:
+      text: "south"
+  - gesture: Up
+  - advance: 1000
+  - await:
+      text: "Deep water."
