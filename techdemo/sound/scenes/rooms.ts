@@ -15,7 +15,7 @@ export const CLAP_AT = 5.2;
 export const STOPS: IStop[] = [
     {name: "cupboard", line: "room_cupboard", at: [0, 0], speaker: 0.45, room: {size: [1.4, 1.4], walls: "curtain", ceiling: 2.1}},
     {name: "living-room", line: "room_living_room", at: [200, 0], speaker: 1.6, room: {size: [5, 4], walls: "curtain", ceiling: 2.5}},
-    {name: "hall", line: "room_hall", at: [400, 0], speaker: 3, room: {size: [12, 9], walls: "wood", ceiling: 4.5}},
+    {name: "hall", line: "room_hall", at: [400, 0], speaker: 3, room: {size: [14, 10], walls: "curtain", ceiling: 5}},
     {name: "cathedral", line: "room_cathedral", at: [600, 0], speaker: 5, room: {size: [26, 60], walls: "concrete", ceiling: 22}},
     {name: "outside", line: "room_outside", at: [800, 0], speaker: 3}
 ];
