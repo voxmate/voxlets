@@ -17,7 +17,7 @@ function space(tile: ISudokuTile, open: (tile: ISudokuTile) => Promise<void>): I
         name: `${describeTile(tile)}, ${describePlace(tile)}`,
         shaded: (Math.floor(tile.i / 3) + Math.floor(tile.j / 3)) % 2 === 0
     };
-    const shown = tile.value === 0 ? "" : `${tile.value}${tile.unsure ? "?" : ""}`;
+    const shown = tile.value === 0 ? "" : `${tile.value}${tile.unsure ? " ?" : ""}`;
     return tile.provided
         ? text(shown, {...options, framed: true})
         : button(shown, () => open(tile), options);

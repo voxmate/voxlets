@@ -22,7 +22,7 @@ export class SudokuSpaceActivity extends ScreenActivity<void> {
         return {
             title: place,
             rows: [
-                [text(place)],
+                [text(place.replace(/(row|column) /g, "$1\u00a0"), {name: place})],
                 grid(3, DIGITS.map(digit =>
                     key(`${digit}`, () => this.set(digit), {chosen: tile.value === digit, disabled: taken.includes(digit)}))),
                 [
