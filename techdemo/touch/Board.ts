@@ -27,7 +27,7 @@ export class Board extends HuntDemo {
             const column = index % 9 + 1;
             const name = nameOf(row, column);
             const isShaded = (Math.floor((row - 1) / 3) + Math.floor((column - 1) / 3)) % 2 === 0;
-            return {...this.target(name, "doubleTap", () => this.answer(name), {name, shaded: isShaded}), text: ""};
+            return {...this.target(name, "doubleTap", () => this.judge(name), {name, shaded: isShaded}), text: ""};
         });
         return [this.question(), ...this.keys(9, squares)];
     }

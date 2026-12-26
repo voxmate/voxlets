@@ -55,6 +55,6 @@ export class PadUnderFinger extends HuntDemo {
     private press(digit: string | null): string | void {
         this.landing = null;
         if (digit)
-            return this.answer(digit);
+            return this.judge(digit);
     }
 }

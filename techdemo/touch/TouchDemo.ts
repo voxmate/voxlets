@@ -96,7 +96,7 @@ export abstract class HuntDemo extends TouchDemo {
         return row([text(this.hunt.lastQuestion)]);
     }
 
-    protected answer(name: string): string | void {
+    protected judge(name: string): string | void {
         const isRight = this.hunt.press(name);
         this.sound(isRight ? Sound.Good : Sound.Bad);
         if (this.hunt.isDone)

@@ -71,7 +71,7 @@ export class TownMap extends HuntDemo {
     private lift(place: string | undefined): string | void {
         this.stopTicking();
         if (place)
-            return this.answer(place);
+            return this.judge(place);
     }
 
     private lead(x: number, y: number) {

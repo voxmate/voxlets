@@ -19,14 +19,12 @@ import {VoxvilleGameManager} from "../VoxvilleGameManager";
 
 import {IBackgroundSoundController, RollActivity} from "@voxmate/orc/RollActivity";
 import {VoxVille} from "../game/game";
+import {nameOnCompass} from "@voxmate/orc/navigation/compass";
 import {Rolodex} from "@voxmate/orc/rolodex";
 
 
 import * as _ from "lodash";
 import {Sound} from "@voxmate/voxmate";
-
-const positions = ["North Eastern", "Northern", "North Western", "Eastern",
-    "Central", "Western", "South Eastern", "Southern", "South Western"];
 
 
 export abstract class ExportCandidateActivity<T> extends RollActivity<T> {
@@ -53,9 +51,7 @@ export abstract class VoxvilleUIBaseActivity<T> extends ExportCandidateActivity<
     }
 
     protected tileToGridLocation(tile: ITile): string {
-        const ri = tile.i % 3;
-        const rj = tile.j % 3;
-        return positions[rj * 3 + ri];
+        return nameOnCompass({i: tile.i % 3, j: tile.j % 3});
     }
 
     protected tileBasicInfo(tile: ITile): string {

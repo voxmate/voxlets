@@ -5,10 +5,8 @@ import {Screen} from "@voxmate/orc/screen";
 import voxmate, {Gesture, Sound} from "@voxmate/voxmate";
 import {boardScreen} from "../game/boardScreen";
 import {ISudokuTile} from "../game/types";
+import {nameOnCompass} from "@voxmate/orc/navigation/compass";
 import {INavGridLocation, NavGrid} from "@voxmate/orc/navigation/NavGrid";
-
-const positions = ["North Western", "Northern", "North Eastern", "Western",
-    "Central", "Eastern", "South Western", "Southern", "South Eastern"];
 
 export abstract class SudokuMapBaseActivity extends SudokuUIBaseActivity<any> {
     private ng = new NavGrid(3, 3).stepToCenter();
@@ -115,7 +113,7 @@ export class SudokuBoardActivity extends SudokuMapBaseActivity {
         const countMissing = tiles.filter((t) => t.value === 0).length;
         const set = tiles.filter((t) => t.value > 0 && !t.provided).length;
         const unsure = tiles.filter((t) => t.value > 0 && !t.provided && t.unsure).length;
-        const pd = positions[k + 3 * l];
+        const pd = nameOnCompass({i: k, j: l});
 
         await this.sayDynamicInfo(`${countMissing} ${multi("number", countMissing)} missing in ${pd} square`);
         if (totalProvided < 9)
@@ -144,7 +142,7 @@ export class SudokuSquareActivity extends SudokuMapBaseActivity {
     async describeMapTile(i: number, j: number): Promise<any> {
         const tiles = this.sudoku.getSquareTiles(this.k, this.l);
         const tile: ISudokuTile = tiles[i + 3 * j];
-        const pd = positions[i + 3 * j];
+        const pd = nameOnCompass({i, j});
 
         if (tile.provided) {
             await this.sayDynamicInfo(`${tile.value} given in ${pd} space`);

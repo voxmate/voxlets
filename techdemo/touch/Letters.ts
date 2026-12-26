@@ -24,7 +24,7 @@ export class Letters extends HuntDemo {
     }
 
     protected body(): IRow[] {
-        const letters = (row: string) => [...row].map(letter => this.target(letter, "lift", () => this.answer(letter)));
+        const letters = (row: string) => [...row].map(letter => this.target(letter, "lift", () => this.judge(letter)));
         const rows = this.isSideways
             ? flat(COMPUTER_ROWS.map(line => this.keys(line.length, letters(line))))
             : this.keys(5, letters("abcdefghijklmnopqrstuvwxyz"));

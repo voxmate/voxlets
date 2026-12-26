@@ -13,6 +13,6 @@ export class ThreeButtons extends HuntDemo {
     })));
 
     protected body() {
-        return [this.question(), ...this.keys(3, DRINKS.map(name => this.target(name, "doubleTap", () => this.answer(name)))).map(line => row(line.parts, line.tall * 5))];
+        return [this.question(), ...this.keys(3, DRINKS.map(name => this.target(name, "doubleTap", () => this.judge(name)))).map(line => row(line.parts, line.tall * 5))];
     }
 }

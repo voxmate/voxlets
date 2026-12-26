@@ -32,7 +32,7 @@ export class LongList extends HuntDemo {
     }
 
     private async choose(city: string): Promise<string | void> {
-        const answer = this.answer(city);
+        const answer = this.judge(city);
         if (this.hunt.task?.way !== SWIPE)
             return answer;
         this.setInterrupt(await this.sayDynamicInfo(this.hunt.lastQuestion));
@@ -43,7 +43,7 @@ export class LongList extends HuntDemo {
             const chosen = await menu.run();
             if (chosen === undefined)
                 break;
-            const next = this.answer(chosen);
+            const next = this.judge(chosen);
             if (next)
                 this.setInterrupt(await this.sayDynamicInfo(next));
         }

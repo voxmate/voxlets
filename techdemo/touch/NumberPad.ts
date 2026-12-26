@@ -19,7 +19,7 @@ export class NumberPad extends HuntDemo {
     protected body() {
         const pressBy: PressBy = this.hunt.task?.way === DOUBLE_TAP ? "doubleTap" : "lift";
         return [this.question(), ...this.keys(3, DIGITS.map(digit => digit
-            ? this.target(digit, pressBy, () => this.answer(digit))
+            ? this.target(digit, pressBy, () => this.judge(digit))
             : this.target("Nothing", pressBy, () => undefined, {disabled: true, quiet: true, feel: "none"})))];
     }
 }
