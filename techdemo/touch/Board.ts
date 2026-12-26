@@ -14,7 +14,7 @@ const TASKS: ITask[] = flat(SQUARES.map(([row, column], index) => [
         wanted: nameOf(row, column), way: FIRST,
         ask: `${index === 0 ? "This is a board of 9 by 9 squares. Find a square, and double-tap it. " : ""}${nameOf(row, column)}.`
     },
-    {wanted: nameOf(row, column), way: AGAIN, ask: "Lift your finger, and find the same square again."}
+    {wanted: nameOf(row, column), way: AGAIN, ask: index === 0 ? "Lift your finger, and find the same square again." : "The same again."}
 ]));
 
 export class Board extends HuntDemo {
