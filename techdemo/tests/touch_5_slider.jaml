@@ -1,0 +1,44 @@
+name: a beat is set by dragging and with two buttons
+steps:
+  - await:
+      contains: "Sound"
+  - gesture: down
+  - await:
+      text: "Touch"
+  - gesture: right
+  - await:
+      text: "Three buttons"
+  - gesture: down
+  - await:
+      text: "Number pad"
+  - gesture: down
+  - await:
+      text: "Letters"
+  - gesture: down
+  - await:
+      text: "Board"
+  - gesture: down
+  - await:
+      text: "Slider"
+  - gesture: right
+  - await:
+      contains: "The whole screen is a slider"
+  - advance: 4s
+  - touch: "14"
+  - advance: 5s
+  - touch: "7"
+  - advance: 5s
+  - touch: "11"
+  - await:
+      contains: "Now the beat goes on by itself"
+  - advance: 5s
+  - touch: "Slower"
+  - touch: "Slower"
+  - touch: "Faster"
+  - touch: "That is it"
+  - advance: 5s
+  - touch: "That is it"
+  - advance: 5s
+  - touch: "That is it"
+  - await:
+      contains: "Dragging: 0.3 of 20 steps off"

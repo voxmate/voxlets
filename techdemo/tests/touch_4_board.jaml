@@ -1,0 +1,32 @@
+name: squares are found and found again
+steps:
+  - await:
+      contains: "Sound"
+  - gesture: down
+  - await:
+      text: "Touch"
+  - gesture: right
+  - await:
+      text: "Three buttons"
+  - gesture: down
+  - await:
+      text: "Number pad"
+  - gesture: down
+  - await:
+      text: "Letters"
+  - gesture: down
+  - await:
+      text: "Board"
+  - gesture: right
+  - await:
+      contains: "Row 4, column 7"
+  - touch: "Row 4, column 7"
+  - touch: "Row 4, column 7"
+  - touch: "Row 8, column 2"
+  - touch: "Row 8, column 2"
+  - touch: "Row 2, column 5"
+  - touch: "Row 2, column 5"
+  - touch: "Row 6, column 9"
+  - touch: "Row 6, column 9"
+  - await:
+      contains: "Finding it again: 4 right, 0 wrong"

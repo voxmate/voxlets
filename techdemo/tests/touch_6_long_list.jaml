@@ -1,0 +1,51 @@
+name: cities are found by dragging and by swiping
+steps:
+  - await:
+      contains: "Sound"
+  - gesture: down
+  - await:
+      text: "Touch"
+  - gesture: right
+  - await:
+      text: "Three buttons"
+  - gesture: down
+  - await:
+      text: "Number pad"
+  - gesture: down
+  - await:
+      text: "Letters"
+  - gesture: down
+  - await:
+      text: "Board"
+  - gesture: down
+  - await:
+      text: "Slider"
+  - gesture: down
+  - await:
+      text: "Long list"
+  - gesture: right
+  - await:
+      contains: "40 cities are on the screen"
+  - touch: "Lisbon"
+  - touch: "Dublin"
+  - touch: "Stockholm"
+  - await:
+      contains: "Now the same list as a menu"
+  - await:
+      text: "Amsterdam"
+  - gesture: doubleDown
+  - await:
+      text: "Bucharest"
+  - gesture: doubleDown
+  - await:
+      text: "Helsinki"
+  - gesture: down
+  - gesture: down
+  - await:
+      text: "Kyiv"
+  - gesture: right
+  - await:
+      text: "Find Bern."
+  - gesture: left
+  - await:
+      contains: "Dragging: 3 right, 0 wrong"

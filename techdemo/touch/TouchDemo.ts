@@ -48,8 +48,8 @@ export abstract class TouchDemo extends ScreenActivity<IDemoResult> {
 
     protected target(name: string, pressBy: PressBy, press: () => string | void | Promise<string | void>, options: IPartOptions = {}): IPart {
         const felt: IPartOptions = {
-            ...(!switches["Vibration"] && {feel: "none"}),
-            ...(switches["Ticks"] && {enter: () => voxmate.audio.sound(Sound.TickFast)}),
+            feel: switches["Vibration"] ? undefined : "none",
+            enter: switches["Ticks"] ? () => voxmate.audio.sound(Sound.TickFast) : undefined,
             ...options
         };
         return pressBy === "lift" ? key(name, press, felt) : button(name, press, felt);

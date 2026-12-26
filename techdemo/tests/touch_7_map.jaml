@@ -1,0 +1,43 @@
+name: places in town are found with and without ticks
+steps:
+  - await:
+      contains: "Sound"
+  - gesture: down
+  - await:
+      text: "Touch"
+  - gesture: right
+  - await:
+      text: "Three buttons"
+  - gesture: down
+  - await:
+      text: "Number pad"
+  - gesture: down
+  - await:
+      text: "Letters"
+  - gesture: down
+  - await:
+      text: "Board"
+  - gesture: down
+  - await:
+      text: "Slider"
+  - gesture: down
+  - await:
+      text: "Long list"
+  - gesture: down
+  - await:
+      text: "Map"
+  - gesture: right
+  - await:
+      contains: "This is a map of a small town"
+  - touch: "Church"
+  - touch: "Station"
+  - touch: "Park"
+  - touch: "Market"
+  - await:
+      contains: "Now without ticks"
+  - touch: "River"
+  - touch: "Church"
+  - touch: "Market"
+  - touch: "Station"
+  - await:
+      contains: "Only the streets: 4 right, 0 wrong"
