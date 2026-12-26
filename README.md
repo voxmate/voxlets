@@ -22,3 +22,14 @@ Voxlets are written against the published SDK packages [`@voxmate/voxmate`](http
 | sudoku | sudoku, by voice |
 | voxville | word town |
 | youtube | YouTube audio player |
+
+## Sounds
+
+Every sound here is computed by a script in `scripts/`. None is a recording, and none comes from anybody else. `scripts/voxville.ts`, `scripts/fourcolors.ts` and `scripts/mathdoku.ts` describe the sounds, and this makes the files, which needs Node 24 and ffmpeg:
+
+```sh
+node scripts/make-sounds.ts            # all of them
+node scripts/make-sounds.ts rain ping  # only those with one of these words in their name
+```
+
+The sounds of *Overheard* have [their own scripts](overheard/README.md#recordings).
