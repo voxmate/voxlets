@@ -64,7 +64,7 @@ export class AudioClipMainActivity extends RichActivity {
                             await controller.done();
                         }
                     });
-                });
+                }).sensitive({showText: name});
             }
 
             await fileDex.run();
