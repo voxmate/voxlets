@@ -12,6 +12,7 @@ export interface IRecipe {
     rate?: number;
     isLoop?: boolean;
     isMono?: boolean;
+    quality?: number;
 }
 
 export interface IRecording {
@@ -62,10 +63,10 @@ export function wav({rate, channels}: IRecording): Buffer {
     return file;
 }
 
-export function save(recording: IRecording, path: string): void {
+export function save(recording: IRecording, path: string, quality?: number): void {
     const ending = extname(path);
     if (ending === ".wav") return writeFileSync(path, wav(recording));
-    const args = ["-y", "-loglevel", "error", "-i", "pipe:0", "-map_metadata", "-1", "-fflags", "+bitexact", "-flags:a", "+bitexact", ...ENCODERS[ending], path];
+    const args = ["-y", "-loglevel", "error", "-i", "pipe:0", "-map_metadata", "-1", "-fflags", "+bitexact", "-flags:a", "+bitexact", ...ENCODERS[ending], ...(quality === undefined ? [] : ["-q:a", String(quality)]), path];
     const {stderr, status, error} = spawnSync("ffmpeg", args, {input: wav(recording)});
     if (error) throw error;
     if (status !== 0) throw new Error(`ffmpeg failed: ${stderr}`);
@@ -77,7 +78,7 @@ export function makeSounds(folder: string, recipes: { [file: string]: IRecipe },
         const recording = record(recipe);
         const path = join(folder, file);
         mkdirSync(dirname(path), {recursive: true});
-        save(recording, path);
+        save(recording, path, recipe.quality);
         console.log(`${file}: ${(20 * Math.log10(peak(recording.channels))).toFixed(1)} dB at most`);
     }
 }

@@ -16,7 +16,7 @@ export abstract class VoxvilleMapBaseActivity extends VoxvilleUIBaseActivity<any
     protected async init(): Promise<void> {
         await super.init();
         const loop = this.getLoop();
-        const resource = `~loops/${loop}.wav`;
+        const resource = `~loops/${loop}.ogg`;
         this.backgroundMusic = await this.playLoopEffect(resource, 10);
     }
 

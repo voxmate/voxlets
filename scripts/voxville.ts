@@ -5,6 +5,7 @@ import {between, dice, fading, swelling, through} from "./studio.ts";
 type Roll = () => number;
 
 const LOOP_RATE = 22_050;
+const LOOP_QUALITY = 8;
 
 function wave(studio: Studio, times: number, shift = 0): (t: number) => number {
     return t => 0.5 + 0.5 * Math.cos(2 * Math.PI * (times * t / studio.seconds + shift));
@@ -296,15 +297,15 @@ function tileGridIn(studio: Studio): void {
     studio.reshape(sound => studio.eased(studio.lowpass(sound, 7_500), 0, 0.01));
 }
 
-const landscape = (seconds: number, loudness: number, make: (studio: Studio) => void): IRecipe => ({seconds, loudness, make, rate: LOOP_RATE, isLoop: true});
+const landscape = (seconds: number, loudness: number, make: (studio: Studio) => void): IRecipe => ({seconds, loudness, make, rate: LOOP_RATE, quality: LOOP_QUALITY, isLoop: true});
 
 export const VOXVILLE: { [file: string]: IRecipe } = {
-    "assets/loops/forests.wav": landscape(16.8, -15.6, forests),
-    "assets/loops/grasslands.wav": landscape(12, -10.2, grasslands),
-    "assets/loops/mountains.wav": landscape(15.5, -10.9, mountains),
-    "assets/loops/plains.wav": landscape(15.6, -20.6, plains),
-    "assets/loops/waters.wav": landscape(19.2, -7.6, waters),
-    "assets/loops/rain.wav": landscape(4.418, -43.2, rain),
+    "assets/loops/forests.ogg": landscape(16.8, -15.6, forests),
+    "assets/loops/grasslands.ogg": landscape(12, -10.2, grasslands),
+    "assets/loops/mountains.ogg": landscape(15.5, -10.9, mountains),
+    "assets/loops/plains.ogg": landscape(15.6, -20.6, plains),
+    "assets/loops/waters.ogg": landscape(19.2, -7.6, waters),
+    "assets/loops/rain.ogg": landscape(4.418, -43.2, rain),
     "assets/buildings/cabin.mp3": {seconds: 14.369, loudness: -17.6, rate: 44_100, make: treeHouse},
     "assets/buildings/huts.mp3": {seconds: 7.876, loudness: -40.8, rate: 44_100, make: hovel},
     "assets/buildings/woodhut.mp3": {seconds: 4.02, loudness: -15.6, make: woodcutter},

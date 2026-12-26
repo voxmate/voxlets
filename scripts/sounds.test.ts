@@ -4,7 +4,7 @@ import {FOUR_COLORS} from "./fourcolors.ts";
 import {loudestMoment, peak} from "./loudness.ts";
 import {MATHDOKU} from "./mathdoku.ts";
 import type {IRecipe, IRecording} from "./soundFile.ts";
-import {record, wav} from "./soundFile.ts";
+import {record} from "./soundFile.ts";
 import {Studio} from "./studio.ts";
 import {VOXVILLE} from "./voxville.ts";
 
@@ -30,12 +30,10 @@ test.each(RECORDINGS)("$file has its length and loudness and is not cut off at t
     expect(peak(channels)).toBeLessThan(0.97);
 });
 
-test.each(LANDSCAPES)("$file is what the script makes", ({file, recording}) => {
-    const [made, kept] = [wav(recording), readFileSync(new URL(file, VOXLETS))];
-    expect(made.length).toBe(kept.length);
-    let furthest = 0;
-    for (let at = 44; at < made.length; at += 2) furthest = Math.max(furthest, Math.abs(made.readInt16LE(at) - kept.readInt16LE(at)));
-    expect(furthest).toBeLessThanOrEqual(1);
+test.each(LANDSCAPES)("$file has as many samples as the script makes, so that it can go round without a gap", ({file, recording}) => {
+    const ogg = readFileSync(new URL(file, VOXLETS));
+    const samplesUntilItsLastPage = ogg.readBigInt64LE(ogg.lastIndexOf("OggS") + 6);
+    expect(samplesUntilItsLastPage).toBe(BigInt(recording.channels[0].length));
 });
 
 test.each(LANDSCAPES)("$file goes round without a click or a gap", ({recording: {rate, channels}}) => {
