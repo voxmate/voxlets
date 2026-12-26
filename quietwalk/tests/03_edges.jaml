@@ -4,14 +4,14 @@ storage:
   walk: '{"phase": 0, "day": 1, "walker": {"x": -60, "y": 50, "facing": 270}}'
 steps:
   - await:
-      text: "It is Morning. You are in the Shallows."
+      text: "It is Morning. You are in the Sea."
   - gesture: Up
   - advance: 8000
   - await:
       text: "Deep water."
   - gesture: DoubleUp
   - await:
-      contains: "Shallows, facing west."
+      contains: "Sea, facing west."
   - gesture: Right
   - gesture: Right
   - gesture: Right

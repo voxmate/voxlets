@@ -10,7 +10,7 @@ import {
     SpatialWorldActivity,
     SwipeTurnUx
 } from "@voxmate/orc/spatial";
-import voxmate from "@voxmate/voxmate";
+import voxmate, {Gesture, UserInput} from "@voxmate/voxmate";
 import {DAY, DESTINATIONS, IDestination, MAP, PARTS, SOUNDS, THINGS, WALK_SPEED} from "./place";
 import {PlaceNames} from "./PlaceNames";
 import {SavedWalk} from "./SavedWalk";
@@ -76,10 +76,18 @@ export class QuietWalkActivity extends SpatialWorldActivity<void> {
 
         const started = this.world.start(phase, day);
         void this.soundscape.begin(PARTS[phase]);
-        await Promise.all([started, this.welcome()]);
+        const cutShort = await this.welcome();
+        const opensMenu = cutShort?.kind === "gesture" && cutShort.gesture === Gesture.DoubleDown;
+        if (cutShort && opensMenu)
+            this.input(cutShort);
+
+        await started;
+        this.underWay = true;
+        if (cutShort && !opensMenu)
+            this.input(cutShort);
     }
 
-    private async welcome(): Promise<void> {
+    private async welcome(): Promise<UserInput | null> {
         const {preferences} = this.saved;
         const place = this.placeHere();
         if (place)
@@ -91,9 +99,7 @@ export class QuietWalkActivity extends SpatialWorldActivity<void> {
 
         preferences.knowsControls = true;
         this.saved.save();
-        this.underWay = true;
-        if (cutShort)
-            this.input(cutShort);
+        return cutShort;
     }
 
     protected override onWorldEvent(event: SpatialEvent): void | Promise<void> {

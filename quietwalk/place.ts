@@ -40,7 +40,7 @@ export const MAP: IWorldMapSpec = {
     ],
     areas: [
         {id: "shore", name: "Shore", corners: [[-70, 0], [-12, 0], [-12, 93], [-70, 93]], floor: "sand"},
-        {id: "shallows", name: "Shallows", corners: [[-70, 0], [-57, 0], [-51, 38], [-47, 68], [-53, 95], [-70, 95]], floor: "water"},
+        {id: "sea", name: "Sea", corners: [[-70, 0], [-57, 0], [-51, 38], [-47, 68], [-53, 95], [-70, 95]], floor: "water"},
         {id: "meadow", name: "Meadow", corners: [[-12, 0], [50, 0], [50, 93], [-12, 93]]},
         {id: "stream", name: "Stream", corners: [[-70, 95], [50, 95], [50, 103], [-70, 103]], floor: "water"},
         {id: "bridge", name: "Old Bridge", corners: [[-33, 93.5], [-27, 93.5], [-27, 104.5], [-33, 104.5]], floor: "planks"},
