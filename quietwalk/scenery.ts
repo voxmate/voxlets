@@ -98,7 +98,7 @@ export const CALLERS: ICaller[] = [
     {id: "drip", sounds: takes("calls/drip", 5), spots: at([33, 121], [36, 134], [40, 122], [43, 128], [39, 135], [42, 132]), every: [0.7, 3.2], volume: 0.8, near: 3.5, far: 30},
     {id: "bucket", sounds: takes("calls/bucket", 4), spots: at([-25, 246]), every: [1.1, 2.6], weather: "dripping", volume: 0.9, near: 2, far: 25},
     {id: "creak", sounds: takes("calls/creak", 3), spots: at([-37, 240], [-23, 254], [-30, 255]), every: [9, 24], volume: 0.9, near: 4, far: 25},
-    {id: "thunder", sounds: takes("calls/thunder", 2), spots: at([-68, 200], [-60, 262], [40, 262]), every: [28, 60], weather: "rain", volume: 0.65, near: 60, far: 400}
+    {id: "thunder", sounds: takes("calls/thunder", 2), spots: at([-68, 200], [-60, 262], [40, 262]), every: [28, 60], weather: "rain", volume: 0.45, near: 60, far: 400}
 ];
 
 export const TRAVELLERS: ITraveller[] = [

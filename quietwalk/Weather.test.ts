@@ -22,8 +22,10 @@ test("rain comes slowly, stays for a few minutes, goes slowly, and leaves everyt
     expect(weather.rain).toBe(1);
     expect(weather.isChanging).toBe(false);
 
-    now = pass(weather, now, 240_000);
-    expect(weather.rain).toBe(0);
+    while (weather.rain > 0)
+        now = pass(weather, now, TICK_MS);
+    expect(now).toBeGreaterThan(180_000);
+    expect(now).toBeLessThan(240_000);
     expect(weather.isRaining).toBe(false);
     expect(weather.isDry).toBe(true);
     expect(weather.isDripping(now)).toBe(true);
@@ -34,12 +36,12 @@ test("rain comes slowly, stays for a few minutes, goes slowly, and leaves everyt
 test("after a shower it stays dry for a while, whoever asks for rain", () => {
     const weather = new Weather();
     weather.invite(0);
-    let now = pass(weather, 0, 260_000);
+    let now = pass(weather, 0, 240_000);
     weather.invite(now);
     now = pass(weather, now, 60_000);
     expect(weather.rain).toBe(0);
 
-    now = pass(weather, now, 180_000);
+    now = pass(weather, now, 200_000);
     weather.invite(now);
     pass(weather, now, 60_000);
     expect(weather.rain).toBe(1);

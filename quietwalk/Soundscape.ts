@@ -1,5 +1,5 @@
 import {ITimers} from "@voxmate/orc/spatial";
-import voxmate, {IWorldPoint, IWorldSourceOptions} from "@voxmate/voxmate";
+import voxmate, {DeregisterFunction, IWorldPoint, IWorldSourceOptions} from "@voxmate/voxmate";
 import {Bed} from "./Bed";
 import {between, Deck, oneOf} from "./chance";
 import {Clips} from "./Clips";
@@ -38,6 +38,8 @@ export class Soundscape {
     private readonly clips: Clips;
     private readonly beds = BEDS.map(bed => new Bed(bed));
     private resting: IResting[] = [];
+    private cancelTick: DeregisterFunction = () => undefined;
+    private here: IWorldPoint = {x: 0, y: 0};
     private part: Part = "morning";
     private changing = SWELL_MS;
     private lastTick = 0;
@@ -52,7 +54,7 @@ export class Soundscape {
     begin(part: Part): Promise<void> {
         this.part = part;
         this.lastTick = voxmate.world.getSceneTime();
-        const {x, y} = this.walker();
+        const {x, y} = this.here = this.walker();
         voxmate.world.createObject(AIR, {x, y, solid: false});
 
         CALLERS.forEach(caller => this.keepCalling(caller));
@@ -78,7 +80,8 @@ export class Soundscape {
     handle(thing: string, at: IWorldPoint): void {
         if (thing === CAT) {
             this.strokedUntil = this.now + STROKED_MS;
-            return;
+            this.cancelTick();
+            return this.tick();
         }
         const {sounds, volume} = HANDLING[thing];
         this.playOnce(oneOf(sounds), {...at, volume, refDistance: 2, maxDistance: 60});
@@ -100,7 +103,7 @@ export class Soundscape {
         const elapsed = now - this.lastTick;
         this.lastTick = now;
 
-        const walker = this.walker();
+        const walker = this.here = this.walker();
         voxmate.world.setObject(AIR, {x: walker.x, y: walker.y});
         if (distanceTo(BARN, walker) < SHELTER_IN_SIGHT)
             this.weather.invite(now);
@@ -112,12 +115,15 @@ export class Soundscape {
         if (isSettled)
             this.changing = SWELL_MS;
 
-        const [ready, others] = [this.resting.filter(each => each.isReady()), this.resting.filter(each => !each.isReady())];
-        this.resting = others;
-        ready.forEach(each => each.begin());
+        this.resting = this.resting.filter(each => {
+            const isReady = each.isReady();
+            if (isReady)
+                each.begin();
+            return !isReady;
+        });
 
         const isChanging = !isSettled || this.weather.isChanging;
-        this.after(isChanging ? CHANGING_MS : walker.isWalking ? WALKING_MS : CALM_MS, () => this.tick());
+        this.cancelTick = this.after(isChanging ? CHANGING_MS : walker.isWalking ? WALKING_MS : CALM_MS, () => this.tick());
     }
 
     private levelOf(bed: Bed): number {
@@ -131,7 +137,7 @@ export class Soundscape {
         const perches = new Deck(spots);
         let perch: IWorldPoint | null = null;
 
-        const isHeard = (from: IWorldPoint) => distance(from, this.walker()) < far;
+        const isHeard = (from: IWorldPoint) => distance(from, this.here) < far;
         const isReady = () => this.isTimeFor(caller) && spots.some(isHeard) && sounds.some(sound => this.isHere(sound));
         const begin = () => this.after(between([0, every[0]]) * 1_000, call);
         const call = () => {
@@ -227,8 +233,8 @@ export class Soundscape {
         return {id, over: voxmate.world.playSource(id)};
     }
 
-    private after(ms: number, fn: () => void) {
-        this.timers.setTimeout(() => {
+    private after(ms: number, fn: () => void): DeregisterFunction {
+        return this.timers.setTimeout(() => {
             if (!this.stopped)
                 fn();
         }, ms);

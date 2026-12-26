@@ -125,7 +125,6 @@ test("a cat that is stroked purrs louder for a while", async () => {
     await vi.advanceTimersByTimeAsync(6_000);
     const usual = volumeOf("cat")!;
     soundscape.handle("cat", BARN);
-    await vi.advanceTimersByTimeAsync(4_000);
     expect(volumeOf("cat")).toBeGreaterThan(usual);
     await vi.advanceTimersByTimeAsync(40_000);
     expect(volumeOf("cat")).toBeCloseTo(usual);
