@@ -1,0 +1,7 @@
+{
+	"name": "Quiet Walk",
+	"description": "Walk along a shore, over a stream, through a wood and a village, and just listen. There is nothing to win and nothing to lose.",
+	"category": "entertainment",
+	"requiredEngineVersion": 2,
+	"bootAssets": []
+}
