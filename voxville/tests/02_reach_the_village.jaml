@@ -16,3 +16,13 @@ steps:
       contains: "Welcome to your Village!"
   - await:
       matches: "^Central "
+  - gesture: right
+  - await:
+      matches: "^Eastern "
+  - gesture: up
+  - await:
+      matches: "^North Eastern "
+  - gesture: left
+  - gesture: left
+  - await:
+      matches: "^North Western "

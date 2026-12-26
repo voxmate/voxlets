@@ -1,0 +1,40 @@
+name: the first touch is the 5, and leaving early still gives the word to the user
+steps:
+  - await:
+      contains: "Sound"
+  - gesture: down
+  - await:
+      text: "Touch"
+  - gesture: right
+  - await:
+      text: "Three buttons"
+  - gesture: down
+  - await:
+      text: "Number pad"
+  - gesture: down
+  - await:
+      text: "Letters"
+  - gesture: down
+  - await:
+      text: "Board"
+  - gesture: down
+  - await:
+      text: "Slider"
+  - gesture: down
+  - await:
+      text: "Long list"
+  - gesture: down
+  - await:
+      text: "Map"
+  - gesture: down
+  - await:
+      text: "The pad comes to you"
+  - gesture: right
+  - await:
+      contains: "Put a finger down anywhere"
+  - touch: "Touch anywhere"
+  - await:
+      text: "2."
+  - gesture: doubleLeft
+  - await:
+      contains: "How was it?"

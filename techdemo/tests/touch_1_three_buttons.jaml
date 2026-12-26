@@ -1,0 +1,28 @@
+name: a wrong button is counted, and the numbers come at the end
+steps:
+  - await:
+      contains: "Sound"
+  - gesture: down
+  - await:
+      text: "Touch"
+  - gesture: right
+  - await:
+      text: "Three buttons"
+  - gesture: right
+  - await:
+      contains: "Find Coffee"
+  - touch: "Tea"
+  - await:
+      contains: "Tea. Three buttons"
+  - touch: "Coffee"
+  - await:
+      text: "Find Tea."
+  - touch: "Tea"
+  - touch: "Water"
+  - touch: "Tea"
+  - touch: "Coffee"
+  - touch: "Water"
+  - touch: "Coffee"
+  - touch: "Tea"
+  - await:
+      contains: "Three buttons: 8 right, 1 wrong"

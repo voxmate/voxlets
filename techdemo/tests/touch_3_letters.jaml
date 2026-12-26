@@ -1,0 +1,41 @@
+name: words are typed on both keyboards
+steps:
+  - await:
+      contains: "Sound"
+  - gesture: down
+  - await:
+      text: "Touch"
+  - gesture: right
+  - await:
+      text: "Three buttons"
+  - gesture: down
+  - await:
+      text: "Number pad"
+  - gesture: down
+  - await:
+      text: "Letters"
+  - gesture: right
+  - await:
+      contains: "Turn the phone on its side"
+  - touch: "h"
+  - touch: "o"
+  - touch: "m"
+  - touch: "e"
+  - touch: "b"
+  - touch: "r"
+  - touch: "e"
+  - touch: "a"
+  - touch: "d"
+  - await:
+      contains: "Now hold the phone upright"
+  - touch: "m"
+  - touch: "i"
+  - touch: "l"
+  - touch: "k"
+  - touch: "r"
+  - touch: "i"
+  - touch: "v"
+  - touch: "e"
+  - touch: "r"
+  - await:
+      contains: "Alphabet in rows of five: 9 right, 0 wrong"

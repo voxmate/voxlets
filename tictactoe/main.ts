@@ -1,6 +1,7 @@
 import {clientRPC, RPCSocketOptions, subscribe} from "@voxmate/orc/RPCSocketActivity";
 import {Activity} from "@voxmate/orc/orc";
 import {backendSocketUrl} from "@voxmate/orc/backend";
+import {nameOnCompass} from "@voxmate/orc/navigation/compass";
 import {NavigatorActivity} from "@voxmate/orc/navigation/NavigatorActivity";
 import {Gesture, Sound} from "@voxmate/voxmate";
 import {CancellationToken} from "@voxmate/orc/RPCUtility";
@@ -61,11 +62,6 @@ class TicTacToeGame {
     }
 }
 
-const positions = [
-    "North Eastern", "Northern", "North Western",
-    "Eastern", "Central", "Western",
-    "South Eastern", "Southern", "South Western"];
-
 class TicTacToeBoardActivity extends NavigatorActivity {
 
     constructor(private readonly game: TicTacToeGame) {
@@ -97,7 +93,7 @@ class TicTacToeBoardActivity extends NavigatorActivity {
 
     async describeMapTile(i: number, j: number): Promise<any> {
         const idx = i + 3 * j;
-        const pd = positions[idx];
+        const pd = nameOnCompass({i, j});
         const mark = this.grid[idx].mark;
         const marking = (mark ? {"x": "crossed", "o": "circled"}[mark] : null) ?? "unmarked";
         await this.sayDynamicContent(`${pd} tile is ${marking}`);

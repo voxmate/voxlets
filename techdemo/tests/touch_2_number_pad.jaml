@@ -1,0 +1,36 @@
+name: the pad is played by lifting and by double-tapping
+steps:
+  - await:
+      contains: "Sound"
+  - gesture: down
+  - await:
+      text: "Touch"
+  - gesture: right
+  - await:
+      text: "Three buttons"
+  - gesture: down
+  - await:
+      text: "Number pad"
+  - gesture: right
+  - await:
+      contains: "Lift your finger from a number"
+  - touch: "7"
+  - touch: "2"
+  - touch: "9"
+  - touch: "4"
+  - touch: "1"
+  - touch: "6"
+  - touch: "3"
+  - touch: "8"
+  - await:
+      contains: "Now lifting does nothing"
+  - touch: "3"
+  - touch: "8"
+  - touch: "5"
+  - touch: "1"
+  - touch: "7"
+  - touch: "4"
+  - touch: "9"
+  - touch: "2"
+  - await:
+      contains: "Double-tapping: 8 right, 0 wrong"
