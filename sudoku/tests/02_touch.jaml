@@ -13,16 +13,22 @@ steps:
   - touch: "Empty, row 2, column 5"
   - await:
       text: "Empty, row 2, column 5"
+  - await:
+      text: "Which number?"
   - touch: "8"
   - await:
       text: "8, row 2, column 5"
   - touch: "Empty, row 9, column 9"
   - await:
       text: "Empty, row 9, column 9"
+  - await:
+      text: "Which number?"
   - touch: "Check Row"
   - await:
       contains: "Left Edge"
   - gesture: left
+  - await:
+      text: "Check Row"
   - touch: "8"
   - await:
       contains: "Congratulations"

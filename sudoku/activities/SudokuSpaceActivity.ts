@@ -20,7 +20,7 @@ export class SudokuSpaceActivity extends ScreenActivity<void> {
         const place = `${describeTile(tile)}, ${describePlace(tile)}`;
         const taken = this.manager.sudoku.getTileSquare(tile).filter(other => other !== tile).map(({value}) => value);
         return {
-            title: place,
+            title: "Which number?",
             rows: [
                 [text(place.replace(/(row|column) /g, "$1\u00a0"), {name: place})],
                 grid(3, DIGITS.map(digit =>
