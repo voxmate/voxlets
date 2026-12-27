@@ -7,7 +7,7 @@
 	"license": "MIT",
 	"private": true,
 	"dependencies": {
-		"@voxmate/orc": "https://codeload.github.com/voxmate/orc/tar.gz/fbf7336cc44016b1c532b80d6fc4db8975616cc2",
+		"@voxmate/orc": "https://codeload.github.com/voxmate/orc/tar.gz/187607dbe53d52774076db6b847f7566792c4050",
 		"@voxmate/voxmate": "https://codeload.github.com/voxmate/common/tar.gz/4abd4964f4e0d5a261775fc3545cd51dfa924510",
 		"dayjs": "1.11.13"
 	}
