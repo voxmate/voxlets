@@ -5,8 +5,8 @@
   "license": "MIT",
   "description": "Voxmate-provided public voxlets, buildable by the Voxmate platform via github ident (github.com/voxmate/voxlets/<name>).",
   "dependencies": {
-    "@voxmate/orc": "https://codeload.github.com/voxmate/orc/tar.gz/ea317d5d8da183550b7c3acefe94708a0a681f4a",
-    "@voxmate/voxmate": "https://codeload.github.com/voxmate/common/tar.gz/751446d4f432893251e2dae1729cad4095ff8527",
+    "@voxmate/orc": "https://codeload.github.com/voxmate/orc/tar.gz/fbf7336cc44016b1c532b80d6fc4db8975616cc2",
+    "@voxmate/voxmate": "https://codeload.github.com/voxmate/common/tar.gz/4abd4964f4e0d5a261775fc3545cd51dfa924510",
     "cheerio": "1.0.0-rc.10",
     "dayjs": "1.11.13",
     "kengen": "0.1.3",
