@@ -50,7 +50,7 @@ export class WhereActivity extends Activity<IDemoResult> {
     }
 
     private forgetEarlyAnswers(): void {
-        while (this.takeWaitingInput()) ;
+        this.strikeWhatWaits();
     }
 
     private async answer(again: () => void): Promise<Side> {

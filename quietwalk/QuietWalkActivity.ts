@@ -78,12 +78,12 @@ export class QuietWalkActivity extends SpatialWorldActivity<void> {
         const cutShort = await this.welcome();
         const opensMenu = cutShort?.kind === "gesture" && cutShort.gesture === Gesture.DoubleDown;
         if (cutShort && opensMenu)
-            this.input(cutShort);
+            this.rejectUI(cutShort);
 
         await started;
         this.underWay = true;
         if (cutShort && !opensMenu)
-            this.input(cutShort);
+            this.rejectUI(cutShort);
     }
 
     private async welcome(): Promise<UserInput | null> {
