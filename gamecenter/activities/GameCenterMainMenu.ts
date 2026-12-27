@@ -442,7 +442,7 @@ export class GameCenterMainMenu extends GameCenterBaseActivity {
     }
 
     private async offerNewGame(ident: string, params?: Record<string, unknown>): Promise<void> {
-        if (!await this.confirm("Do you want to look for a new game?") || !await this.canPlay(this.getGameInfo(ident)))
+        if (!await this.confirm("Do you want to look for a new game?", false, false, {canAnswerAtOnce: true}) || !await this.canPlay(this.getGameInfo(ident)))
             return;
         await this.queueForGame({ident, params});
         if (await this.refreshQueuing() && this.queuing)

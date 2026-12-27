@@ -21,7 +21,7 @@ export async function untilLoaded<T>(activity: RollActivity, load: () => Promise
         }
         if ("value" in loaded)
             return loaded;
-        if (!await activity.confirm(`${loaded.problem} Do you want to try again?`, false, true))
+        if (!await activity.confirm(`${loaded.problem} Do you want to try again?`, false, true, {canAnswerAtOnce: true}))
             return null;
     }
 }
