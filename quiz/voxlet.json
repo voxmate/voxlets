@@ -1,5 +1,6 @@
 {
 	"name": "Quiz",
+	"requiredEngineVersion": 8,
 	"description": "Play a Quiz game to verify your factual memory on multiple categories.",
 	"category": "game",
 	"icon": "question"

@@ -3,7 +3,7 @@
 	"description": "A workbench for trying out what Voxmate can do with sound and touch. Each demo shows one thing and asks what you think of it.",
 	"category": "utility",
 	"hidden": true,
-	"requiredEngineVersion": 7,
+	"requiredEngineVersion": 8,
 	"permissions": {
 		"required": ["network"]
 	},

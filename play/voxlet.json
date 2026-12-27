@@ -2,7 +2,7 @@
 	"name": "Play",
 	"description": "Play - Internal Feature Testing Voxlet.",
 	"category": "development",
-	"requiredEngineVersion": 1,
+	"requiredEngineVersion": 8,
 	"development": true,
 	"build": "compat",
 	"settings": {

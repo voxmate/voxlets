@@ -1,6 +1,7 @@
 {
 	"permissions": {"required": ["unrestricted-network"], "onDemand": ["clipboard", "apps"]},
 	"name": "News",
+	"requiredEngineVersion": 8,
 	"description": "Catch up with the latest news from a curated list of some of the most popular news outlets.",
 	"icon": "news",
 	"category": "entertainment",

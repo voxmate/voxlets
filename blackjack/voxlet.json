@@ -1,5 +1,6 @@
 {
 	"name": "Blackjack",
+	"requiredEngineVersion": 8,
 	"description": "Try beating Voxmate in the most widely played casino banking game in the world.",
 	"category": "game"
 }

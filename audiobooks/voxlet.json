@@ -1,6 +1,7 @@
 {
 	"permissions": {"required": ["unrestricted-network"]},
 	"name": "Audiobooks",
+	"requiredEngineVersion": 8,
 	"description": "Find your next audiobook at LibriVox and play it directly from the app.",
 	"category": "entertainment",
 	"icon": "book",

@@ -3,7 +3,7 @@
 	"name": "Audio Clips",
 	"description": "Audio Clips - Internal Clips Testing Voxlet.",
 	"category": "development",
-	"requiredEngineVersion": 1,
+	"requiredEngineVersion": 8,
 	"development": true,
 	"hidden": true,
 	"settings": {

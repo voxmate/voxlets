@@ -2,7 +2,7 @@
 	"name": "MathDoku",
 	"description": "Fill a grid with digits in an arithmetic and logic puzzle that is similar to Sudoku.",
 	"category": "game",
-	"requiredEngineVersion": 1,
+	"requiredEngineVersion": 8,
 	"settings": {
 		"fields": [
 			{

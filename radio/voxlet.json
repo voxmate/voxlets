@@ -1,6 +1,7 @@
 {
 	"permissions": {"required": ["unrestricted-network"]},
 	"name": "Radio",
+	"requiredEngineVersion": 8,
 	"description": "Create your own curated list of channels from more than 120 000 streaming radio stations.",
 	"category": "entertainment",
 	"icon": "radio",
