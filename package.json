@@ -6,7 +6,7 @@
   "description": "Voxmate-provided public voxlets, buildable by the Voxmate platform via github ident (github.com/voxmate/voxlets/<name>).",
   "dependencies": {
     "@voxmate/orc": "https://codeload.github.com/voxmate/orc/tar.gz/9fac8c8ece730cde0b81dae658fb973a4390def3",
-    "@voxmate/voxmate": "https://codeload.github.com/voxmate/common/tar.gz/f99c80c86ab350f833d306002071550ec251b0d4",
+    "@voxmate/voxmate": "https://codeload.github.com/voxmate/common/tar.gz/751446d4f432893251e2dae1729cad4095ff8527",
     "cheerio": "1.0.0-rc.10",
     "dayjs": "1.11.13",
     "kengen": "0.1.3",
