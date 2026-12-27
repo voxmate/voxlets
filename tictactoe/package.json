@@ -7,7 +7,7 @@
 	"license": "MIT",
 	"private": true,
 	"dependencies": {
-		"@voxmate/orc": "https://codeload.github.com/voxmate/orc/tar.gz/791a802983a3f9dcd068de02c1ddb51c6913ec64",
-		"@voxmate/voxmate": "https://codeload.github.com/voxmate/common/tar.gz/22a70f496ea8ca7353fbe3906f67efe7b6ba4658"
+		"@voxmate/orc": "https://codeload.github.com/voxmate/orc/tar.gz/f4f1220fc24a040f1c2691b55f5e638f686b644f",
+		"@voxmate/voxmate": "https://codeload.github.com/voxmate/common/tar.gz/369ac144775729eab314d84286c26f4524217643"
 	}
 }
